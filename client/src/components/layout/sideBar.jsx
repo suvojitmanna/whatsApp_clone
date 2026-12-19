@@ -135,10 +135,9 @@ const sideBar = () => {
         </Link>
 
         <div
-          className={`h-px w-12 self-center ${isDark ? "bg-white/15" : "bg-black/15"
+          className={`h-px sm:w-12 self-center ${isDark ? "bg-white/15" : "bg-black/15"
             }`}
         />
-
 
         <button
           type="button"

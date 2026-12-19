@@ -12,17 +12,14 @@ import {
   onUserConnectedGroupDelivery,
   processMultipleGroupReceipts,
 } from "./groupStatusService.js";
+import corsOptions from "../config/corsConfig.js";
 
 const onlineUsers = new Map();
 const typingUsers = new Map();
 
 function initializeSocket(server) {
   const io = new Server(server, {
-    cors: {
-      origin: process.env.FRONTEND_URL,
-      credentials: true,
-      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    },
+    cors: corsOptions,
     pingTimeout: 60000,
   });
   io.use(socketMiddleware);

@@ -25,11 +25,19 @@ const useUserStore = create(
           .catch(() => {});
       },
 
-      clearUser: () =>
+      clearUser: () => {
         set({
           user: null,
           isAuthenticated: false,
-        }),
+        });
+
+        import("./chatStore")
+          .then((mod) => {
+            const store = mod.useChatStore || mod.default;
+            store?.getState()?.setCurrentUser?.(null);
+          })
+          .catch(() => {});
+      },
 
       initSocketListener: () => {
         const socket = getSocket();

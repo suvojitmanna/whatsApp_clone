@@ -113,8 +113,9 @@ const Settings = () => {
     try {
       setLoading(true);
       await logoutUser();
+      localStorage.removeItem("auth_token");
       useLoginStore.getState().resetLoginStates();
-      useUserStore.getState().setUser(null);
+      useUserStore.getState().clearUser();
       navigate("/user-login");
     } catch (error) {
       console.error("Failed to logout", error);
