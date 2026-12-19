@@ -10,17 +10,15 @@ import chatRoute from "./routes/chatRoute.js";
 import statusRoute from "./routes/statusRoute.js";
 
 import { initializeSocket } from "./services/socketService.js";
+import corsOptions from "./config/corsConfig.js";
 import http from "http";
 
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 
-const corsOption = {
-  origin: process.env.FRONTEND_URL,
-  credentials: true,
-};
-app.use(cors(corsOption));
+app.use(cors(corsOptions));
 
 app.use(express.json());
 app.use(cookieParser());

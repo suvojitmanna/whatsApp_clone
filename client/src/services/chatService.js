@@ -1,6 +1,7 @@
 import { io } from "socket.io-client";
 import useUserStore from "../store/useUserStore";
 import useLayoutStore from "../store/layoutStore";
+import { BACKEND_URL, getAuthToken } from "./url.services";
 
 let socket = null;
 
@@ -9,9 +10,13 @@ export const initializeSocket = () => {
     socket.disconnect();
   }
 
-  const BACKEND_URL = import.meta.env.VITE_API_URL;
   socket = io(BACKEND_URL, {
     transports: ["websocket", "polling"],
+    withCredentials: true,
+    auth: (cb) => {
+      const token = getAuthToken();
+      cb(token ? { token } : {});
+    },
     reconnectionAttempts: 5,
     reconnectionDelay: 1000,
   });

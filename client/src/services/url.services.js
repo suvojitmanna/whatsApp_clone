@@ -1,13 +1,22 @@
 import axios from "axios";
 
-const apiUrl = `${import.meta.env.VITE_API_URL}/api`;
+const rawApiUrl =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000" : "");
+
+export const BACKEND_URL = rawApiUrl.trim().replace(/\/+$/, "");
+
+const apiUrl = `${BACKEND_URL}/api`;
 
 const axiosInstance = axios.create({
   baseURL: apiUrl,
   withCredentials: true,
 });
 
-const getToken = () => localStorage.getItem("auth_token");
+export const getAuthToken = () => {
+  const token = localStorage.getItem("auth_token");
+  return token && token !== "undefined" && token !== "null" ? token : null;
+};
 
 export const sendOtp = (phoneNumber, phoneSuffix, email) => {
   return axiosInstance.post("/auth/send-otp", {
@@ -31,7 +40,7 @@ export const updateUserProfile = (formData) => {
 };
 
 axiosInstance.interceptors.request.use((config) => {
-  const token = getToken();
+  const token = getAuthToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

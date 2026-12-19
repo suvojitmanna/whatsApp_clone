@@ -13,6 +13,22 @@ import Message from "../models/message.js";
 import mongoose from "mongoose";
 import { ensureMetaAiUser } from "../services/aiService.js";
 
+const getAuthCookieOptions = (req) => {
+  const forwardedProto = String(req.headers["x-forwarded-proto"] || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  const origin = String(req.headers.origin || "").toLowerCase();
+  const isHttps =
+    req.secure || forwardedProto === "https" || origin.startsWith("https://");
+
+  return {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? "none" : "lax",
+  };
+};
+
 const sendOtp = async (req, res) => {
   const { phoneNumber, phoneSuffix, email } = req.body;
 
@@ -107,9 +123,7 @@ const verifyOtp = async (req, res) => {
     const token = generateToken(user?._id);
 
     res.cookie("auth_token", token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
+      ...getAuthCookieOptions(req),
       maxAge: 1000 * 60 * 60 * 24 * 365,
     });
 
@@ -220,7 +234,7 @@ const checkAuthenticated = async (req, res) => {
 const logout = async (req, res) => {
   try {
     res.cookie("auth_token", "", {
-      httpOnly: true,
+      ...getAuthCookieOptions(req),
       expires: new Date(0),
     });
     return response(res, 200, "Logged out successfully");
