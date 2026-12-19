@@ -169,10 +169,15 @@ const Login = () => {
       }
       if (response.data.success) {
         toast.success("Otp Verified Successfully");
-        const token = response.data?.token;
-        localStorage.setItem("auth_token", token);
-        const user = response.data?.user;
-        setUser(user);
+        const payload = response.data?.data || response.data;
+        const token = payload?.token;
+        if (token) {
+          localStorage.setItem("auth_token", token);
+        }
+        const user = payload?.user;
+        if (user) {
+          setUser(user);
+        }
         setStep(3);
       } else {
         toast.error(response.data.message || "Invalid OTP");
