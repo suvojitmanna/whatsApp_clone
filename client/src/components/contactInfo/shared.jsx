@@ -1,4 +1,3 @@
-import React from "react";
 
 export const WhatsAppSwitch = ({ checked, onChange, disabled = false, className = "" }) => (
   <button

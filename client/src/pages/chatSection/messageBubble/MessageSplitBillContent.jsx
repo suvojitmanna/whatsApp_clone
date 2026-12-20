@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { MdReceiptLong, MdCheckCircle, MdRadioButtonUnchecked } from "react-icons/md";
 import { HiSparkles } from "react-icons/hi2";
 import { useChatStore } from "../../../store/chatStore";
@@ -18,7 +18,7 @@ export const MessageSplitBillContent = ({
   if (typeof bill === "string") {
     try {
       bill = JSON.parse(bill);
-    } catch (e) {
+    } catch {
       bill = null;
     }
   }

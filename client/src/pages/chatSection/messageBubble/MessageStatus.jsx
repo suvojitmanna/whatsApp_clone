@@ -1,4 +1,3 @@
-import React from "react";
 import { format } from "date-fns";
 import { FaCheckDouble, FaStar } from "react-icons/fa";
 import { FiCheck, FiChevronDown } from "react-icons/fi";

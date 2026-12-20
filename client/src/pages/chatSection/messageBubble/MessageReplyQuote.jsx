@@ -1,4 +1,3 @@
-import React from "react";
 import { toast } from "react-toastify";
 import { useChatStore } from "../../../store/chatStore";
 
@@ -17,7 +16,7 @@ export const MessageReplyQuote = ({
   if (typeof rawReply === "string") {
     try {
       rawReply = JSON.parse(rawReply);
-    } catch (e) {
+    } catch {
       rawReply = null;
     }
   }

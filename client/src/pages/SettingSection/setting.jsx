@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import useThemeStore from "../../store/themeStore";
 import { logoutUser } from "../../services/user.services";
@@ -21,7 +21,7 @@ import {
   FaFingerprint,
 } from "react-icons/fa";
 import { RxCross2 } from "react-icons/rx";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useLoginStore from "../../store/useLoginStore";
 import {
   isChatLockConfigured,
@@ -35,12 +35,11 @@ import { toast } from "react-toastify";
 const Settings = () => {
   const [isThemeDialogOpen, setIsDialogOpen] = useState(false);
   const [isSetPinModalOpen, setIsSetPinModalOpen] = useState(false);
-  const [chatLockRevision, setChatLockRevision] = useState(0);
+  const [, setChatLockRevision] = useState(0);
   const [loading, setLoading] = useState(false);
   const { theme } = useThemeStore();
   const { user } = useUserStore();
   const navigate = useNavigate();
-  const location = useLocation();
   const [searchTerm, setSearchTerm] = useState("");
   const inputRef = useRef(null);
 

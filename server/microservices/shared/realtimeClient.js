@@ -45,6 +45,7 @@ export function createRealtimeClient(serviceName = "service") {
   let stopped = false;
   let reconnectTimer = null;
   let streamController = null;
+  let consecutiveFailures = 0;
 
   const emitRemote = (targets, event, payload) => {
     postInternal(`${baseUrl}/internal/realtime/emit`, {
@@ -118,6 +119,7 @@ export function createRealtimeClient(serviceName = "service") {
       if (!res.ok || !res.body) {
         throw new Error(`Presence stream HTTP ${res.status}`);
       }
+      consecutiveFailures = 0;
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -149,8 +151,8 @@ export function createRealtimeClient(serviceName = "service") {
               } else if (msg.type === "offline" && msg.userId) {
                 socketUserMap.delete(String(msg.userId));
               }
-            } catch {
-              // Ignore malformed event chunk
+            } catch (e) {
+              console.log(e);
             }
           }
           boundary = buffer.indexOf("\n\n");
@@ -158,7 +160,13 @@ export function createRealtimeClient(serviceName = "service") {
       }
     } catch (err) {
       if (!stopped && err.name !== "AbortError") {
-        // Retry quietly when realtime service is still booting or restarting
+        consecutiveFailures += 1;
+        const isConnRefused = err.cause?.code === "ECONNREFUSED";
+        if (!isConnRefused || consecutiveFailures === 1 || consecutiveFailures % 10 === 0) {
+          logger.warn(
+            `Presence stream unavailable (${err.cause?.message || err.message}), retrying...`,
+          );
+        }
       }
     }
 

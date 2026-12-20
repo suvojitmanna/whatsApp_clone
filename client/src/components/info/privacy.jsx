@@ -1,19 +1,16 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   FaArrowLeft,
   FaEyeSlash,
-  FaUserLock,
   FaFileContract,
   FaChevronRight,
   FaLock,
-  FaFingerprint,
 } from "react-icons/fa";
-import { MdOutlineTimer, MdSecurity, MdBlock } from "react-icons/md";
+import { MdOutlineTimer, MdBlock } from "react-icons/md";
 import useThemeStore from "../../store/themeStore";
 import { useChatStore } from "../../store/chatStore";
-import { isChatLockConfigured, isBiometricEnabled } from "../../utils/chatLockUtil";
+import { isChatLockConfigured } from "../../utils/chatLockUtil";
 
 const Privacy = () => {
   const navigate = useNavigate();
@@ -22,7 +19,6 @@ const Privacy = () => {
 
   const { blockedContacts = [], lockedChatIds = [] } = useChatStore();
   const isLockActive = isChatLockConfigured();
-  const isBioActive = isBiometricEnabled();
 
   const privacySettings = [
     {
@@ -67,11 +63,10 @@ const Privacy = () => {
       className={`min-h-screen flex flex-col font-sans transition-colors duration-200 select-none ${isDark ? "bg-[#0c1317] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
         }`}
     >
-      <div
-        className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${isDark
-          ? "bg-[#111b21]/95 border-white/10 text-white"
-          : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
-          }`}
+      <div className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${isDark
+        ? "bg-[#111b21]/95 border-white/10 text-white"
+        : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
+        }`}
       >
         <div className="flex items-center gap-3">
           <button
@@ -100,11 +95,10 @@ const Privacy = () => {
       </div>
 
       <div className="flex-1 p-6 max-w-2xl mx-auto w-full">
-        <div
-          className={`mb-6 p-4.5 rounded-2xl border flex items-center justify-between transition-all ${isDark
-            ? "bg-[#1f2c34] border-white/5"
-            : "bg-white border-black/5 shadow-xs"
-            }`}
+        <div className={`mb-6 p-4.5 rounded-2xl border flex items-center justify-between transition-all ${isDark
+          ? "bg-[#1f2c34] border-white/5"
+          : "bg-white border-black/5 shadow-xs"
+          }`}
         >
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-[#00a884]/15 border border-[#00a884]/30 flex items-center justify-center text-[#00a884] text-xl shrink-0">
@@ -140,9 +134,7 @@ const Privacy = () => {
                 }`}
             >
               <div className="flex items-center gap-4">
-                <div
-                  className={`text-xl ${setting.color} p-3 rounded-2xl shrink-0`}
-                >
+                <div className={`text-xl ${setting.color} p-3 rounded-2xl shrink-0`}>
                   {setting.icon}
                 </div>
                 <div>
@@ -154,13 +146,12 @@ const Privacy = () => {
               </div>
 
               <div className="flex items-center gap-2 ml-4 shrink-0">
-                <span
-                  className={`text-xs font-semibold px-2.5 py-1 rounded-full ${setting.value.includes("locked") || setting.value.includes("contacts")
-                    ? isDark
-                      ? "bg-white/10 text-gray-200"
-                      : "bg-gray-100 text-gray-800"
-                    : "text-[#00a884]"
-                    }`}
+                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${setting.value.includes("locked") || setting.value.includes("contacts")
+                  ? isDark
+                    ? "bg-white/10 text-gray-200"
+                    : "bg-gray-100 text-gray-800"
+                  : "text-[#00a884]"
+                  }`}
                 >
                   {setting.value}
                 </span>
@@ -172,11 +163,10 @@ const Privacy = () => {
           ))}
         </div>
 
-        <div
-          className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${isDark
-            ? "bg-[#1f2c34] border-white/5 text-[#8696a0]"
-            : "bg-purple-50 border-purple-200 text-purple-900"
-            }`}
+        <div className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${isDark
+          ? "bg-[#1f2c34] border-white/5 text-[#8696a0]"
+          : "bg-purple-50 border-purple-200 text-purple-900"
+          }`}
         >
           <span className="text-base shrink-0">🔒</span>
           <div>

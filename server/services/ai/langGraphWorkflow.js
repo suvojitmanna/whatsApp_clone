@@ -5,7 +5,7 @@ import { generateAiImage, generateAiSticker } from "./imageGenService.js";
 import { callLlm, callFastLlm } from "./llmProvider.js";
 import { getSystemPromptWithTime } from "./config.js";
 
-export const PERSONA_PROMPTS = {
+const PERSONA_PROMPTS = {
   coder:
     "\nSpecial Persona: You are an elite Senior Software Architect. Prioritize clean, modern, bug-free production code with clear architecture.",
   tutor:
@@ -81,7 +81,6 @@ function parseFollowupList(raw = "") {
       .replace(/^(?:[•\-\*]|\d+[.)])\s*/, "")
       .replace(/^["'`[\]()]+|["'`[\]()]+$/g, "")
       .trim();
-
     const key = cleaned.toLowerCase();
     if (cleaned.length >= 4 && cleaned.length <= 90 && !seen.has(key)) {
       seen.add(key);
@@ -89,7 +88,6 @@ function parseFollowupList(raw = "") {
     }
     if (results.length >= 3) break;
   }
-
   return results;
 }
 
@@ -97,7 +95,6 @@ function stripTrailingSuggestionsBlock(text) {
   if (!text || typeof text !== "string") {
     return { cleanContent: text || "", extracted: [] };
   }
-
   const match = text.match(
     /(?:^|\r?\n)\s*(?:💡\s*)?(?:\*{1,2})?(?:Follow-?up\s+)?Suggestions:?(?:\*{1,2})?\s*[\r\n]+((?:(?:[•\-\*]|\d+[.)])\s*[^\r\n]+[\r\n]*)+)\s*$/i,
   );
@@ -105,7 +102,6 @@ function stripTrailingSuggestionsBlock(text) {
   if (!match) {
     return { cleanContent: text.trim(), extracted: [] };
   }
-
   return {
     cleanContent: text.slice(0, match.index).trim(),
     extracted: parseFollowupList(match[1]),
@@ -118,7 +114,6 @@ async function generateFollowupSuggestions({
   mode = "text",
 }) {
   if (mode === "text" && (!answer || !answer.trim())) return [];
-
   const snippet = String(answer || "").slice(0, 900);
   const systemPrompt =
     "Generate exactly 3 short, specific follow-up suggestions (under 8 words each) strictly based on the assistant's response. Separate them with a pipe character (|). Output ONLY the 3 suggestions separated by |, with no numbering, quotes, emojis, or extra text.";
@@ -220,12 +215,8 @@ async function synthesizerNode(state) {
 
   let contextBlock = "";
   if (searchResults && searchResults.length > 0) {
-    contextBlock = searchResults
-      .map(
-        (r, idx) =>
-          `[Source ${idx + 1}] ${r.title}\nURL: ${r.url}\nSummary: ${r.snippet}`,
-      )
-      .join("\n\n");
+    contextBlock = searchResults.map((r, idx) =>
+      `[Source ${idx + 1}] ${r.title}\nURL: ${r.url}\nSummary: ${r.snippet}`).join("\n\n");
   }
 
   const groundedSystemPrompt = `${getSystemPromptWithTime()}${personaSuffix}
@@ -318,7 +309,8 @@ export async function executeMetaAiWorkflow(
     prompt = promptOrInput.prompt || "";
     chatHistory = promptOrInput.chatHistory || maybeChatHistory || [];
     persona = promptOrInput.persona || maybePersona || "default";
-    publicBaseUrl = promptOrInput.publicBaseUrl || maybeOptions?.publicBaseUrl || "";
+    publicBaseUrl =
+      promptOrInput.publicBaseUrl || maybeOptions?.publicBaseUrl || "";
   } else {
     prompt = promptOrInput || "";
     chatHistory = maybeChatHistory || [];

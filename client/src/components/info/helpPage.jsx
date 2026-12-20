@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import Layout from "../layout/layout";
@@ -14,7 +14,6 @@ import {
   FaPhoneAlt,
   FaCloudUploadAlt,
   FaWhatsapp,
-  FaShieldAlt,
   FaMagic,
   FaRegClock,
   FaThumbsUp,
@@ -25,12 +24,10 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import {
-  MdTranslate,
   MdAutoAwesome,
   MdRecordVoiceOver,
   MdHelpOutline,
   MdArrowBack,
-  MdOutlineTimer,
 } from "react-icons/md";
 import { RxCross2 } from "react-icons/rx";
 import { toast } from "react-toastify";
@@ -371,11 +368,10 @@ const HelpPage = () => {
   };
 
   const leftPanel = (
-    <div
-      className={`h-full w-full flex flex-col border-r select-none transition-colors duration-200 ${isDark
-        ? "bg-[#111b21] border-gray-700/60 text-white"
-        : "bg-white border-gray-200 text-gray-900"
-        }`}
+    <div className={`h-full w-full flex flex-col border-r select-none transition-colors duration-200 ${isDark
+      ? "bg-[#111b21] border-gray-700/60 text-white"
+      : "bg-white border-gray-200 text-gray-900"
+      }`}
     >
       <div className="p-4 md:p-5 pb-3 shrink-0 border-b border-black/5 dark:border-white/5">
         <div className="flex items-center gap-3 mb-3">
@@ -399,11 +395,10 @@ const HelpPage = () => {
         </div>
 
         <div className="relative group">
-          <FaSearch
-            className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-xs transition-colors ${isDark
-              ? "text-gray-400 group-focus-within:text-[#00a884]"
-              : "text-gray-400 group-focus-within:text-[#00a884]"
-              }`}
+          <FaSearch className={`absolute left-3.5 top-1/2 -translate-y-1/2 text-xs transition-colors ${isDark
+            ? "text-gray-400 group-focus-within:text-[#00a884]"
+            : "text-gray-400 group-focus-within:text-[#00a884]"
+            }`}
           />
           <input
             type="text"
@@ -448,8 +443,7 @@ const HelpPage = () => {
                 }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 bg-gradient-to-br ${topic.color} border`}
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 bg-gradient-to-br ${topic.color} border`}
                 >
                   {topic.icon}
                 </div>
@@ -468,11 +462,10 @@ const HelpPage = () => {
                 </div>
               </div>
 
-              <FaChevronRight
-                className={`text-[10px] shrink-0 transition-transform ${isSelected
-                  ? "text-[#00a884] translate-x-0.5"
-                  : "text-gray-500"
-                  }`}
+              <FaChevronRight className={`text-[10px] shrink-0 transition-transform ${isSelected
+                ? "text-[#00a884] translate-x-0.5"
+                : "text-gray-500"
+                }`}
               />
             </button>
           );
@@ -526,15 +519,13 @@ const HelpPage = () => {
   );
 
   const rightContent = (
-    <div
-      className={`h-full w-full flex flex-col font-sans overflow-hidden select-none transition-colors duration-200 ${isDark ? "bg-[#0c1317] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
-        }`}
+    <div className={`h-full w-full flex flex-col font-sans overflow-hidden select-none transition-colors duration-200 ${isDark ? "bg-[#0c1317] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
+      }`}
     >
-      <header
-        className={`h-[60px] px-6 flex items-center justify-between border-b shrink-0 backdrop-blur-md transition-colors ${isDark
-          ? "bg-[#111b21]/95 border-white/10 text-white"
-          : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
-          }`}
+      <header className={`h-[60px] px-6 flex items-center justify-between border-b shrink-0 backdrop-blur-md transition-colors ${isDark
+        ? "bg-[#111b21]/95 border-white/10 text-white"
+        : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
+        }`}
       >
         <div className="flex items-center gap-3">
           {isMobile && (
@@ -591,11 +582,10 @@ const HelpPage = () => {
       <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 scrollbar-thin">
         {selectedTopicId === "overview" && (
           <>
-            <div
-              className={`p-6 rounded-3xl border relative overflow-hidden transition-all ${isDark
-                ? "bg-gradient-to-br from-[#182229] via-[#1f2c34] to-[#182229] border-white/10"
-                : "bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-emerald-500/20 shadow-sm"
-                }`}
+            <div className={`p-6 rounded-3xl border relative overflow-hidden transition-all ${isDark
+              ? "bg-gradient-to-br from-[#182229] via-[#1f2c34] to-[#182229] border-white/10"
+              : "bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-emerald-500/20 shadow-sm"
+              }`}
             >
               <div className="max-w-xl relative z-10">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-3 bg-[#00a884]/15 text-[#00a884] border border-[#00a884]/30">
@@ -708,9 +698,8 @@ const HelpPage = () => {
         {selectedTopicId === "contact" && (
           <div className="max-w-xl mx-auto py-2">
             {supportTicketId ? (
-              <div
-                className={`p-8 rounded-3xl border text-center ${isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-sm"
-                  }`}
+              <div className={`p-8 rounded-3xl border text-center ${isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-sm"
+                }`}
               >
                 <div className="w-16 h-16 rounded-full bg-[#00a884]/15 border border-[#00a884]/30 flex items-center justify-center text-[#00a884] text-3xl mx-auto mb-4">
                   <FaCheckCircle />
@@ -719,9 +708,8 @@ const HelpPage = () => {
                 <p className="text-xs text-[#8696a0] mb-4">
                   Our team has received your ticket and will follow up shortly.
                 </p>
-                <div
-                  className={`p-3.5 rounded-2xl mb-6 inline-flex items-center gap-2 text-xs font-mono font-bold ${isDark ? "bg-black/25 text-emerald-400" : "bg-emerald-50 text-emerald-700"
-                    }`}
+                <div className={`p-3.5 rounded-2xl mb-6 inline-flex items-center gap-2 text-xs font-mono font-bold ${isDark ? "bg-black/25 text-emerald-400" : "bg-emerald-50 text-emerald-700"
+                  }`}
                 >
                   <span>Ticket ID:</span>
                   <span className="text-sm">{supportTicketId}</span>
@@ -740,9 +728,8 @@ const HelpPage = () => {
                 </div>
               </div>
             ) : (
-              <div
-                className={`p-6 rounded-3xl border ${isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-sm"
-                  }`}
+              <div className={`p-6 rounded-3xl border ${isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-sm"
+                }`}
               >
                 <div className="text-center mb-6">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#00a884] to-[#25d366] flex items-center justify-center text-white text-xl mx-auto mb-2.5 shadow-md">
@@ -824,9 +811,8 @@ const HelpPage = () => {
 
         {selectedTopicId !== "overview" && selectedTopicId !== "contact" && activeTopic.highlights && (
           <section className="space-y-4">
-            <div
-              className={`p-5 rounded-2xl border ${isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-xs"
-                }`}
+            <div className={`p-5 rounded-2xl border ${isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-xs"
+              }`}
             >
               <div className="flex items-center gap-3.5 mb-4">
                 <div
@@ -947,11 +933,10 @@ const HelpPage = () => {
           </section>
         )}
 
-        <div
-          className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4 transition-all ${isDark
-            ? "bg-[#182229] border-white/5"
-            : "bg-white border-black/5 shadow-2xs"
-            }`}
+        <div className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4 transition-all ${isDark
+          ? "bg-[#182229] border-white/5"
+          : "bg-white border-black/5 shadow-2xs"
+          }`}
         >
           <div className="text-center sm:text-left">
             <h5 className="font-bold text-xs sm:text-sm mb-0.5">

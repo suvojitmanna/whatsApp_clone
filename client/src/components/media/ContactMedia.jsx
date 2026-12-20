@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa";
 import { VscSearchLarge } from "react-icons/vsc";
@@ -43,7 +43,6 @@ const ContactMedia = ({
   const [selectedItems, setSelectedItems] = useState([]);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showForwardModal, setShowForwardModal] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   const [mediaData, setMediaData] = useState({
     media: [],
@@ -366,7 +365,6 @@ const ContactMedia = ({
     });
   };
   const handleExecuteDelete = async (type) => {
-    setIsDeleting(true);
     try {
       const { deleteMessage } = useChatStore.getState();
       for (const item of selectedItems) {
@@ -380,8 +378,6 @@ const ContactMedia = ({
       setShowDeleteModal(false);
     } catch {
       toast.error("Failed to delete selected items");
-    } finally {
-      setIsDeleting(false);
     }
   };
 

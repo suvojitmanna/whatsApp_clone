@@ -1,4 +1,3 @@
-import React from "react";
 import { MdKeyboardArrowUp, MdKeyboardArrowDown } from "react-icons/md";
 import { TiArrowRight } from "react-icons/ti";
 import { motion, AnimatePresence } from "framer-motion";

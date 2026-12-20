@@ -13,7 +13,7 @@ if (typeof window !== "undefined") {
         localStorage.setItem("layout-storage", JSON.stringify(data));
       }
     }
-  } catch (err) {}
+  } catch {}
 }
 
 const useLayoutStore = create(
@@ -113,7 +113,7 @@ const useLayoutStore = create(
           selectedMessageInfo: null,
         }),
       setShowContactInfo: (value) =>
-        set((state) => ({
+        set(() => ({
           showContactInfo: value,
           ...(value
             ? {
@@ -333,7 +333,7 @@ const useLayoutStore = create(
                   );
               })
               .catch(() => {});
-          } catch (e) {}
+          } catch {}
 
           let updatedSelectedContact = state.selectedContact;
           if (updatedSelectedContact) {

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { MdEventNote, MdOutlineLocationOn } from "react-icons/md";

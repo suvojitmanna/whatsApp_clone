@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaEye, FaLock } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 import { FiCopy, FiCheck } from "react-icons/fi";
@@ -38,7 +38,7 @@ export const MessageImageContent = ({
         setAiAnalysis(analysis);
         toast.success("✨ Meta AI finished analyzing image!");
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to analyze image with Meta AI.");
     } finally {
       setIsAnalyzing(false);
@@ -284,7 +284,7 @@ export const MessageVideoContent = ({
         items: mediaMsgs.length > 0 ? mediaMsgs : undefined,
         initialIndex: idx >= 0 ? idx : 0,
       });
-    } catch (err) {
+    } catch {
       setViewerModalFile({
         url: message.imageOrVideoUrl,
         name: message.fileName || "video.mp4",

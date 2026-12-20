@@ -1,4 +1,3 @@
-import React from "react";
 import { FaCheck, FaPlay, FaStar, FaVideo, FaCamera } from "react-icons/fa";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import VideoThumbnail from "./VideoThumbnail";

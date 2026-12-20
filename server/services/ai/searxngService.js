@@ -1,7 +1,7 @@
 import { AI_CONFIG } from "./config.js";
 import { searchCache } from "./cache.js";
 
-export function cleanSearchQuery(rawPrompt) {
+function cleanSearchQuery(rawPrompt) {
   if (!rawPrompt || typeof rawPrompt !== "string") return "";
   let q = rawPrompt.trim();
 
@@ -15,7 +15,7 @@ export function cleanSearchQuery(rawPrompt) {
   return q || rawPrompt.trim();
 }
 
-export function deriveImageQuery(textQuery) {
+function deriveImageQuery(textQuery) {
   let q = (textQuery || "").trim();
   if (/\b(website|site|homepage|portal|docs|documentation)\b/i.test(q)) {
     const stripped = q

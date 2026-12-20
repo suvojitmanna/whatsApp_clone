@@ -1,46 +1,5 @@
 import axiosInstance from "./url.services";
 
-export const sentOtp = async (phoneNumber, phoneSuffix, email) => {
-  try {
-    const response = await axiosInstance.post("/auth/send-otp", {
-      phoneNumber,
-      phoneSuffix,
-      email,
-    });
-    return response.data;
-  } catch (error) {
-    throw error.response ? error.response.data : error.message;
-  }
-};
-
-export const verifyOtp = async (phoneNumber, phoneSuffix, otp, email) => {
-  try {
-    const response = await axiosInstance.post("/auth/verify-otp", {
-      phoneNumber,
-      phoneSuffix,
-      email,
-      otp,
-    });
-    return response.data;
-  } catch (error) {
-    throw error.response ? error.response.data : error.message;
-  }
-};
-
-export const updateUserProfile = async (formData) => {
-  try {
-    const response = await axiosInstance.put("/auth/update-profile",
-      formData
-    );
-
-    return response;
-  } catch (error) {
-    throw error.response
-      ? error.response.data
-      : error.message;
-  }
-};
-
 export const checkUserAuth = async () => {
   try {
     const { data } = await axiosInstance.get("/auth/check-auth");

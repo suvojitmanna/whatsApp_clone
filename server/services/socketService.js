@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import User from "../models/user.js";
 import Message from "../models/message.js";
 import Conversation from "../models/ConverSation.js";
+import "../models/status.js";
 import handleVideoCallEvent, {
   handleUserCallDisconnect,
 } from "./videoCallService.js";
@@ -304,7 +305,7 @@ function initializeSocket(server) {
         let userObjectId = null;
         try {
           userObjectId = new mongoose.Types.ObjectId(reactionUserId);
-        } catch (e) {
+        } catch {
           userObjectId = null;
         }
 
@@ -478,7 +479,7 @@ function initializeSocket(server) {
               if (foundConv) {
                 resolvedConvId = foundConv._id.toString();
               }
-            } catch (e) {}
+            } catch {}
           }
 
           if (resolvedConvId) {
@@ -571,7 +572,7 @@ function initializeSocket(server) {
               if (foundConv) {
                 resolvedConvId = foundConv._id.toString();
               }
-            } catch (e) {}
+            } catch {}
           }
 
           if (resolvedConvId) {
@@ -649,7 +650,7 @@ function initializeSocket(server) {
                   }
                 }
               }
-            } catch (e) {}
+            } catch {}
           }
 
           if (!resolvedConvId && setBy) {
@@ -670,7 +671,7 @@ function initializeSocket(server) {
                 if (foundConv) {
                   resolvedConvId = foundConv._id.toString();
                 }
-              } catch (e) {}
+              } catch {}
             }
           }
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { FaImage, FaPlay, FaCheckDouble } from "react-icons/fa";
 
 const MessageSkeletonLoader = ({ theme = "dark" }) => {

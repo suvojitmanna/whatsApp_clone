@@ -1,4 +1,3 @@
-import React from "react";
 import { RxCross2 } from "react-icons/rx";
 import { FaStar, FaRegStar } from "react-icons/fa";
 import { RiDeleteBin6Line } from "react-icons/ri";

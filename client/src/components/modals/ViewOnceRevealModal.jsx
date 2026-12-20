@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MdClose, MdLockOutline, MdTimer, MdSecurity } from "react-icons/md";
 import { useChatStore } from "../../store/chatStore";
@@ -10,7 +10,6 @@ export const ViewOnceRevealModal = ({
   onOpened,
 }) => {
   const [timeLeft, setTimeLeft] = useState(5);
-  const [isExpiring, setIsExpiring] = useState(false);
   const timerRef = useRef(null);
   const hasTriggeredOpenRef = useRef(false);
 
@@ -26,7 +25,6 @@ export const ViewOnceRevealModal = ({
   }, [isOpen, message?._id]);
 
   const handleFinishAndExpire = () => {
-    setIsExpiring(true);
     setTimeout(() => {
       onClose();
     }, 250);
@@ -35,7 +33,6 @@ export const ViewOnceRevealModal = ({
   useEffect(() => {
     if (!isOpen) {
       setTimeLeft(5);
-      setIsExpiring(false);
       return;
     }
 

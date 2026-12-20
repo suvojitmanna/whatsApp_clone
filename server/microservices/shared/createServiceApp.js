@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import corsOptions from "../../config/corsConfig.js";
 import { INTERNAL_HEADER, INTERNAL_SECRET } from "./env.js";
 import { createLogger } from "./logger.js";
+import "./registerModels.js";
 
 const MONGO_STATE_MAP = {
   0: "disconnected",

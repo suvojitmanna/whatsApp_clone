@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -7,10 +6,8 @@ import {
   FaFingerprint,
   FaKey,
   FaLock,
-  FaWhatsapp,
-  FaCheckCircle,
 } from "react-icons/fa";
-import { MdSecurity, MdPassword, MdLockOutline } from "react-icons/md";
+import { MdLockOutline } from "react-icons/md";
 import useThemeStore from "../../store/themeStore";
 import { isChatLockConfigured, isBiometricEnabled } from "../../utils/chatLockUtil";
 

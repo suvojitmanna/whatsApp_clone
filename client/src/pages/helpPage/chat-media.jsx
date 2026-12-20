@@ -1,12 +1,9 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   FaArrowLeft,
   FaMagic,
   FaRegClock,
-  FaRegComments,
-  FaCloudUploadAlt,
   FaChevronRight,
   FaHdd,
 } from "react-icons/fa";

@@ -6,7 +6,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const SERVER_ROOT = path.resolve(__dirname, "../..");
-export const REPO_ROOT = path.resolve(SERVER_ROOT, "..");
 
 dotenv.config({ path: path.join(SERVER_ROOT, ".env") });
 dotenv.config();

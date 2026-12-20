@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo, useEffect, useLayoutEffect, useCallback } from "react";
+import { useRef, useState, useMemo, useEffect, useLayoutEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { format } from "date-fns";
@@ -159,7 +159,7 @@ const MessageBuble = ({
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-      } catch (fallbackErr) {
+      } catch {
         window.open(url, "_blank");
       }
     } finally {
@@ -2102,7 +2102,7 @@ const MessageBuble = ({
                           e.stopPropagation();
                           try {
                             await useChatStore.getState().sendScheduledNow?.(message._id);
-                          } catch (err) {
+                          } catch {
                             toast.error("Failed to send now");
                           }
                         }}

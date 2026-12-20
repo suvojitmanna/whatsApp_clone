@@ -5,28 +5,58 @@ import { PORTS, SERVER_ROOT, SERVICE_URLS } from "./shared/env.js";
 import { createLogger } from "./shared/logger.js";
 
 const logger = createLogger("orchestrator");
-
 const SERVICES = [
-  { name: "realtime-service", port: PORTS.realtime, entry: "microservices/realtime-service/index.js" },
-  { name: "auth-service", port: PORTS.auth, entry: "microservices/auth-service/index.js" },
-  { name: "chat-service", port: PORTS.chat, entry: "microservices/chat-service/index.js" },
-  { name: "status-service", port: PORTS.status, entry: "microservices/status-service/index.js" },
-  { name: "ai-service", port: PORTS.ai, entry: "microservices/ai-service/index.js" },
-  { name: "api-gateway", port: PORTS.gateway, entry: "microservices/gateway/index.js" },
+  {
+    name: "realtime-service",
+    port: PORTS.realtime,
+    entry: "microservices/realtime-service/index.js",
+  },
+  {
+    name: "auth-service",
+    port: PORTS.auth,
+    entry: "microservices/auth-service/index.js",
+  },
+  {
+    name: "chat-service",
+    port: PORTS.chat,
+    entry: "microservices/chat-service/index.js",
+  },
+  {
+    name: "status-service",
+    port: PORTS.status,
+    entry: "microservices/status-service/index.js",
+  },
+  {
+    name: "ai-service",
+    port: PORTS.ai,
+    entry: "microservices/ai-service/index.js",
+  },
+  {
+    name: "api-gateway",
+    port: PORTS.gateway,
+    entry: "microservices/gateway/index.js",
+  },
 ];
 
-async function waitForHealth(url, timeoutMs = 20000) {
+async function waitForHealth(url, timeoutMs = 30000) {
   const deadline = Date.now() + timeoutMs;
+  let lastError = null;
   while (Date.now() < deadline) {
     try {
       const res = await fetch(`${url}/health`, {
         signal: AbortSignal.timeout(1500),
       });
       if (res.ok || res.status === 503) return true;
-    } catch {
-      // Service still booting
+      lastError = new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      lastError = err;
     }
     await new Promise((r) => setTimeout(r, 250));
+  }
+  if (lastError) {
+    logger.warn(
+      `Health check timed out for ${url}: ${lastError.cause?.message || lastError.message}`,
+    );
   }
   return false;
 }
@@ -46,7 +76,9 @@ function pipePrefixed(stream, prefix, target) {
   });
   stream.on("end", () => {
     if (buffer.trim().length > 0) {
-      target.write(`${buffer.startsWith("[") ? buffer : `${prefix} ${buffer}`}\n`);
+      target.write(
+        `${buffer.startsWith("[") ? buffer : `${prefix} ${buffer}`}\n`,
+      );
     }
   });
 }
@@ -64,8 +96,8 @@ export async function startAllServices() {
       if (!child.killed && child.exitCode === null) {
         try {
           child.kill(signal);
-        } catch {
-          // Process may have already exited
+        } catch (e) {
+          console.log(e);
         }
       }
     }
@@ -75,8 +107,8 @@ export async function startAllServices() {
         if (child.exitCode === null) {
           try {
             child.kill("SIGKILL");
-          } catch {
-            // Already gone
+          } catch (e) {
+            console.log(e);
           }
         }
       }
@@ -115,7 +147,9 @@ export async function startAllServices() {
     child.on("exit", (code, sig) => {
       children.delete(svc.name);
       if (!shuttingDown) {
-        logger.error(`${svc.name} exited unexpectedly (code=${code}, signal=${sig})`);
+        logger.error(
+          `${svc.name} exited unexpectedly (code=${code}, signal=${sig})`,
+        );
         if (svc.name === "api-gateway") {
           stopAll(code || 1);
         }
@@ -124,33 +158,28 @@ export async function startAllServices() {
 
     return child;
   };
-
   logger.info("Starting WhatsApp microservices cluster...");
 
-  // Boot realtime-service first so presence SSE is ready for other services
   const realtimeSvc = SERVICES[0];
   spawnService(realtimeSvc);
   const rtReady = await waitForHealth(SERVICE_URLS.realtime, 20000);
   logger.info(`realtime-service ${rtReady ? "ready" : "still starting"} on :${realtimeSvc.port}`);
 
-  // Boot domain services in parallel
   const domainServices = SERVICES.slice(1, -1);
   for (const svc of domainServices) {
     spawnService(svc);
   }
   await Promise.all(
     domainServices.map(async (svc) => {
-      const ready = await waitForHealth(`http://127.0.0.1:${svc.port}`, 25000);
+      const ready = await waitForHealth(`http://127.0.0.1:${svc.port}`, 35000);
       logger.info(`${svc.name} ${ready ? "ready" : "still starting"} on :${svc.port}`);
     }),
   );
 
-  // Boot public API Gateway last on port 5000
   const gatewaySvc = SERVICES[SERVICES.length - 1];
   spawnService(gatewaySvc);
   const gwReady = await waitForHealth(SERVICE_URLS.gateway, 15000);
   logger.info(`api-gateway ${gwReady ? "ready" : "still starting"} on :${gatewaySvc.port}`);
-
   logger.info(`All services online. Gateway: http://localhost:${PORTS.gateway}`);
   logger.info(`Aggregated health: http://localhost:${PORTS.gateway}/api/health`);
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from "framer-motion";
 import { RiContactsFill } from "react-icons/ri";
 import { RxCross2 } from "react-icons/rx";

@@ -4,7 +4,7 @@ import { getSocket } from "../services/chatService";
 
 const useUserStore = create(
   persist(
-    (set, get) => ({
+    (set) => ({
       user: null,
       isAuthenticated: false,
       

@@ -199,7 +199,7 @@ export async function decryptSingleMessage(
             decrypted = await decryptText(msg.content, msg.iv, sharedKey);
           }
         }
-      } catch (retryErr) {}
+      } catch {}
     }
 
     if (decrypted !== null) {
@@ -231,7 +231,7 @@ const getStoredPinned = () => {
       }
     }
     return valid;
-  } catch (e) {
+  } catch {
     return {};
   }
 };
@@ -241,7 +241,7 @@ const getStoredStarred = () => {
     const raw = localStorage.getItem("whatsapp_starred_messages");
     if (!raw) return {};
     return JSON.parse(raw);
-  } catch (e) {
+  } catch {
     return {};
   }
 };
@@ -289,7 +289,7 @@ export const useChatStore = create((set, get) => ({
     }
     try {
       localStorage.setItem("whatsapp_locked_chats", JSON.stringify(updated));
-    } catch (e) {}
+    } catch {}
     set({ lockedChatIds: updated });
     return isNowLocked;
   },
@@ -301,7 +301,7 @@ export const useChatStore = create((set, get) => ({
   unlockAllChats: () => {
     try {
       localStorage.removeItem("whatsapp_locked_chats");
-    } catch (e) {}
+    } catch {}
     set({ lockedChatIds: [] });
   },
   liveTranslateEnabled: false,
@@ -406,7 +406,7 @@ export const useChatStore = create((set, get) => ({
         "whatsapp_starred_messages",
         JSON.stringify(current),
       );
-    } catch (e) {}
+    } catch {}
 
     set({ starredMessages: current });
     return isStarred;
@@ -424,7 +424,7 @@ export const useChatStore = create((set, get) => ({
       );
       try {
         localStorage.setItem("whatsapp_blocked_contacts", JSON.stringify(list));
-      } catch (e) {}
+      } catch {}
       set({ blockedContacts: list });
     } catch (error) {
       console.error("fetchBlockedUsers error:", error);
@@ -438,7 +438,7 @@ export const useChatStore = create((set, get) => ({
       const next = [...current, strId];
       try {
         localStorage.setItem("whatsapp_blocked_contacts", JSON.stringify(next));
-      } catch (e) {}
+      } catch {}
       set({ blockedContacts: next });
     }
     try {
@@ -457,7 +457,7 @@ export const useChatStore = create((set, get) => ({
     const next = current.filter((id) => id !== strId && id !== strFallback);
     try {
       localStorage.setItem("whatsapp_blocked_contacts", JSON.stringify(next));
-    } catch (e) {}
+    } catch {}
     set({ blockedContacts: next });
     try {
       await axiosInstance.post("/chat/unblock-user", {
@@ -548,7 +548,7 @@ export const useChatStore = create((set, get) => ({
 
     try {
       useLayoutStore.getState().setSelectedContact(null);
-    } catch (e) {}
+    } catch {}
 
     try {
       await axiosInstance.post("/chat/delete-chat", {
@@ -712,7 +712,7 @@ export const useChatStore = create((set, get) => ({
         "whatsapp_pinned_messages",
         JSON.stringify(newPinned),
       );
-    } catch (e) {}
+    } catch {}
 
     const updateConvPin = (conv) => {
       const cId = conv?._id?.toString();
@@ -777,7 +777,7 @@ export const useChatStore = create((set, get) => ({
           });
         }
       }
-    } catch (e) {}
+    } catch {}
 
     if (emitSocket) {
       const socket = getSocket();
@@ -813,7 +813,6 @@ export const useChatStore = create((set, get) => ({
     secondaryId = null,
     receiverId = null,
     emitSocket = true,
-    unpinnedBy = null,
   ) => {
     if (!conversationId && !secondaryId && !receiverId) return;
     const updated = { ...get().pinnedMessages };
@@ -856,7 +855,7 @@ export const useChatStore = create((set, get) => ({
 
     try {
       localStorage.setItem("whatsapp_pinned_messages", JSON.stringify(updated));
-    } catch (e) {}
+    } catch {}
 
     const updateConvUnpin = (conv) => {
       const cId = conv?._id?.toString();
@@ -908,7 +907,7 @@ export const useChatStore = create((set, get) => ({
           layout.updateSelectedContact({ conversation: nextConv });
         }
       }
-    } catch (e) {}
+    } catch {}
 
     if (emitSocket) {
       const socket = getSocket();
@@ -1144,13 +1143,12 @@ export const useChatStore = create((set, get) => ({
 
     socket.on("message_unpinned", (data) => {
       if (!data) return;
-      const { conversationId, secondaryId, receiverId, unpinnedBy } = data;
+      const { conversationId, secondaryId, receiverId } = data;
       get().unpinMessage(
         conversationId,
         secondaryId,
         receiverId,
         false,
-        unpinnedBy,
       );
     });
 
@@ -1247,7 +1245,7 @@ export const useChatStore = create((set, get) => ({
               "whatsapp_blocked_contacts",
               JSON.stringify(next),
             );
-          } catch (e) {}
+          } catch {}
           set({ blockedContacts: next });
         }
       }
@@ -1264,7 +1262,7 @@ export const useChatStore = create((set, get) => ({
             "whatsapp_blocked_contacts",
             JSON.stringify(next),
           );
-        } catch (e) {}
+        } catch {}
         set({ blockedContacts: next });
       }
     });
@@ -2109,7 +2107,7 @@ export const useChatStore = create((set, get) => ({
         if (isCurrent) {
           try {
             useLayoutStore.getState().setSelectedContact(null);
-          } catch (e) {}
+          } catch {}
         }
 
         return {
@@ -2302,14 +2300,14 @@ export const useChatStore = create((set, get) => ({
               dbDisappearingDurations,
               dbDisappearingEvents,
             );
-        } catch (e) {}
+        } catch {}
 
         try {
           localStorage.setItem(
             "whatsapp_pinned_messages",
             JSON.stringify(syncedPins),
           );
-        } catch (e) {}
+        } catch {}
         set({ pinnedMessages: syncedPins });
       }
 
@@ -2415,7 +2413,7 @@ export const useChatStore = create((set, get) => ({
               selectedContact.publicKey = freshKey;
             }
           }
-        } catch (e) {}
+        } catch {}
       }
 
       if (!peerPubKey && peerId) {
@@ -2547,7 +2545,7 @@ export const useChatStore = create((set, get) => ({
       try {
         const resp = await axiosInstance.get(`/auth/public-key/${receiverId}`);
         peerPubKey = resp.data?.data?.publicKey || resp.data?.publicKey;
-      } catch (e) {}
+      } catch {}
     }
 
     if (!peerPubKey && !isActuallyGroup) {
@@ -2623,7 +2621,7 @@ export const useChatStore = create((set, get) => ({
     if (replyMessageStr) {
       try {
         parsedReplyMessage = JSON.parse(replyMessageStr);
-      } catch (e) {}
+      } catch {}
     }
 
     const layoutState = useLayoutStore.getState?.() || {};
@@ -2680,7 +2678,7 @@ export const useChatStore = create((set, get) => ({
           typeof pollDataRaw === "string"
             ? JSON.parse(pollDataRaw)
             : pollDataRaw;
-      } catch (e) {}
+      } catch {}
     }
 
     let parsedEventData = null;
@@ -2690,7 +2688,7 @@ export const useChatStore = create((set, get) => ({
           typeof eventDataRaw === "string"
             ? JSON.parse(eventDataRaw)
             : eventDataRaw;
-      } catch (e) {}
+      } catch {}
     }
 
     let parsedContactData = null;
@@ -2700,7 +2698,7 @@ export const useChatStore = create((set, get) => ({
           typeof contactDataRaw === "string"
             ? JSON.parse(contactDataRaw)
             : contactDataRaw;
-      } catch (e) {}
+      } catch {}
     }
 
     const splitBillDataRaw = formData.get("splitBillData");
@@ -2711,7 +2709,7 @@ export const useChatStore = create((set, get) => ({
           typeof splitBillDataRaw === "string"
             ? JSON.parse(splitBillDataRaw)
             : splitBillDataRaw;
-      } catch (e) {}
+      } catch {}
     }
 
     const locationDataRaw = formData.get("locationData");
@@ -2722,7 +2720,7 @@ export const useChatStore = create((set, get) => ({
           typeof locationDataRaw === "string"
             ? JSON.parse(locationDataRaw)
             : locationDataRaw;
-      } catch (e) {}
+      } catch {}
     }
 
     const isTimeCapsule =
@@ -2877,7 +2875,7 @@ export const useChatStore = create((set, get) => ({
           });
         }
       }
-    } catch (e) {}
+    } catch {}
 
     try {
       const { data } = await axiosInstance.post(
@@ -3021,7 +3019,7 @@ export const useChatStore = create((set, get) => ({
             });
           }
         }
-      } catch (e) {}
+      } catch {}
 
       return savedMessage;
     } catch (error) {
@@ -4303,7 +4301,7 @@ export const useChatStore = create((set, get) => ({
               }
               peerPubKey = freshKey;
             }
-          } catch (e) {}
+          } catch {}
         }
 
         if (peerId && peerPubKey && currentUserId) {

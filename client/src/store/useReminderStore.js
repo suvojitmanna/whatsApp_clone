@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 const STORAGE_KEY = "whatsapp_reminders_v1";
 
-export const playReminderChime = () => {
+const playReminderChime = () => {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
@@ -42,7 +42,7 @@ const loadInitialReminders = () => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : [];
-  } catch (e) {
+  } catch {
     return [];
   }
 };

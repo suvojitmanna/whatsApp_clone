@@ -64,7 +64,7 @@ export const initializeSocket = () => {
   return socket;
 };
 
-export const emitUserConnected = () => {
+const emitUserConnected = () => {
   if (!socket) return;
 
   const user = useUserStore.getState().user;

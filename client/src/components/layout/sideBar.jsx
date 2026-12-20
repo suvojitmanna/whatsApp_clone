@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import useThemeStore from "../../store/themeStore";
 import useUserStore from "../../store/useUserStore";
@@ -89,9 +89,7 @@ const sideBar = () => {
 
   const sidebarContent = (
     <>
-      <div
-        className={`${isMobile ? "flex flex-row justify-around w-full" : "flex flex-col gap-3 items-center"}`}
-      >
+      <div className={`${isMobile ? "flex flex-row justify-around w-full" : "flex flex-col gap-3 items-center"}`}>
         <Link to="/" title="Chats" aria-label="Chats">
           <motion.div
             whileHover={{ scale: 1.1 }}
@@ -121,23 +119,15 @@ const sideBar = () => {
             className={getIconClass("status")}
             title="Status"
           >
-            <MdRadioButtonChecked
-              className={`h-6 w-6 transition-colors duration-200 ${hasUnreadStatus && activeTab !== "status" ? "text-[#25d366]" : ""
-                }`}
+            <MdRadioButtonChecked className={`h-6 w-6 transition-colors duration-200 ${hasUnreadStatus && activeTab !== "status" ? "text-[#25d366]" : ""}`}
             />
             {hasUnreadStatus && (
-              <span
-                className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#f0f2f5] dark:ring-[#111b21] shadow-xs"
-                title="New status update"
-              />
+              <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#f0f2f5] dark:ring-[#111b21] shadow-xs" title="New status update" />
             )}
           </motion.div>
         </Link>
 
-        <div
-          className={`h-px sm:w-12 self-center ${isDark ? "bg-white/15" : "bg-black/15"
-            }`}
-        />
+        <div className={`h-px sm:w-12 self-center ${isDark ? "bg-white/15" : "bg-black/15"}`} />
 
         <button
           type="button"
@@ -178,11 +168,10 @@ const sideBar = () => {
 
       {!isMobile && <div className="flex-grow" />}
 
-      <div
-        className={`${isMobile
-          ? "flex flex-row justify-between items-center w-full px-6"
-          : "flex flex-col gap-3 items-center"
-          }`}
+      <div className={`${isMobile
+        ? "flex flex-row justify-between items-center w-full px-6"
+        : "flex flex-col gap-3 items-center"
+        }`}
       >
         <button
           type="button"
@@ -217,8 +206,7 @@ const sideBar = () => {
                 className="h-9 w-9 object-cover"
               />
             ) : (
-              <FaUserCircle
-                className={`h-9 w-9 ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}
+              <FaUserCircle className={`h-9 w-9 ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}
               />
             )}
           </motion.div>
@@ -239,16 +227,14 @@ const sideBar = () => {
     </>
   );
   return (
-    <div
-      className={`
-    ${isMobile
-          ? "fixed bottom-0 left-0 right-0 h-20 px-4"
-          : "w-20 h-screen flex-col py-8"
-        } 
+    <div className={` ${isMobile
+      ? "fixed bottom-0 left-0 right-0 h-20 px-4"
+      : "w-20 h-screen flex-col py-8"
+      } 
     ${theme === "dark"
-          ? "bg-[#111b21] border-[#222d34]"
-          : "bg-[#f0f2f5] border-gray-200"
-        } 
+        ? "bg-[#111b21] border-[#222d34]"
+        : "bg-[#f0f2f5] border-gray-200"
+      } 
     border-t-[1px] md:border-r-[1px] flex items-center z-50 shadow-2xl
   `}
     >

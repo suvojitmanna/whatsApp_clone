@@ -1,4 +1,3 @@
-import React from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { RiDeleteBin6Line } from "react-icons/ri";
@@ -77,7 +76,7 @@ export const MessageDeleteModal = ({
                     try {
                       await deleteMessage(deleteModal._id, "everyone");
                       toast.success("Message deleted for everyone");
-                    } catch (error) {
+                    } catch {
                       toast.error("Failed to delete message");
                     } finally {
                       setDeleteModal(null);
@@ -105,7 +104,7 @@ export const MessageDeleteModal = ({
                 try {
                   await deleteMessage(deleteModal._id, "me");
                   toast.success("Message deleted for me");
-                } catch (error) {
+                } catch {
                   toast.error("Failed to delete message");
                 } finally {
                   setDeleteModal(null);

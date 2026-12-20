@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect, useCallback } from "react";
+import { useState, useRef, useMemo, useEffect, useCallback } from "react";
 import { FaUser } from "react-icons/fa";
 import { FaUserShield } from "react-icons/fa6";
 import { FiUserPlus, FiTag, FiSearch } from "react-icons/fi";
@@ -180,11 +180,10 @@ const ContactInfoGroupMembersSection = ({
 
           {groupParticipants.length > 5 && (
             <div className="px-2 py-1">
-              <div
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${theme === "dark"
-                  ? "bg-[#202c33] border-white/5 text-white"
-                  : "bg-gray-100 border-gray-200 text-gray-900"
-                  }`}
+              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${theme === "dark"
+                ? "bg-[#202c33] border-white/5 text-white"
+                : "bg-gray-100 border-gray-200 text-gray-900"
+                }`}
               >
                 <FiSearch size={14} className="text-[#8696a0] shrink-0" />
                 <input
@@ -240,9 +239,8 @@ const ContactInfoGroupMembersSection = ({
                     }`}
                 >
                   <div className="relative shrink-0">
-                    <div
-                      className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center ${theme === "dark" ? "bg-[#2a3942]" : "bg-gray-100"
-                        } border ${theme === "dark" ? "border-transparent" : "border-gray-200"}`}
+                    <div className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center ${theme === "dark" ? "bg-[#2a3942]" : "bg-gray-100"
+                      } border ${theme === "dark" ? "border-transparent" : "border-gray-200"}`}
                     >
                       {member?.profilePicture && !member.profilePicture.includes("default-avatar") ? (
                         <img
@@ -255,8 +253,7 @@ const ContactInfoGroupMembersSection = ({
                           <FaUser size={16} className="text-white/80" />
                         </div>
                       ) : (
-                        <div
-                          className="w-full h-full flex items-center justify-center text-white font-semibold text-[15px]"
+                        <div className="w-full h-full flex items-center justify-center text-white font-semibold text-[15px]"
                           style={{ backgroundColor: getAvatarColor(displayName) }}
                         >
                           {(displayName[0] || "U").toUpperCase()}
@@ -294,11 +291,10 @@ const ContactInfoGroupMembersSection = ({
                           </span>
                         )}
                         {isAdmin && (
-                          <span
-                            className={`text-[11px] font-normal px-2 py-0.5 rounded ${theme === "dark"
-                              ? "bg-[#16312e] text-[#00a884]"
-                              : "bg-[#e0f0e9] text-[#00897b]"
-                              } shrink-0`}
+                          <span className={`text-[11px] font-normal px-2 py-0.5 rounded ${theme === "dark"
+                            ? "bg-[#16312e] text-[#00a884]"
+                            : "bg-[#e0f0e9] text-[#00897b]"
+                            } shrink-0`}
                           >
                             Group admin
                           </span>
@@ -350,9 +346,8 @@ const ContactInfoGroupMembersSection = ({
                         )}
                       </div>
                     ) : (
-                      <p
-                        className={`text-[12.5px] truncate font-normal leading-tight mt-0.5 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
-                          }`}
+                      <p className={`text-[12.5px] truncate font-normal leading-tight mt-0.5 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
+                        }`}
                       >
                         {memberAbout}
                       </p>
@@ -412,16 +407,11 @@ const ContactInfoGroupMembersSection = ({
               <button
                 type="button"
                 onClick={() => setShowAllMembers((prev) => !prev)}
-                className={`w-full flex items-center justify-between p-2.5 mt-1 rounded-lg cursor-pointer transition-colors ${theme === "dark" ? "hover:bg-white/[0.05] text-[#00a884]" : "hover:bg-gray-50 text-[#00a884]"
-                  }`}
+                className={`w-full flex items-center justify-between p-2.5 mt-1 rounded-lg cursor-pointer transition-colors ${theme === "dark" ? "hover:bg-white/[0.05] text-[#00a884]" : "hover:bg-gray-50 text-[#00a884]"}`}
               >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-[#00a884]/10 text-[#00a884] flex items-center justify-center shrink-0">
-                    <MdKeyboardArrowDown
-                      size={20}
-                      className={`transition-transform duration-200 ${showAllMembers ? "rotate-180" : ""
-                        }`}
-                    />
+                    <MdKeyboardArrowDown size={20} className={`transition-transform duration-200 ${showAllMembers ? "rotate-180" : ""}`} />
                   </div>
                   <span className="text-[14px] font-medium">
                     {showAllMembers
@@ -441,16 +431,14 @@ const ContactInfoGroupMembersSection = ({
               }`}
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div
-                className={`flex items-center justify-center w-10 h-10 rounded-full ${theme === "dark" ? "bg-[#16312e] text-[#00a884]" : "bg-[#e0f0e9] text-[#00897b]"
-                  } shrink-0`}
+              <div className={`flex items-center justify-center w-10 h-10 rounded-full ${theme === "dark" ? "bg-[#16312e] text-[#00a884]" : "bg-[#e0f0e9] text-[#00897b]"
+                } shrink-0`}
               >
                 <MdHistory size={20} />
               </div>
               <div className="min-w-0">
-                <h5
-                  className={`text-[14.5px] font-medium leading-snug ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                    }`}
+                <h5 className={`text-[14.5px] font-medium leading-snug ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                  }`}
                 >
                   See member changes
                 </h5>

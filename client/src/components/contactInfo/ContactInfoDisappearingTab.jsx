@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
@@ -50,10 +49,7 @@ const ContactInfoDisappearingTab = ({
         </div>
 
         <div className="px-6 mb-6">
-          <h3
-            className={`text-[15px] font-semibold mb-2.5 ${isDark ? "text-[#53bdeb]" : "text-[#027eb5]"
-              }`}
-          >
+          <h3 className={`text-[15px] font-semibold mb-2.5 ${isDark ? "text-[#53bdeb]" : "text-[#027eb5]"}`}>
             Make messages in this chat disappear
           </h3>
           <p className="text-[13.5px] leading-relaxed text-[#8696a0]">
@@ -92,8 +88,7 @@ const ContactInfoDisappearingTab = ({
                     )}
                   </div>
                 </div>
-                <span
-                  className={`text-[15px] transition-colors ${isSelected
+                <span className={`text-[15px] transition-colors ${isSelected
                     ? isDark
                       ? "text-white font-medium"
                       : "text-gray-900 font-medium"
@@ -161,8 +156,7 @@ const ContactInfoDisappearingTab = ({
                     )}
                   </div>
                 </div>
-                <span
-                  className={`text-[15px] transition-colors ${isSelected
+                <span className={`text-[15px] transition-colors ${isSelected
                     ? isDark
                       ? "text-white font-medium"
                       : "text-gray-900 font-medium"

@@ -1,4 +1,3 @@
-import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { FaStar, FaRegStar, FaFileAlt } from "react-icons/fa";

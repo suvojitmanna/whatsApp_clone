@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BsEmojiSmile } from "react-icons/bs";
 import { FaPlus, FaArrowLeft } from "react-icons/fa";
@@ -136,7 +136,7 @@ const ReactionDetailsModal = ({
       }
     });
     return Object.entries(map)
-      .filter(([_, count]) => count > 0)
+      .filter(([, count]) => count > 0)
       .map(([emoji, count]) => ({ emoji, count }));
   }, [reactions]);
 

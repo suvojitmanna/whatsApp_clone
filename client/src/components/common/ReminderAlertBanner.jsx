@@ -1,4 +1,3 @@
-import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MdOutlineAlarm, MdClose, MdNorthWest } from "react-icons/md";
 import useReminderStore from "../../store/useReminderStore";

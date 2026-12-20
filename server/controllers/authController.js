@@ -121,7 +121,6 @@ const verifyOtp = async (req, res) => {
     }
 
     const token = generateToken(user?._id);
-
     res.cookie("auth_token", token, {
       ...getAuthCookieOptions(req),
       maxAge: 1000 * 60 * 60 * 24 * 365,
@@ -284,9 +283,7 @@ const getAllUsers = async (req, res) => {
     const users = await User.find({
       _id: { $ne: loggedInUserId },
     })
-      .select(
-        "username profilePicture lastSeen isOnline phoneSuffix phoneNumber about aboutUpdatedAt email publicKey isAI isVerified",
-      )
+      .select("username profilePicture lastSeen isOnline phoneSuffix phoneNumber about aboutUpdatedAt email publicKey isAI isVerified")
       .lean();
 
     const conversations = await Conversation.find({
@@ -295,8 +292,7 @@ const getAllUsers = async (req, res) => {
     })
       .populate({
         path: "lastMessage",
-        select:
-          "content sender receiver createdAt isEncrypted iv contentType imageOrVideoUrl fileName fileSize pollData contactData eventData edited editedAt deletedFor messageStatus readBy deliveredTo isSystemMessage systemAction",
+        select: "content sender receiver createdAt isEncrypted iv contentType imageOrVideoUrl fileName fileSize pollData contactData eventData edited editedAt deletedFor messageStatus readBy deliveredTo isSystemMessage systemAction",
         populate: {
           path: "sender receiver",
           select: "username profilePicture email phoneNumber publicKey",

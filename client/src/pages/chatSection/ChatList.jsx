@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import useThemeStore from "../../store/themeStore";
@@ -128,7 +128,7 @@ const ContactAvatar = ({ contact }) => {
   );
 };
 
-export const getPinnedItemTypeAndLabel = (msg) => {
+const getPinnedItemTypeAndLabel = (msg) => {
   if (!msg) return { type: "message", target: "a message" };
   const contentType = msg.contentType;
   const content = typeof msg.content === "string" ? msg.content : "";
@@ -549,7 +549,7 @@ const getLastMessagePreview = (lastMessage) => {
   if (typeof pollData === "string") {
     try {
       pollData = JSON.parse(pollData);
-    } catch (e) {
+    } catch {
       pollData = null;
     }
   }
@@ -558,7 +558,7 @@ const getLastMessagePreview = (lastMessage) => {
   if (typeof eventData === "string") {
     try {
       eventData = JSON.parse(eventData);
-    } catch (e) {
+    } catch {
       eventData = null;
     }
   }
@@ -567,7 +567,7 @@ const getLastMessagePreview = (lastMessage) => {
   if (typeof contactData === "string") {
     try {
       contactData = JSON.parse(contactData);
-    } catch (e) {
+    } catch {
       contactData = null;
     }
   }
@@ -668,7 +668,7 @@ const getLastMessagePreview = (lastMessage) => {
     if (typeof bill === "string") {
       try {
         bill = JSON.parse(bill);
-      } catch (e) {}
+      } catch {}
     }
     const title = bill?.title || "Split Bill";
     const amount = bill?.totalAmount ? ` (${bill?.currency || "₹"}${bill?.totalAmount})` : "";
@@ -684,7 +684,7 @@ const getLastMessagePreview = (lastMessage) => {
     if (typeof loc === "string") {
       try {
         loc = JSON.parse(loc);
-      } catch (e) {}
+      } catch {}
     }
     const locName = loc?.name || "Live Location";
     return {
@@ -812,89 +812,7 @@ const getLastMessagePreview = (lastMessage) => {
   return null;
 };
 
-export const getFullMessageTooltip = (lastMsg) => {
-  if (!lastMsg) return "";
-  if (lastMsg.deletedForEveryone) return "This message was deleted";
-  if (lastMsg.isViewOnce) return "View once message";
-  if (isGroupSystemMessage(lastMsg)) {
-    const currentUser = useUserStore.getState()?.user;
-    return (
-      getFormattedGroupSystemText(
-        lastMsg,
-        currentUser?._id,
-        currentUser?.username
-      ) ||
-      lastMsg.content ||
-      ""
-    );
-  }
-  if (lastMsg.contentType === "poll" || lastMsg.pollData) {
-    let pData = lastMsg.pollData;
-    if (typeof pData === "string") {
-      try {
-        pData = JSON.parse(pData);
-      } catch { }
-    }
-    const q = pData?.question || lastMsg.content || "Poll";
-    const opts =
-      pData?.options
-        ?.map(
-          (o, idx) =>
-            `${idx + 1}. ${typeof o === "string" ? o : o?.text || ""}`
-        )
-        .join("\n") || "";
-    return opts ? `Poll: ${q}\n${opts}` : `Poll: ${q}`;
-  }
-  if (lastMsg.contentType === "image" || lastMsg.contentType === "photo") {
-    const caption =
-      lastMsg.content && lastMsg.content !== "Photo"
-        ? `Photo: ${lastMsg.content}`
-        : "Photo";
-    return caption;
-  }
-  if (lastMsg.contentType === "video") {
-    const caption =
-      lastMsg.content && lastMsg.content !== "Video"
-        ? `Video: ${lastMsg.content}`
-        : "Video";
-    return caption;
-  }
-  if (lastMsg.contentType === "document" || lastMsg.fileName) {
-    return `Document: ${lastMsg.fileName || lastMsg.content || "File"}`;
-  }
-  if (lastMsg.contentType === "audio") {
-    return "Voice message";
-  }
-  if (lastMsg.contentType === "sticker") {
-    return "Sticker";
-  }
-  if (lastMsg.contentType === "contact") {
-    return `Contact: ${lastMsg.contactData?.name || lastMsg.content || ""}`;
-  }
-  if (lastMsg.contentType === "event") {
-    return `Event: ${lastMsg.eventData?.title || lastMsg.content || ""}`;
-  }
-  if (lastMsg.contentType === "split_bill") {
-    return `Split Bill: ${lastMsg.splitBillData?.title || lastMsg.content || ""}`;
-  }
-  if (lastMsg.contentType === "location") {
-    return `Location: ${lastMsg.locationData?.name || lastMsg.content || ""}`;
-  }
-  if (lastMsg.contentType === "time_capsule" || lastMsg.isTimeCapsule) {
-    return `Time Capsule: ${lastMsg.timeCapsuleHint || "Confidential"}`;
-  }
-  if (
-    lastMsg.contentType === "call_link" ||
-    Boolean(lastMsg.callLinkData) ||
-    (typeof lastMsg.content === "string" &&
-      lastMsg.content.includes("call.whatsapp.com"))
-  ) {
-    return lastMsg.content || "WhatsApp call link";
-  }
-  return typeof lastMsg.content === "string" ? lastMsg.content : "";
-};
-
-export const isChatPinned = (contact, pinnedList) => {
+const isChatPinned = (contact, pinnedList) => {
   if (!contact || !pinnedList || pinnedList.length === 0) return false;
   const candidates = [
     contact._id,
@@ -905,7 +823,7 @@ export const isChatPinned = (contact, pinnedList) => {
   return candidates.some((id) => pinnedList.map(String).includes(id));
 };
 
-export const isChatArchived = (contact, archivedList) => {
+const isChatArchived = (contact, archivedList) => {
   if (!contact || !archivedList || archivedList.length === 0) return false;
   const candidates = [
     contact._id,
@@ -916,7 +834,7 @@ export const isChatArchived = (contact, archivedList) => {
   return candidates.some((id) => archivedList.map(String).includes(id));
 };
 
-export const isChatMuted = (contact, mutedMap) => {
+const isChatMuted = (contact, mutedMap) => {
   if (!contact || !mutedMap) return false;
   const candidates = [
     contact._id,
@@ -932,7 +850,7 @@ export const isChatMuted = (contact, mutedMap) => {
   });
 };
 
-export const isChatMarkedUnread = (contact, unreadList) => {
+const isChatMarkedUnread = (contact, unreadList) => {
   if (!contact || !unreadList || unreadList.length === 0) return false;
   const candidates = [
     contact._id,
@@ -947,7 +865,7 @@ const ChatList = ({ contacts }) => {
   const { user } = useUserStore();
   const navigate = useNavigate();
   const { isUserTyping } = useChatStore();
-  const onlineUsers = useChatStore((state) => state.onlineUsers);
+  useChatStore((state) => state.onlineUsers);
   const isUserOnline = useChatStore((state) => state.isUserOnline);
   const getGroupOnlineCount = useChatStore((state) => state.getGroupOnlineCount);
   const pinnedMessages = useChatStore((state) => state.pinnedMessages);
@@ -1288,8 +1206,6 @@ const ChatList = ({ contacts }) => {
     });
     return list;
   }, [availableLists]);
-
-  const totalUnreadCount = listCounts.Unread;
 
   const filteredContact = useMemo(() => {
     if (!contacts) return [];

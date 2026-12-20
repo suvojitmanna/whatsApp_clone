@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoClose, IoTimeOutline, IoCalendarOutline } from "react-icons/io5";
 import { MdOutlineSchedule, MdCalendarToday, MdAccessTime } from "react-icons/md";

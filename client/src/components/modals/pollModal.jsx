@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import useOutsideClick from "../../hook/useOutsideClick";
 import { FaRegFaceSmile, FaSquarePollHorizontal } from 'react-icons/fa6';
 import { AnimatePresence, motion } from "framer-motion"

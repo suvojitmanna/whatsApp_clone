@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import useThemeStore from "../../store/themeStore";
 import { toast } from "react-toastify";
 import {
@@ -179,10 +179,8 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
       </div>
 
       <div className="px-4 pb-3 shrink-0">
-        <div
-          className={`p-1 rounded-xl flex items-center gap-1 ${isDark ? "bg-[#182229]" : "bg-[#f0f2f5]"
-            }`}
-        >
+        <div className={`p-1 rounded-xl flex items-center gap-1 ${isDark ? "bg-[#182229]" : "bg-[#f0f2f5]"
+            }`}>
           <button
             type="button"
             onClick={() => setActiveMode("phone")}

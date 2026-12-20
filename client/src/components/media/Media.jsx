@@ -1,35 +1,13 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  FaArrowLeft,
-  FaSearch,
-  FaPlay,
-  FaVideo,
-  FaCamera,
-  FaFileAlt,
-  FaFilePdf,
-  FaFileWord,
-  FaFileExcel,
-  FaFileArchive,
-  FaCheck,
-  FaStar,
-  FaRegStar,
-} from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { FaArrowLeft, FaSearch, FaFileAlt } from "react-icons/fa";
 import { VscSearchLarge } from "react-icons/vsc";
-import { FiDownload, FiExternalLink, FiLink } from "react-icons/fi";
+import { FiLink } from "react-icons/fi";
 import { HiOutlinePhotograph } from "react-icons/hi";
-import {
-  MdOutlineCheckBox,
-  MdCheck,
-  MdOutlineContentCopy,
-  MdOutlineKeyboardArrowDown,
-} from "react-icons/md";
+import { MdOutlineCheckBox } from "react-icons/md";
 import { BsFilterLeft } from "react-icons/bs";
 import { RxCross2 } from "react-icons/rx";
-import { IoArrowForward } from "react-icons/io5";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import { format, isToday, isYesterday } from "date-fns";
 import { toast } from "react-toastify";
 import useThemeStore from "../../store/themeStore";
 import useUserStore from "../../store/useUserStore";
@@ -45,20 +23,15 @@ import { FALLBACK_DOCS, FALLBACK_LINKS, FALLBACK_MEDIA } from "../../assets/rawD
 export { WhatsAppMediaFolderIcon } from "../common/Icons";
 
 import {
-  formatDocSize,
-  formatVideoDuration,
   parseFileSize,
-  getFileIcon,
   formatDateGroup,
   calculateTotalSize,
-  getSenderDisplay,
   getAttachedMessage,
-  VideoThumbnail,
   MediaSkeletonLoader,
   MediaTabContent,
   DocsTabContent,
   LinksTabContent,
-  MediaActionBar
+  MediaActionBar,
 } from "./mediaView";
 
 const Media = ({
@@ -421,7 +394,7 @@ const Media = ({
               let domain = "";
               try {
                 domain = new URL(cleanUrl).hostname;
-              } catch (e) {
+              } catch {
                 domain = cleanUrl;
               }
               rawLinks.unshift({

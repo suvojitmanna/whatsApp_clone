@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, useCallback, useMemo } from "react";
+import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
 import axiosInstance from "../../services/url.services";
@@ -29,14 +29,6 @@ import {
   ContactInfoMemberChangesTab,
   ContactInfoListsTab,
 } from "./index.js";
-import {
-  WhatsAppSwitch,
-  ActionButton,
-  formatMemberChangeDate,
-  AVATAR_BG_COLORS,
-} from "./shared.jsx";
-
-export { WhatsAppSwitch, ActionButton, formatMemberChangeDate, AVATAR_BG_COLORS };
 
 const ContactInfo = () => {
   const contactInfoRef = useRef(null);
@@ -88,7 +80,6 @@ const ContactInfo = () => {
     unblockContact,
     clearChat,
     conversations,
-    users: allChatUsers,
     getGroupOnlineCount,
     onlineUsers,
     checkUserStatus,
@@ -889,7 +880,7 @@ const ContactInfo = () => {
       return;
     }
     try {
-      const { data } = await axiosInstance.put(`/chat/group/${convId}`, {
+      await axiosInstance.put(`/chat/group/${convId}`, {
         groupAdmin: newAdmins,
       });
       useChatStore.getState().updateGroupInfo(convId, {
@@ -1355,8 +1346,7 @@ const ContactInfo = () => {
           )}
 
           {confirmModalConfig && (
-            <div
-              className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px] animate-in fade-in duration-150 select-none"
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px] animate-in fade-in duration-150 select-none"
               onClick={() => setConfirmModalConfig(null)}
             >
               <div
@@ -1366,8 +1356,7 @@ const ContactInfo = () => {
                   : "bg-white border-black/10 text-[#111b21]"
                   }`}
               >
-                <h3
-                  className={`text-[19px] sm:text-[20px] font-semibold leading-snug mb-3 break-words ${theme === "dark" ? "text-white" : "text-gray-900"
+                <h3 className={`text-[19px] sm:text-[20px] font-semibold leading-snug mb-3 break-words ${theme === "dark" ? "text-white" : "text-gray-900"
                     }`}
                 >
                   {confirmModalConfig.title}

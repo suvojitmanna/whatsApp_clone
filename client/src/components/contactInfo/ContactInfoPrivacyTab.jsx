@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
@@ -49,7 +49,9 @@ const ContactInfoPrivacyTab = ({
           disableLinkPreviews: false,
         });
       }
-    } catch { }
+    } catch (e) {
+      console.log(e);
+    }
   }, [chatId]);
 
   const handleToggleAdvancedPrivacy = (key = "enabled") => {
@@ -105,67 +107,47 @@ const ContactInfoPrivacyTab = ({
         </p>
         <div className="w-full space-y-4 mb-6">
           <div className="flex items-center gap-3.5">
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-                }`}
-            >
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"}`}>
               <FaLock size={14} className="text-[#00a884]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h4
-                className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
-                  }`}
-              >
+              <h4 className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"}`}>
                 Text and voice messages
               </h4>
               <p className="text-[12px] text-[#8696a0]">End-to-end encrypted</p>
             </div>
           </div>
           <div className="flex items-center gap-3.5">
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-                }`}
-            >
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"}`}>
               <FaPhone size={13} className="text-[#00a884]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h4
-                className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
-                  }`}
-              >
+              <h4 className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"}`}>
                 Audio and video calls
               </h4>
               <p className="text-[12px] text-[#8696a0]">End-to-end encrypted</p>
             </div>
           </div>
           <div className="flex items-center gap-3.5">
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-                }`}
-            >
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"}`}>
               <FaCamera size={13} className="text-[#00a884]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h4
-                className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
-                  }`}
-              >
+              <h4 className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"}`}>
                 Photos, videos and documents
               </h4>
               <p className="text-[12px] text-[#8696a0]">End-to-end encrypted</p>
             </div>
           </div>
           <div className="flex items-center gap-3.5">
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-                }`}
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
+              }`}
             >
               <FaMapMarkerAlt size={14} className="text-[#00a884]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h4
-                className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
-                  }`}
+              <h4 className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
+                }`}
               >
                 Location sharing
               </h4>
@@ -173,9 +155,8 @@ const ContactInfoPrivacyTab = ({
             </div>
           </div>
           <div className="flex items-center gap-3.5">
-            <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-                }`}
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
+              }`}
             >
               <FaCircle size={13} className="text-[#00a884]" />
             </div>
@@ -231,12 +212,7 @@ const ContactInfoPrivacyTab = ({
           />
         </div>
 
-        <h3
-          className={`text-[17px] sm:text-[18px] font-semibold leading-snug m-3 text-center sm:text-left ${isDark ? "text-[#e9edef]" : "text-gray-900"
-            }`}
-        >
-          Limit how messages and media from this chat can be shared outside of WhatsApp
-        </h3>
+        <h3 className={`text-[17px] sm:text-[18px] font-semibold leading-snug m-3 text-center sm:text-left ${isDark ? "text-[#e9edef]" : "text-gray-900"}`}>Limit how messages and media from this chat can be shared outside of WhatsApp</h3>
         <p className={`text-[13px] leading-relaxed ${isDark ? "text-[#8696a0]" : "text-gray-900"} ml-5 mt-2`}>
           Your personal messages are protected with end-to-end encryption even if you don&apos;t turn on advanced chat privacy. No one outside of the chat, not even WhatsApp or Meta, can read, listen to, or share them.{" "}
           <button
@@ -256,10 +232,7 @@ const ContactInfoPrivacyTab = ({
               size={20}
               className="text-[#8696a0] shrink-0 mt-0.5"
             />
-            <p
-              className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"
-                }`}
-            >
+            <p className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"}`} >
               Can&apos;t save media to their device gallery automatically
             </p>
           </div>
@@ -269,9 +242,7 @@ const ContactInfoPrivacyTab = ({
               size={19}
               className="text-[#8696a0] shrink-0 mt-0.5"
             />
-            <p
-              className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"
-                }`}
+            <p className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"}`}
             >
               Can&apos;t use AI features like mentioning @Meta AI or summarising unread messages
             </p>
@@ -282,18 +253,16 @@ const ContactInfoPrivacyTab = ({
               size={19}
               className="text-[#8696a0] shrink-0 mt-0.5"
             />
-            <p
-              className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"
-                }`}
+            <p className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"
+              }`}
             >
               Can&apos;t export the chat
             </p>
           </div>
         </div>
 
-        <div
-          className={`h-px w-full my-5 ${isDark ? "bg-white/10" : "bg-gray-200"
-            }`}
+        <div className={`h-px w-full my-5 ${isDark ? "bg-white/10" : "bg-gray-200"
+          }`}
         />
 
         <div
@@ -301,9 +270,8 @@ const ContactInfoPrivacyTab = ({
           className={`flex items-center justify-between p-3 -mx-2 rounded-xl cursor-pointer transition-colors ${isDark ? "hover:bg-white/[0.04]" : "hover:bg-gray-100/70"
             }`}
         >
-          <span
-            className={`text-[15px] font-medium ${isDark ? "text-[#e9edef]" : "text-gray-900"
-              }`}
+          <span className={`text-[15px] font-medium ${isDark ? "text-[#e9edef]" : "text-gray-900"
+            }`}
           >
             Advanced chat privacy
           </span>
@@ -319,11 +287,10 @@ const ContactInfoPrivacyTab = ({
             className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 ${advancedPrivacy.enabled ? "bg-[#00a884]" : "bg-[#374248]"
               }`}
           >
-            <span
-              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${advancedPrivacy.enabled
-                ? "translate-x-5 bg-white"
-                : "translate-x-0 bg-[#8696a0]"
-                }`}
+            <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${advancedPrivacy.enabled
+              ? "translate-x-5 bg-white"
+              : "translate-x-0 bg-[#8696a0]"
+              }`}
             />
           </button>
         </div>

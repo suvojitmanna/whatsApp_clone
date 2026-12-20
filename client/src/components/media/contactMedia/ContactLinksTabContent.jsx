@@ -43,8 +43,7 @@ export const ContactLinksTabContent = ({
 
         return (
           <React.Fragment key={itemId}>
-            <div
-              className="select-none group"
+            <div className="select-none group"
               onContextMenu={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -116,15 +115,14 @@ export const ContactLinksTabContent = ({
                   }`}
               >
                 {!isSelected && (
-                  <div
-                    className={`absolute top-2 right-2 z-20 flex items-center justify-center rounded-full p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
-                      ? isDark
-                        ? "opacity-100 bg-black/40 text-white shadow-md scale-105"
-                        : "opacity-100 bg-gray-200 text-gray-900 shadow-md scale-105"
-                      : isDark
-                        ? "opacity-0 group-hover:opacity-100 hover:bg-white/10 text-[#8696a0] hover:text-white"
-                        : "opacity-0 group-hover:opacity-100 hover:bg-gray-200 text-[#54656f] hover:text-[#111b21]"
-                      }`}
+                  <div className={`absolute top-2 right-2 z-20 flex items-center justify-center rounded-full p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
+                    ? isDark
+                      ? "opacity-100 bg-black/40 text-white shadow-md scale-105"
+                      : "opacity-100 bg-gray-200 text-gray-900 shadow-md scale-105"
+                    : isDark
+                      ? "opacity-0 group-hover:opacity-100 hover:bg-white/10 text-[#8696a0] hover:text-white"
+                      : "opacity-0 group-hover:opacity-100 hover:bg-gray-200 text-[#54656f] hover:text-[#111b21]"
+                    }`}
                     onClick={(e) => {
                       e.stopPropagation();
                       const rect = e.currentTarget.getBoundingClientRect();
@@ -149,50 +147,44 @@ export const ContactLinksTabContent = ({
 
                 <div className="flex items-start gap-3">
                   {isSelected ? (
-                    <div
-                      className="pt-2 cursor-pointer shrink-0"
+                    <div className="pt-2 cursor-pointer shrink-0"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleSelectItem(item);
                       }}
                     >
-                      <div
-                        className={`w-[18px] h-[18px] rounded-[3px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
-                          } flex items-center justify-center shadow-sm`}
+                      <div className={`w-[18px] h-[18px] rounded-[3px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
+                        } flex items-center justify-center shadow-sm`}
                       >
                         <FaCheck size={10} className="stroke-[2]" />
                       </div>
                     </div>
                   ) : (
-                    <div
-                      className={`pt-2 cursor-pointer shrink-0 transition-opacity duration-150 ${selectedItems.length > 0
-                        ? "opacity-100"
-                        : "opacity-0 group-hover:opacity-100"
-                        }`}
+                    <div className={`pt-2 cursor-pointer shrink-0 transition-opacity duration-150 ${selectedItems.length > 0
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-100"
+                      }`}
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleSelectItem(item);
                       }}
                     >
-                      <div
-                        className={`w-[18px] h-[18px] rounded-[3px] border-[1.8px] ${isDark
-                          ? "border-[#8696a0]/70 bg-black/20 group-hover:border-white hover:border-white"
-                          : "border-gray-400 bg-white group-hover:border-gray-600 hover:border-gray-600"
-                          } transition-colors`}
+                      <div className={`w-[18px] h-[18px] rounded-[3px] border-[1.8px] ${isDark
+                        ? "border-[#8696a0]/70 bg-black/20 group-hover:border-white hover:border-white"
+                        : "border-gray-400 bg-white group-hover:border-gray-600 hover:border-gray-600"
+                        } transition-colors`}
                       />
                     </div>
                   )}
 
                   <div className="flex-1 min-w-0">
-                    <div
-                      className={`rounded-lg p-2.5 space-y-1 border ${isDark
-                        ? "bg-[#111b21]/80 border-transparent group-hover:border-white/10"
-                        : "bg-gray-100/90 border-gray-200/60"
-                        }`}
+                    <div className={`rounded-lg p-2.5 space-y-1 border ${isDark
+                      ? "bg-[#111b21]/80 border-transparent group-hover:border-white/10"
+                      : "bg-gray-100/90 border-gray-200/60"
+                      }`}
                     >
-                      <div
-                        className={`text-[13.5px] font-bold truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                          }`}
+                      <div className={`text-[13.5px] font-bold truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
+                        }`}
                       >
                         {item.domain || "live-classes.vercel.app"}
                       </div>
@@ -237,9 +229,8 @@ export const ContactLinksTabContent = ({
               </div>
             </div>
             {index < items.length - 1 && (
-              <div
-                className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
-                  } my-2.5 mx-1`}
+              <div className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
+                } my-2.5 mx-1`}
               />
             )}
           </React.Fragment>

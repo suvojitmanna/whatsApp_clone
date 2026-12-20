@@ -163,7 +163,7 @@ function renderInlineFormatting(
     });
   });
 }
-function CodeBlock({ code, language, theme }) {
+function CodeBlock({ code, language }) {
   const [copied, setCopied] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
 
@@ -289,7 +289,7 @@ function CodeBlock({ code, language, theme }) {
   );
 }
 
-export function MetaAiMarkdown({ content, theme = "dark", messageId }) {
+export function MetaAiMarkdown({ content, messageId }) {
   if (!content) return null;
 
   const [speechState, setSpeechState] = useState({
@@ -376,16 +376,13 @@ export function MetaAiMarkdown({ content, theme = "dark", messageId }) {
         <div className="flex items-center justify-between px-2.5 py-1 mb-1.5 rounded-lg bg-gradient-to-r from-blue-500/15 via-indigo-500/15 to-purple-500/10 border border-indigo-500/25 text-xs text-indigo-600 dark:text-indigo-300 animate-fadeIn select-none">
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-0.5 h-3">
-              <span
-                className="w-0.5 h-2 bg-blue-400 rounded-full animate-bounce"
+              <span className="w-0.5 h-2 bg-blue-400 rounded-full animate-bounce"
                 style={{ animationDelay: "0ms" }}
               />
-              <span
-                className="w-0.5 h-3.5 bg-indigo-500 rounded-full animate-bounce"
+              <span className="w-0.5 h-3.5 bg-indigo-500 rounded-full animate-bounce"
                 style={{ animationDelay: "150ms" }}
               />
-              <span
-                className="w-0.5 h-2.5 bg-purple-400 rounded-full animate-bounce"
+              <span className="w-0.5 h-2.5 bg-purple-400 rounded-full animate-bounce"
                 style={{ animationDelay: "300ms" }}
               />
             </span>
@@ -408,7 +405,6 @@ export function MetaAiMarkdown({ content, theme = "dark", messageId }) {
               key={idx}
               code={seg.content}
               language={seg.language}
-              theme={theme}
             />
           );
         }
@@ -421,9 +417,7 @@ export function MetaAiMarkdown({ content, theme = "dark", messageId }) {
               if (!trimmed) {
                 return <div key={lIdx} className="h-1.5" />;
               }
-
               const lineStartIdx = wordCounterRef.current;
-
               let lineElement = null;
               if (trimmed.startsWith("### ")) {
                 lineElement = (
@@ -503,7 +497,6 @@ export function MetaAiMarkdown({ content, theme = "dark", messageId }) {
 export function MetaAiImageCard({
   imageUrl,
   prompt,
-  theme = "dark",
   onOpenViewer,
 }) {
   const [downloading, setDownloading] = useState(false);
@@ -629,7 +622,6 @@ export function MetaAiFeedbackBar({
   content,
   onFeedback,
   onRegenerate,
-  theme = "dark",
   persona: propPersona,
 }) {
   const [feedback, setFeedback] = useState(null);
@@ -933,8 +925,7 @@ export function MetaAiFeedbackBar({
         </button>
       </div>
 
-      <div
-        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] tracking-wide bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 dark:from-cyan-400/15 dark:via-blue-500/15 dark:to-pink-500/15 border border-cyan-500/20 dark:border-purple-400/25 shadow-2xs select-none backdrop-blur-xs transition-all hover:scale-102 hover:border-cyan-400/40"
+      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] tracking-wide bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 dark:from-cyan-400/15 dark:via-blue-500/15 dark:to-pink-500/15 border border-cyan-500/20 dark:border-purple-400/25 shadow-2xs select-none backdrop-blur-xs transition-all hover:scale-102 hover:border-cyan-400/40"
         title={activePersonaObj ? `AI Mode: ${activePersonaObj.name}` : "Meta AI"}
       >
         <SiMetaai size={10} className="text-[#0081fb] dark:text-[#38bdf8] shrink-0" />
@@ -996,7 +987,7 @@ export function MetaAiQuickFollowups({
   );
 }
 
-export function MetaAiThumbnailGallery({ images = [], onOpenViewer, theme = "dark" }) {
+export function MetaAiThumbnailGallery({ images = [], onOpenViewer }) {
   if (!Array.isArray(images) || images.length === 0) return null;
   const displayImages = images.slice(0, 5);
 
