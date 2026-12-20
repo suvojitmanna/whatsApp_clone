@@ -2,6 +2,9 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import connectDb from "./config/dbConnect.js";
 import bodyParser from "body-parser";
 
@@ -23,6 +26,12 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const aiGeneratedDir = path.resolve(__dirname, "uploads/ai-generated");
+fs.mkdirSync(aiGeneratedDir, { recursive: true });
+app.use("/uploads/ai-generated", express.static(aiGeneratedDir));
 
 const server = http.createServer(app);
 const io = initializeSocket(server);

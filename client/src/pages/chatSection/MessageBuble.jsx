@@ -1551,8 +1551,6 @@ const MessageBuble = ({
                             )}
                             <MetaAiQuickFollowups
                               suggestions={message.metaAiSuggestions}
-                              prompt={message.metaAiPrompt || message.content}
-                              content={displayContent}
                               theme={theme}
                               onSelect={(followupText) => {
                                 const isGroup = isGroupChat || Boolean(activeContact?.isGroup);

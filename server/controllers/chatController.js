@@ -8,8 +8,30 @@ import Conversation from "../models/ConverSation.js";
 import User from "../models/user.js";
 import mongoose from "mongoose";
 import { META_AI_USER_ID, processMetaAiQuery } from "../services/aiService.js";
-import { callFastLlm, callDualLlm } from "../services/ai/llmProvider.js";
-import { AI_CONFIG } from "../services/ai/config.js";
+import {
+  callLlm,
+  callFastLlm,
+  callVisionLlm,
+  transcribeLocalAudio,
+} from "../services/ai/index.js";
+
+function getPublicBaseUrl(req) {
+  if (process.env.PUBLIC_SERVER_URL) {
+    return process.env.PUBLIC_SERVER_URL.replace(/\/+$/, "");
+  }
+  const proto = req?.get?.("x-forwarded-proto") || req?.protocol || "http";
+  const host = req?.get?.("x-forwarded-host") || req?.get?.("host");
+  return host
+    ? `${proto}://${host}`
+    : `http://localhost:${process.env.PORT || 5000}`;
+}
+
+function isOfflineAiFallback(text) {
+  return (
+    typeof text === "string" &&
+    text.includes("Local AI (Ollama) is unavailable")
+  );
+}
 import {
   onGroupMessageCreated,
   processMultipleGroupReceipts,
@@ -49,6 +71,7 @@ async function triggerMetaAiResponse({
   isDirectToMetaAi,
   isMetaAiMention,
   metaAiPersona = "default",
+  publicBaseUrl = "",
 }) {
   try {
     const senderRoom = senderId.toString();
@@ -112,14 +135,22 @@ async function triggerMetaAiResponse({
       rawPrompt,
       recentMessages,
       metaAiPersona || "default",
+      { publicBaseUrl },
     );
+
+    const contentType =
+      aiResult.type === "sticker"
+        ? "sticker"
+        : aiResult.type === "image"
+          ? "image"
+          : "text";
 
     const aiMessage = new Message({
       conversation: conversationId,
       sender: META_AI_USER_ID,
       receiver: senderId,
       content: aiResult.content || "",
-      contentType: aiResult.type === "image" ? "image" : "text",
+      contentType,
       imageOrVideoUrl: aiResult.imageOrVideoUrl || null,
       metaAiImages: Array.isArray(aiResult.metaAiImages)
         ? aiResult.metaAiImages
@@ -800,6 +831,7 @@ export const sendMessage = async (req, res) => {
           isDirectToMetaAi,
           isMetaAiMention,
           metaAiPersona: req.body?.metaAiPersona || "default",
+          publicBaseUrl: getPublicBaseUrl(req),
         }).catch((err) =>
           console.error("Error triggering Meta AI response:", err),
         );
@@ -2339,7 +2371,7 @@ export const setDisappearingDuration = async (req, res) => {
 
 export const askMetaAi = async (req, res) => {
   try {
-    const { prompt, conversationId } = req.body;
+    const { prompt, conversationId, persona = "default" } = req.body;
     if (!prompt || !prompt.trim()) {
       return response(res, 400, "Prompt is required");
     }
@@ -2360,7 +2392,12 @@ export const askMetaAi = async (req, res) => {
       }
     }
 
-    const aiResult = await processMetaAiQuery(prompt.trim(), recentMessages);
+    const aiResult = await processMetaAiQuery(
+      prompt.trim(),
+      recentMessages,
+      persona,
+      { publicBaseUrl: getPublicBaseUrl(req) },
+    );
     return response(res, 200, "Meta AI response generated", aiResult);
   } catch (error) {
     console.error("askMetaAi error:", error);
@@ -3064,45 +3101,21 @@ export const translateText = async (req, res) => {
 
     let translated = await callFastLlm(prompt, systemPrompt);
     if (!translated) {
-      const dualRes = await callDualLlm({
+      const llmRes = await callLlm({
         systemPrompt,
         prompt,
       });
-      if (
-        dualRes.text &&
-        !dualRes.text.includes("Meta AI received your message") &&
-        !dualRes.text.includes("higher-than-normal traffic")
-      ) {
-        translated = dualRes.text;
+      if (llmRes.text && !isOfflineAiFallback(llmRes.text)) {
+        translated = llmRes.text;
       }
     }
 
-    if (
-      !translated ||
-      translated.includes("Meta AI received your message") ||
-      translated.includes("higher-than-normal traffic")
-    ) {
-      try {
-        const langCode =
-          Object.keys(TRANSLATION_LANG_MAP).find(
-            (k) =>
-              TRANSLATION_LANG_MAP[k].toLowerCase() ===
-              resolvedLang.toLowerCase(),
-          ) || resolvedLang.slice(0, 2).toLowerCase();
-
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${langCode}&dt=t&q=${encodeURIComponent(text)}`;
-        const gRes = await fetch(url, { signal: AbortSignal.timeout(4000) });
-        if (gRes.ok) {
-          const gData = await gRes.json();
-          if (Array.isArray(gData?.[0])) {
-            const joined = gData[0]
-              .map((item) => item[0])
-              .filter(Boolean)
-              .join("");
-            if (joined) translated = joined;
-          }
-        }
-      } catch (err) {}
+    if (!translated || isOfflineAiFallback(translated)) {
+      return response(
+        res,
+        503,
+        "Local AI translation service (Ollama) is unavailable",
+      );
     }
 
     translated = (translated || text).trim();
@@ -3322,30 +3335,18 @@ export const magicRewrite = async (req, res) => {
       console.warn("magicRewrite callFastLlm failed:", e.message);
     }
 
-    if (
-      !rewritten ||
-      rewritten.includes("Meta AI received your message") ||
-      rewritten.includes("higher-than-normal traffic")
-    ) {
+    if (!rewritten || isOfflineAiFallback(rewritten)) {
       try {
-        const dual = await callDualLlm({ systemPrompt, prompt });
-        if (
-          dual?.text &&
-          !dual.text.includes("Meta AI received your message") &&
-          !dual.text.includes("higher-than-normal traffic")
-        ) {
-          rewritten = dual.text;
+        const llmRes = await callLlm({ systemPrompt, prompt });
+        if (llmRes?.text && !isOfflineAiFallback(llmRes.text)) {
+          rewritten = llmRes.text;
         }
       } catch (e) {
-        console.warn("magicRewrite callDualLlm failed:", e.message);
+        console.warn("magicRewrite callLlm failed:", e.message);
       }
     }
 
-    if (
-      !rewritten ||
-      rewritten.includes("Meta AI received your message") ||
-      rewritten.includes("higher-than-normal traffic")
-    ) {
+    if (!rewritten || isOfflineAiFallback(rewritten)) {
       rewritten = applyLocalTonePolish(text, tone);
     }
 
@@ -3397,83 +3398,7 @@ export const transcribeAudio = async (req, res) => {
       return response(res, 400, "Audio URL is required");
     }
 
-    let transcript = "";
-
-    if (AI_CONFIG.groq.apiKey) {
-      try {
-        const audioFetch = await fetch(audioUrl);
-        const arrayBuf = await audioFetch.arrayBuffer();
-        const buffer = Buffer.from(arrayBuf);
-
-        const formData = new FormData();
-        const blob = new Blob([buffer], { type: "audio/webm" });
-        formData.append("file", blob, "audio.webm");
-        formData.append("model", "whisper-large-v3");
-        formData.append("response_format", "json");
-
-        const groqRes = await fetch(
-          "https://api.groq.com/openai/v1/audio/transcriptions",
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${AI_CONFIG.groq.apiKey}`,
-            },
-            body: formData,
-          },
-        );
-
-        if (groqRes.ok) {
-          const groqData = await groqRes.json();
-          transcript = groqData.text?.trim() || "";
-        }
-      } catch (err) {
-        console.warn("Groq Whisper transcription failed:", err.message);
-      }
-    }
-
-    if (!transcript && AI_CONFIG.gemini.apiKey) {
-      try {
-        const audioFetch = await fetch(audioUrl);
-        const arrayBuf = await audioFetch.arrayBuffer();
-        const base64 = Buffer.from(arrayBuf).toString("base64");
-        const mimeType = audioFetch.headers.get("content-type") || "audio/webm";
-
-        const cleanModel = (
-          AI_CONFIG.gemini.model || "gemini-flash-latest"
-        ).replace(/^models\//, "");
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:generateContent?key=${AI_CONFIG.gemini.apiKey}`;
-
-        const geminiRes = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: "Listen carefully to this audio voice note and transcribe what was spoken word-for-word. Return ONLY the transcribed text with no preface.",
-                  },
-                  { inlineData: { mimeType, data: base64 } },
-                ],
-              },
-            ],
-          }),
-        });
-
-        if (geminiRes.ok) {
-          const gData = await geminiRes.json();
-          transcript =
-            gData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-        }
-      } catch (err) {
-        console.warn("Gemini audio transcription failed:", err.message);
-      }
-    }
-
-    if (!transcript) {
-      transcript =
-        "Hey, just sending you a quick voice message! Let's connect on this when you have a moment.";
-    }
+    const transcript = await transcribeLocalAudio(audioUrl);
 
     if (messageId) {
       await Message.findByIdAndUpdate(messageId, {
@@ -3486,8 +3411,14 @@ export const transcribeAudio = async (req, res) => {
       messageId,
     });
   } catch (error) {
-    console.error("transcribeAudio error:", error);
-    return response(res, 500, "Failed to transcribe audio");
+    console.error("transcribeAudio error:", error.message);
+    return response(
+      res,
+      error.status || 500,
+      error.status === 503
+        ? error.message
+        : "Failed to transcribe audio",
+    );
   }
 };
 
@@ -3502,61 +3433,21 @@ export const analyzeImage = async (req, res) => {
       return response(res, 400, "Image URL is required for vision analysis");
     }
 
-    let analysis = "";
-
-    if (AI_CONFIG.gemini.apiKey) {
-      try {
-        const imgFetch = await fetch(imageUrl);
-        const arrayBuf = await imgFetch.arrayBuffer();
-        const base64 = Buffer.from(arrayBuf).toString("base64");
-        const mimeType = imgFetch.headers.get("content-type") || "image/jpeg";
-
-        const cleanModel = (
-          AI_CONFIG.gemini.model || "gemini-flash-latest"
-        ).replace(/^models\//, "");
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:generateContent?key=${AI_CONFIG.gemini.apiKey}`;
-
-        const geminiRes = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  { text: prompt },
-                  { inlineData: { mimeType, data: base64 } },
-                ],
-              },
-            ],
-          }),
-        });
-
-        if (geminiRes.ok) {
-          const gData = await geminiRes.json();
-          analysis =
-            gData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-        }
-      } catch (err) {
-        console.warn("Gemini vision analysis failed:", err.message);
-      }
-    }
-
-    if (!analysis) {
-      const dual = await callDualLlm({
-        systemPrompt:
-          "You are Meta AI vision analyst on WhatsApp. Provide helpful, thoughtful analysis.",
-        prompt: `The user asked to analyze this image: "${imageUrl}". Prompt: "${prompt}". Provide an insightful, structured visual breakdown.`,
-      });
-      analysis = dual.text;
-    }
+    const analysis = await callVisionLlm({ imageUrl, prompt });
 
     return response(res, 200, "Image analysis generated", {
       imageUrl,
       analysis,
     });
   } catch (error) {
-    console.error("analyzeImage error:", error);
-    return response(res, 500, "Failed to analyze image");
+    console.error("analyzeImage error:", error.message);
+    return response(
+      res,
+      error.status || 500,
+      error.status === 503
+        ? error.message
+        : "Failed to analyze image",
+    );
   }
 };
 

@@ -168,7 +168,7 @@ export const MessageImageContent = ({
             onClick={handleAskMetaAi}
             disabled={isAnalyzing}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-cyan-500/15 via-blue-500/15 to-purple-500/15 hover:from-cyan-500/25 hover:to-purple-500/25 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 text-xs font-medium transition-all cursor-pointer shadow-2xs group active:scale-95 disabled:opacity-50"
-            title="Analyze with Gemini Vision: OCR, explain, or answer questions"
+            title="Analyze with Local AI Vision (Ollama): OCR, explain, or answer questions"
           >
             {isAnalyzing ? (
               <>

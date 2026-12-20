@@ -92,7 +92,7 @@ export const MessageAudioContent = ({
           <div className="flex items-center justify-between text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-1 select-none">
             <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
               <span>📝</span>
-              <span>Audio Transcript (Whisper AI)</span>
+              <span>Audio Transcript (Local Whisper)</span>
             </span>
             {transcript && (
               <button

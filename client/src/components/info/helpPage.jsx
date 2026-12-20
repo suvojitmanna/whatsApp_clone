@@ -60,7 +60,7 @@ const TOPICS = [
       },
       {
         title: "Voice Note Auto-Transcription",
-        desc: "Click '📝 Read Transcript' below any audio message to read it instantly using Groq Whisper AI without playing sound in public.",
+        desc: "Click '📝 Read Transcript' below any audio message to read it using local Whisper AI without playing sound in public.",
       },
       {
         title: "Scheduled Messages ('Send Later')",
@@ -223,7 +223,7 @@ const FAQS = [
     category: "chats-ai",
     question: "Can I transcribe voice notes into readable text?",
     answer:
-      "Yes! Whenever an audio message is received, click the '📝 Read Transcript' badge below the waveform player. Powered by Groq Whisper AI, WhatsApp transcribes the voice note in under ~400ms so you can read it discreetly without audio playback.",
+      "Yes! Whenever an audio message is received, click the '📝 Read Transcript' badge below the waveform player. Powered by local Whisper AI, WhatsApp transcribes the voice note privately on your machine so you can read it discreetly without audio playback.",
     tags: ["voice", "audio", "transcript", "whisper"],
   },
   {
@@ -683,7 +683,7 @@ const HelpPage = () => {
                   </div>
                   <h5 className="font-bold text-sm mb-1">Voice Auto-Transcription</h5>
                   <p className="text-xs text-[#8696a0] leading-relaxed">
-                    Read voice notes instantly in noisy environments or meetings via fast Whisper AI speech recognition.
+                    Read voice notes privately in noisy environments or meetings via local Whisper AI speech recognition.
                   </p>
                 </div>
 

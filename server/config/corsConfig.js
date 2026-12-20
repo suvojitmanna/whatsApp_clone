@@ -15,8 +15,6 @@ const getAllowedOrigins = () => {
     .filter(Boolean);
 
   const origins = new Set(envOrigins);
-
-  // Keep local Vite dev server working alongside deployed Cloudflare URLs
   if (process.env.NODE_ENV !== "production") {
     for (const localOrigin of DEFAULT_LOCAL_ORIGINS) {
       origins.add(localOrigin);

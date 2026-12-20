@@ -1,7 +1,12 @@
+param(
+    [switch]$WithLocalClient
+)
+
 $ErrorActionPreference = "Stop"
 
 $repoRoot = $PSScriptRoot
 $clientDir = Join-Path $repoRoot "client"
+$serverDir = Join-Path $repoRoot "server"
 $port = 5000
 $localUrl = "http://localhost:$port"
 
@@ -22,10 +27,32 @@ if (-not $cloudflaredPath) {
     exit 1
 }
 
+$npmCmd = Get-Command npm.cmd -ErrorAction SilentlyContinue
+$npmPath = if ($npmCmd) { $npmCmd.Source } else { "npm.cmd" }
+
 $logFile = Join-Path $env:TEMP "cloudflared-whatsapp-$PID.err.log"
 $outFile = Join-Path $env:TEMP "cloudflared-whatsapp-$PID.out.log"
 
 $tunnelProcess = $null
+$serverProcess = $null
+$localClientProcess = $null
+
+function Test-PortListening {
+    param([int]$Port)
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $async = $client.BeginConnect("127.0.0.1", $Port, $null, $null)
+        if ($async.AsyncWaitHandle.WaitOne(250, $false)) {
+            $client.EndConnect($async)
+            return $true
+        }
+        return $false
+    } catch {
+        return $false
+    } finally {
+        $client.Close()
+    }
+}
 
 function Read-SharedText {
     param([string]$Path)
@@ -44,8 +71,61 @@ function Read-SharedText {
     }
 }
 
+function Stop-ProcessTree {
+    param($Process)
+    if ($null -eq $Process) { return }
+    try {
+        if (-not $Process.HasExited) {
+            & taskkill.exe /PID $Process.Id /T /F 2>$null | Out-Null
+        }
+    } catch {
+        # Process already exited
+    }
+}
+
 try {
-    Write-Host "1/3 Starting Cloudflare Tunnel for $localUrl ..." -ForegroundColor Cyan
+    if (Test-PortListening -Port $port) {
+        Write-Host "1/4 Backend already running on port $port (reusing it)." -ForegroundColor Green
+    } else {
+        Write-Host "1/4 Starting backend server on port $port ..." -ForegroundColor Cyan
+        $serverProcess = Start-Process -FilePath $npmPath `
+            -ArgumentList @("run", "dev") `
+            -WorkingDirectory $serverDir `
+            -NoNewWindow `
+            -PassThru
+
+        $serverReady = $false
+        for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Milliseconds 500
+            if ($serverProcess.HasExited) {
+                throw "Backend server exited unexpectedly (exit code $($serverProcess.ExitCode))."
+            }
+            if (Test-PortListening -Port $port) {
+                $serverReady = $true
+                break
+            }
+        }
+
+        if (-not $serverReady) {
+            throw "Backend server did not start listening on port $port within 30 seconds."
+        }
+        Write-Host "Backend ready on $localUrl" -ForegroundColor Green
+    }
+
+    if ($WithLocalClient) {
+        if (Test-PortListening -Port 5173) {
+            Write-Host "Local frontend already running on http://localhost:5173 (reusing it)." -ForegroundColor Green
+        } else {
+            Write-Host "Starting local frontend (http://localhost:5173) ..." -ForegroundColor Cyan
+            $localClientProcess = Start-Process -FilePath $npmPath `
+                -ArgumentList @("run", "dev") `
+                -WorkingDirectory $clientDir `
+                -NoNewWindow `
+                -PassThru
+        }
+    }
+
+    Write-Host "2/4 Starting Cloudflare Tunnel for $localUrl ..." -ForegroundColor Cyan
     $tunnelProcess = Start-Process -FilePath $cloudflaredPath `
         -ArgumentList @("tunnel", "--url", $localUrl) `
         -RedirectStandardError $logFile `
@@ -74,18 +154,18 @@ try {
 
     Write-Host "Tunnel URL ready: $tunnelUrl" -ForegroundColor Green
 
-    Write-Host "2/3 Building client/dist for Cloudflare (keeping client/.env for local dev) ..." -ForegroundColor Cyan
+    Write-Host "3/4 Building client/dist for Cloudflare (keeping client/.env for local dev) ..." -ForegroundColor Cyan
     $previousApiUrl = $env:VITE_API_URL
     try {
         $env:VITE_API_URL = $tunnelUrl
         Push-Location $clientDir
         try {
-            npm run build
+            & $npmPath run build
             if ($LASTEXITCODE -ne 0) {
                 throw "npm run build failed (exit code $LASTEXITCODE)."
             }
 
-            Write-Host "3/3 Deploying client/dist to Cloudflare Workers ..." -ForegroundColor Cyan
+            Write-Host "4/4 Deploying client/dist to Cloudflare Workers ..." -ForegroundColor Cyan
             npx wrangler deploy
             if ($LASTEXITCODE -ne 0) {
                 throw "npx wrangler deploy failed (exit code $LASTEXITCODE)."
@@ -105,18 +185,27 @@ try {
     Write-Host "ALL DONE!" -ForegroundColor Green
     Write-Host "  Cloudflare site : https://whatsapp-clon.suvojitmanna.workers.dev" -ForegroundColor White
     Write-Host "  Backend tunnel  : $tunnelUrl" -ForegroundColor White
-    Write-Host "  Local dev site  : http://localhost:5173 (keep client dev running if needed)" -ForegroundColor White
+    Write-Host "  Local backend   : $localUrl" -ForegroundColor White
+    if ($WithLocalClient) {
+        Write-Host "  Local frontend  : http://localhost:5173" -ForegroundColor White
+    }
     Write-Host ""
-    Write-Host "KEEP THIS WINDOW OPEN while using the Cloudflare site. Press Ctrl + C to stop the tunnel." -ForegroundColor Yellow
+    Write-Host "KEEP THIS WINDOW OPEN. Press Ctrl + C to stop everything started by this script." -ForegroundColor Yellow
 
-    while (-not $tunnelProcess.HasExited) {
+    while (-not $tunnelProcess.HasExited -and ($null -eq $serverProcess -or -not $serverProcess.HasExited)) {
         Start-Sleep -Seconds 1
     }
-    Write-Host "cloudflared stopped." -ForegroundColor Yellow
-} finally {
-    if ($null -ne $tunnelProcess -and -not $tunnelProcess.HasExited) {
-        Stop-Process -Id $tunnelProcess.Id -Force -ErrorAction SilentlyContinue
+
+    if ($tunnelProcess.HasExited) {
+        Write-Host "cloudflared stopped." -ForegroundColor Yellow
+    } elseif ($null -ne $serverProcess -and $serverProcess.HasExited) {
+        Write-Host "Backend server stopped." -ForegroundColor Yellow
     }
+} finally {
+    Stop-ProcessTree -Process $tunnelProcess
+    Stop-ProcessTree -Process $localClientProcess
+    Stop-ProcessTree -Process $serverProcess
     Remove-Item $logFile -Force -ErrorAction SilentlyContinue
     Remove-Item $outFile -Force -ErrorAction SilentlyContinue
 }
+

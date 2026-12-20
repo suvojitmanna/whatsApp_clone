@@ -60,7 +60,7 @@ Reply with ONLY the category name (WEB_SEARCH or DIRECT_CHAT).`;
       return "WEB_SEARCH";
     }
   } catch (e) {
-    console.log(e);
+    console.warn("[IntentClassifier] Fast LLM fallback:", e.message);
   }
 
   return "DIRECT_CHAT";

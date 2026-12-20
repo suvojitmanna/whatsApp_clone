@@ -27,7 +27,7 @@ const featureOptions = [
   },
   {
     title: "Voice Note Auto-Transcription",
-    desc: "Read audio messages as text with 1-click Groq Whisper AI transcription.",
+    desc: "Read audio messages as text with 1-click local Whisper AI transcription.",
     icon: <MdRecordVoiceOver />,
     badge: "New Feature",
     color: "text-teal-400 bg-teal-500/10",

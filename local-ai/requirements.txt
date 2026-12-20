@@ -1,0 +1,17 @@
+# Install CUDA-enabled PyTorch first on NVIDIA GPUs (RTX 3050):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+pillow>=10.0.0
+
+# Image & sticker generation (SD-Turbo / DreamShaper-8-LCM)
+diffusers>=0.31.0
+transformers>=4.46.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+
+# Optional local voice transcription (runs on CPU int8, 0 VRAM)
+faster-whisper>=1.1.0
