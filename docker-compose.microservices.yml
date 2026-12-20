@@ -1,0 +1,95 @@
+services:
+  realtime-service:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      SERVICE_ENTRY: microservices/realtime-service/index.js
+      REALTIME_SERVICE_PORT: 5005
+    ports:
+      - "5005:5005"
+    restart: unless-stopped
+
+  auth-service:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      SERVICE_ENTRY: microservices/auth-service/index.js
+      AUTH_SERVICE_PORT: 5001
+      REALTIME_SERVICE_URL: http://realtime-service:5005
+      AI_SERVICE_URL: http://ai-service:5004
+    ports:
+      - "5001:5001"
+    depends_on:
+      - realtime-service
+    restart: unless-stopped
+
+  chat-service:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      SERVICE_ENTRY: microservices/chat-service/index.js
+      CHAT_SERVICE_PORT: 5002
+      REALTIME_SERVICE_URL: http://realtime-service:5005
+      AI_SERVICE_URL: http://ai-service:5004
+    ports:
+      - "5002:5002"
+    depends_on:
+      - realtime-service
+      - ai-service
+    restart: unless-stopped
+
+  status-service:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      SERVICE_ENTRY: microservices/status-service/index.js
+      STATUS_SERVICE_PORT: 5003
+      REALTIME_SERVICE_URL: http://realtime-service:5005
+    ports:
+      - "5003:5003"
+    depends_on:
+      - realtime-service
+    restart: unless-stopped
+
+  ai-service:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      SERVICE_ENTRY: microservices/ai-service/index.js
+      AI_SERVICE_PORT: 5004
+      REALTIME_SERVICE_URL: http://realtime-service:5005
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      IMAGE_GEN_URL: http://host.docker.internal:8000
+      WHISPER_URL: http://host.docker.internal:8001
+      SEARXNG_URL: http://host.docker.internal:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./server/uploads/ai-generated:/app/uploads/ai-generated
+    ports:
+      - "5004:5004"
+    depends_on:
+      - realtime-service
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      SERVICE_ENTRY: microservices/gateway/index.js
+      PORT: 5000
+      GATEWAY_PORT: 5000
+      AUTH_SERVICE_URL: http://auth-service:5001
+      CHAT_SERVICE_URL: http://chat-service:5002
+      STATUS_SERVICE_URL: http://status-service:5003
+      AI_SERVICE_URL: http://ai-service:5004
+      REALTIME_SERVICE_URL: http://realtime-service:5005
+    ports:
+      - "5000:5000"
+    depends_on:
+      - auth-service
+      - chat-service
+      - status-service
+      - ai-service
+      - realtime-service
+    restart: unless-stopped

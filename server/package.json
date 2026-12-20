@@ -5,8 +5,17 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "start": "node microservices/start-all.js",
+    "dev": "nodemon --watch . --ext js --exec \"node microservices/start-all.js\"",
+    "start:microservices": "node microservices/start-all.js",
+    "dev:microservices": "nodemon --watch . --ext js --exec \"node microservices/start-all.js\"",
+    "start:gateway": "node microservices/gateway/index.js",
+    "start:auth": "node microservices/auth-service/index.js",
+    "start:chat": "node microservices/chat-service/index.js",
+    "start:status": "node microservices/status-service/index.js",
+    "start:ai": "node microservices/ai-service/index.js",
+    "start:realtime": "node microservices/realtime-service/index.js",
+    "start:monolith": "node -e \"process.env.MONOLITH_MODE='true'; import('./index.js')\""
   },
   "keywords": [],
   "author": "",

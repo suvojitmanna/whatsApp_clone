@@ -62,7 +62,7 @@ function getDisappearingDurationMs(duration) {
   return null;
 }
 
-async function triggerMetaAiResponse({
+export async function triggerMetaAiResponse({
   io,
   senderId,
   effectiveReceiverId,
@@ -820,21 +820,62 @@ export const sendMessage = async (req, res) => {
         typeof content === "string" && /@meta\s*ai/i.test(content);
 
       if (isDirectToMetaAi || isMetaAiMention) {
-        triggerMetaAiResponse({
-          io: req.io,
+        const aiTriggerPayload = {
           senderId: senderId.toString(),
           effectiveReceiverId: effectiveReceiverId
             ? effectiveReceiverId.toString()
             : META_AI_USER_ID,
-          conversationId: conversation._id,
-          userMessage: populatedMessage,
+          conversationId: conversation._id.toString(),
+          userMessageId: populatedMessage?._id?.toString() || null,
+          content: populatedMessage?.content || content || "",
+          deliveredAt: populatedMessage?.deliveredAt || null,
           isDirectToMetaAi,
           isMetaAiMention,
           metaAiPersona: req.body?.metaAiPersona || "default",
           publicBaseUrl: getPublicBaseUrl(req),
-        }).catch((err) =>
-          console.error("Error triggering Meta AI response:", err),
-        );
+        };
+
+        if (
+          process.env.MICROSERVICE_CHAT === "true" &&
+          process.env.AI_SERVICE_URL
+        ) {
+          const internalSecret =
+            process.env.INTERNAL_SERVICE_SECRET ||
+            process.env.JWT_SECRET ||
+            "whatsapp-local-internal-secret";
+          fetch(
+            `${process.env.AI_SERVICE_URL.replace(/\/+$/, "")}/internal/ai/respond`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-internal-service-secret": internalSecret,
+              },
+              body: JSON.stringify(aiTriggerPayload),
+            },
+          ).catch((err) =>
+            console.error(
+              "Error dispatching Meta AI job to ai-service:",
+              err?.message || err,
+            ),
+          );
+        } else {
+          triggerMetaAiResponse({
+            io: req.io,
+            senderId: senderId.toString(),
+            effectiveReceiverId: effectiveReceiverId
+              ? effectiveReceiverId.toString()
+              : META_AI_USER_ID,
+            conversationId: conversation._id,
+            userMessage: populatedMessage,
+            isDirectToMetaAi,
+            isMetaAiMention,
+            metaAiPersona: req.body?.metaAiPersona || "default",
+            publicBaseUrl: getPublicBaseUrl(req),
+          }).catch((err) =>
+            console.error("Error triggering Meta AI response:", err),
+          );
+        }
       }
     }
 

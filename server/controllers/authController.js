@@ -253,9 +253,32 @@ const getAllUsers = async (req, res) => {
       });
     }
 
-    await ensureMetaAiUser().catch((err) =>
-      console.error("ensureMetaAiUser err:", err),
-    );
+    if (
+      process.env.MICROSERVICE_AUTH === "true" &&
+      process.env.AI_SERVICE_URL
+    ) {
+      const internalSecret =
+        process.env.INTERNAL_SERVICE_SECRET ||
+        process.env.JWT_SECRET ||
+        "whatsapp-local-internal-secret";
+      await fetch(
+        `${process.env.AI_SERVICE_URL.replace(/\/+$/, "")}/internal/ai/ensure-user`,
+        {
+          method: "POST",
+          headers: {
+            "x-internal-service-secret": internalSecret,
+          },
+        },
+      ).catch(() =>
+        ensureMetaAiUser().catch((err) =>
+          console.error("ensureMetaAiUser fallback err:", err),
+        ),
+      );
+    } else {
+      await ensureMetaAiUser().catch((err) =>
+        console.error("ensureMetaAiUser err:", err),
+      );
+    }
 
     const loggedInUserId = req.user.userId;
     const users = await User.find({

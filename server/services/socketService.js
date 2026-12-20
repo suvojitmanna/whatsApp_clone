@@ -1,4 +1,5 @@
 import { Server } from "socket.io";
+import { EventEmitter } from "events";
 import mongoose from "mongoose";
 import User from "../models/user.js";
 import Message from "../models/message.js";
@@ -22,6 +23,8 @@ function initializeSocket(server) {
     cors: corsOptions,
     pingTimeout: 60000,
   });
+  const presenceEvents = new EventEmitter();
+  io.presenceEvents = presenceEvents;
   io.use(socketMiddleware);
   io.on("connection", (socket) => {
     let userId;
@@ -31,6 +34,11 @@ function initializeSocket(server) {
         userId = connectingUserId.toString();
         socket.userId = userId;
         onlineUsers.set(userId, socket.id);
+        presenceEvents.emit("change", {
+          type: "online",
+          userId,
+          socketId: socket.id,
+        });
         socket.join(userId);
         await User.findByIdAndUpdate(userId, {
           isOnline: true,
@@ -722,6 +730,10 @@ function initializeSocket(server) {
           handleUserCallDisconnect(userId, io, onlineUsers);
         }
         onlineUsers.delete(userId);
+        presenceEvents.emit("change", {
+          type: "offline",
+          userId,
+        });
         const lastSeen = new Date().toISOString();
         await User.findByIdAndUpdate(userId, {
           isOnline: false,
