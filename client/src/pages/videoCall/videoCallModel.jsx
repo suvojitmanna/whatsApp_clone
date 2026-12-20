@@ -951,12 +951,9 @@ const VideoCallModel = ({ socket }) => {
   const isVideoCall = callType === "video";
 
   return (
-    <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md transition-all duration-300 ${isFullscreen ? "p-0" : "p-3 sm:p-5"
-        }`}
-    >
-      <div
-        className={`relative w-full overflow-hidden transition-all duration-300 shadow-[0_25px_80px_rgba(0,0,0,0.85)] border border-[#2a3942]/70 bg-[#111b21] ${isFullscreen
+    <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md transition-all duration-300 ${isFullscreen ? "p-0" : "p-3 sm:p-5"
+        }`}>
+      <div className={`relative w-full overflow-hidden transition-all duration-300 shadow-[0_25px_80px_rgba(0,0,0,0.85)] border border-[#2a3942]/70 bg-[#111b21] ${isFullscreen
             ? "h-full w-full max-w-none max-h-none rounded-none border-0"
             : incomingCall && !isCallActive
               ? "max-w-[400px] h-[520px] rounded-3xl"
@@ -965,8 +962,7 @@ const VideoCallModel = ({ socket }) => {
                 : !isVideoCall
                   ? "max-w-[400px] h-[580px] rounded-3xl"
                   : "max-w-4xl h-[85vh] max-h-[760px] rounded-3xl"
-          }`}
-      >
+          }`}>
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute w-[500px] h-[500px] bg-[#00a884]/10 blur-[140px] rounded-full top-[-100px] left-[-100px]" />
           <div className="absolute w-[400px] h-[400px] bg-[#111b21] blur-[120px] rounded-full bottom-[-100px] right-[-100px]" />
@@ -1095,16 +1091,14 @@ const VideoCallModel = ({ socket }) => {
 
             {isGroupCall ? (
               <div className="flex-1 w-full pt-16 pb-24 px-4 sm:px-6 overflow-y-auto flex items-center justify-center">
-                <div
-                  className={`grid w-full h-full max-h-[calc(85vh-160px)] gap-3 sm:gap-4 ${groupParticipants.length === 0
+                <div className={`grid w-full h-full max-h-[calc(85vh-160px)] gap-3 sm:gap-4 ${groupParticipants.length === 0
                       ? "grid-cols-1 sm:grid-cols-2"
                       : groupParticipants.length === 1
                         ? "grid-cols-1 sm:grid-cols-2"
                         : groupParticipants.length === 2
                           ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
                           : "grid-cols-2 sm:grid-cols-2 md:grid-cols-2"
-                    }`}
-                >
+                    }`}>
                   <div className="relative rounded-2xl overflow-hidden bg-[#202c33] border border-[#2a3942] flex items-center justify-center shadow-lg min-h-[180px] sm:min-h-[220px]">
                     {callType === "video" && isVideoEnabled && localStream ? (
                       <video

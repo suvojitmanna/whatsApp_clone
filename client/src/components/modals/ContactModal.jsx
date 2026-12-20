@@ -43,8 +43,7 @@ const ContactModal = ({ onClose, onSend, conversations, theme }) => {
     };
 
     return (
-        <div
-            className="fixed inset-0 z-[300] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 select-none"
+        <div className="fixed inset-0 z-[300] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 select-none"
             onClick={onClose}
         >
             <motion.div

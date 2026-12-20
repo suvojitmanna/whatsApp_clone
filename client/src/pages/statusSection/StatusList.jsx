@@ -31,8 +31,7 @@ const StatusList = ({ contact, onPreview, theme }) => {
           </p>
 
           <p className={`text-[13px] mt-[2px] truncate ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-              }`}
-          >
+              }`}>
             {formatTimestamp(
               contact.statuses[contact.statuses.length - 1].timeStamp
             )}

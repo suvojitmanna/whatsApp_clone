@@ -124,8 +124,7 @@ const ContactInfoMemberChangesTab = ({
 
                   <div className="min-w-0 flex-1">
                     <h4 className={`text-[15px] font-semibold leading-snug truncate ${theme === "dark" ? "text-white" : "text-gray-900"
-                        }`}
-                    >
+                        }`}>
                       {change.text}
                     </h4>
                     <p className="text-[12px] text-[#8696a0] mt-0.5 font-normal">

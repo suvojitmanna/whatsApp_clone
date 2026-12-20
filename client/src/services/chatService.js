@@ -1,6 +1,7 @@
 import { io } from "socket.io-client";
 import useUserStore from "../store/useUserStore";
 import useLayoutStore from "../store/layoutStore";
+import useServerStatusStore from "../store/serverStatusStore";
 import { BACKEND_URL, getAuthToken } from "./url.services";
 
 let socket = null;
@@ -26,6 +27,7 @@ export const initializeSocket = () => {
     if (typeof window !== "undefined") {
       window.__whatsapp_socket = socket;
     }
+    useServerStatusStore.getState().reportConnectionSuccess();
     emitUserConnected();
   });
 
@@ -55,13 +57,33 @@ export const initializeSocket = () => {
 
   socket.on("disconnect", (reason) => {
     console.log("❌ Disconnected:", reason);
+    if (reason !== "io client disconnect") {
+      useServerStatusStore.getState().reportConnectionFailure({
+        errorCode: "SOCKET_DISCONNECTED",
+        message: "Real-time connection to the server was lost.",
+      });
+    }
   });
 
   socket.on("connect_error", (error) => {
     console.error("❌ Socket error:", error.message);
+    useServerStatusStore.getState().reportConnectionFailure({
+      errorCode: "SOCKET_CONNECT_ERROR",
+      message: error?.message || "Unable to establish real-time connection.",
+    });
   });
 
   return socket;
+};
+
+export const reconnectSocket = () => {
+  if (socket) {
+    if (!socket.connected) {
+      socket.connect();
+    }
+    return socket;
+  }
+  return initializeSocket();
 };
 
 const emitUserConnected = () => {

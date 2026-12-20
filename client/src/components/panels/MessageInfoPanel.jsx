@@ -332,12 +332,10 @@ const MessageInfoPanel = () => {
             : "bg-[#f0f2f5] border-gray-200 text-gray-900"
           } shadow-2xl`}
       >
-        <div
-          className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 ${isDark
+        <div className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 ${isDark
             ? "bg-[#202c33] border-[#222d34] text-[#e9edef]"
             : "bg-[#008069] text-white border-transparent"
-            }`}
-        >
+            }`}>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -355,10 +353,8 @@ const MessageInfoPanel = () => {
                 {isGroup ? "Group Message info" : "Message info"}
               </h3>
               {isGroup && totalRecipients > 0 && (
-                <span
-                  className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${isDark ? "bg-white/10 text-emerald-400" : "bg-white/20 text-white"
-                    }`}
-                >
+                <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${isDark ? "bg-white/10 text-emerald-400" : "bg-white/20 text-white"
+                    }`}>
                   {readByList.length}/{totalRecipients}
                 </span>
               )}
@@ -378,21 +374,15 @@ const MessageInfoPanel = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto custom-scrollbar">
-          <div
-            className={`p-4 border-b ${isDark ? "bg-[#0b141a]/60 border-[#222d34]/80" : "bg-[#e5ddd5]/40 border-black/5"
-              }`}
-          >
-            <span
-              className={`text-[11px] font-semibold uppercase tracking-wider block mb-2.5 ${isDark ? "text-emerald-400" : "text-emerald-700"
-                }`}
-            >
+          <div className={`p-4 border-b ${isDark ? "bg-[#0b141a]/60 border-[#222d34]/80" : "bg-[#e5ddd5]/40 border-black/5"
+              }`}>
+            <span className={`text-[11px] font-semibold uppercase tracking-wider block mb-2.5 ${isDark ? "text-emerald-400" : "text-emerald-700"
+                }`}>
               Message
             </span>
 
-            <div
-              className={`p-3 rounded-2xl shadow-sm max-w-full ${isDark ? "bg-[#005c4b] text-[#e9edef]" : "bg-[#d9fdd3] text-[#111b21]"
-                }`}
-            >
+            <div className={`p-3 rounded-2xl shadow-sm max-w-full ${isDark ? "bg-[#005c4b] text-[#e9edef]" : "bg-[#d9fdd3] text-[#111b21]"
+                }`}>
               {msg.contentType === "text" && (
                 <p className="text-[14.5px] leading-relaxed break-words whitespace-pre-wrap">
                   {msg.content}
@@ -479,12 +469,10 @@ const MessageInfoPanel = () => {
 
           {isGroup && totalRecipients > 4 && (
             <div className="p-3 border-b border-black/5 dark:border-white/5">
-              <div
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs ${isDark
+              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs ${isDark
                   ? "bg-[#202c33] border-[#222d34] text-[#e9edef]"
                   : "bg-white border-gray-200 text-gray-800"
-                  }`}
-              >
+                  }`}>
                 <FiSearch className="text-gray-400 shrink-0" size={14} />
                 <input
                   type="text"
@@ -508,14 +496,10 @@ const MessageInfoPanel = () => {
 
           {isGroup ? (
             <div className="mt-2 space-y-3 pb-4">
-              <div
-                className={`border-y shadow-sm ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
-                  }`}
-              >
-                <div
-                  className={`flex items-center justify-between px-4 py-2.5 border-b ${isDark ? "bg-[#202c33]/70 border-[#222d34]" : "bg-gray-50 border-gray-200"
-                    }`}
-                >
+              <div className={`border-y shadow-sm ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
+                  }`}>
+                <div className={`flex items-center justify-between px-4 py-2.5 border-b ${isDark ? "bg-[#202c33]/70 border-[#222d34]" : "bg-gray-50 border-gray-200"
+                    }`}>
                   <div className="flex items-center gap-2.5">
                     <FaCheckDouble size={14} className="text-[#53bdeb]" />
                     <h4 className="text-[13.5px] font-semibold">Read by</h4>
@@ -549,11 +533,9 @@ const MessageInfoPanel = () => {
                                 className="w-9 h-9 rounded-full object-cover shrink-0"
                               />
                             ) : (
-                              <div
-                                className={`w-9 h-9 rounded-full bg-gradient-to-tr ${getAvatarBg(
+                              <div className={`w-9 h-9 rounded-full bg-gradient-to-tr ${getAvatarBg(
                                   item.user?.username || ""
-                                )} text-white flex items-center justify-center font-semibold text-xs shrink-0 shadow-sm`}
-                              >
+                                )} text-white flex items-center justify-center font-semibold text-xs shrink-0 shadow-sm`}>
                                 {(item.user?.username || "U").charAt(0).toUpperCase()}
                               </div>
                             )}
@@ -592,14 +574,10 @@ const MessageInfoPanel = () => {
                 </div>
               </div>
 
-              <div
-                className={`border-y shadow-sm ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
-                  }`}
-              >
-                <div
-                  className={`flex items-center justify-between px-4 py-2.5 border-b ${isDark ? "bg-[#202c33]/70 border-[#222d34]" : "bg-gray-50 border-gray-200"
-                    }`}
-                >
+              <div className={`border-y shadow-sm ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
+                  }`}>
+                <div className={`flex items-center justify-between px-4 py-2.5 border-b ${isDark ? "bg-[#202c33]/70 border-[#222d34]" : "bg-gray-50 border-gray-200"
+                    }`}>
                   <div className="flex items-center gap-2.5">
                     <FaCheckDouble size={14} className="opacity-70 text-gray-400" />
                     <h4 className="text-[13.5px] font-semibold">Delivered to</h4>
@@ -626,11 +604,9 @@ const MessageInfoPanel = () => {
                               className="w-9 h-9 rounded-full object-cover shrink-0"
                             />
                           ) : (
-                            <div
-                              className={`w-9 h-9 rounded-full bg-gradient-to-tr ${getAvatarBg(
+                            <div className={`w-9 h-9 rounded-full bg-gradient-to-tr ${getAvatarBg(
                                 item.user?.username || ""
-                              )} text-white flex items-center justify-center font-semibold text-xs shrink-0 shadow-sm`}
-                            >
+                              )} text-white flex items-center justify-center font-semibold text-xs shrink-0 shadow-sm`}>
                               {(item.user?.username || "U").charAt(0).toUpperCase()}
                             </div>
                           )}
@@ -668,14 +644,10 @@ const MessageInfoPanel = () => {
               </div>
 
               {remainingList.length > 0 && (
-                <div
-                  className={`border-y shadow-sm ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
-                    }`}
-                >
-                  <div
-                    className={`flex items-center justify-between px-4 py-2.5 border-b ${isDark ? "bg-[#202c33]/70 border-[#222d34]" : "bg-gray-50 border-gray-200"
-                      }`}
-                  >
+                <div className={`border-y shadow-sm ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
+                    }`}>
+                  <div className={`flex items-center justify-between px-4 py-2.5 border-b ${isDark ? "bg-[#202c33]/70 border-[#222d34]" : "bg-gray-50 border-gray-200"
+                      }`}>
                     <div className="flex items-center gap-2.5">
                       <FiCheck size={15} className="opacity-50 text-gray-400" />
                       <h4 className="text-[13.5px] font-semibold">Remaining</h4>
@@ -701,9 +673,7 @@ const MessageInfoPanel = () => {
                               className="w-9 h-9 rounded-full object-cover shrink-0 grayscale opacity-80"
                             />
                           ) : (
-                            <div
-                              className={`w-9 h-9 rounded-full bg-gray-600 text-white flex items-center justify-center font-semibold text-xs shrink-0`}
-                            >
+                            <div className={`w-9 h-9 rounded-full bg-gray-600 text-white flex items-center justify-center font-semibold text-xs shrink-0`}>
                               {(item.user?.username || "U").charAt(0).toUpperCase()}
                             </div>
                           )}
@@ -722,18 +692,14 @@ const MessageInfoPanel = () => {
               )}
             </div>
           ) : (
-            <div
-              className={`mt-4 border-y divide-y shadow-sm ${isDark
+            <div className={`mt-4 border-y divide-y shadow-sm ${isDark
                 ? "bg-[#111b21] border-[#222d34] divide-[#222d34]"
                 : "bg-white border-gray-200 divide-gray-100"
-                }`}
-            >
+                }`}>
               <div className="flex items-center justify-between px-5 py-4">
                 <div className="flex items-center gap-4">
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isRead ? "bg-[#53bdeb]/15 text-[#53bdeb]" : "bg-gray-500/10 text-gray-400/40"
-                      }`}
-                  >
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isRead ? "bg-[#53bdeb]/15 text-[#53bdeb]" : "bg-gray-500/10 text-gray-400/40"
+                      }`}>
                     <FaCheckDouble size={16} />
                   </div>
                   <div>
@@ -755,14 +721,12 @@ const MessageInfoPanel = () => {
 
               <div className="flex items-center justify-between px-5 py-4">
                 <div className="flex items-center gap-4">
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isDelivered
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isDelivered
                       ? isDark
                         ? "bg-white/10 text-gray-300"
                         : "bg-gray-100 text-gray-600"
                       : "bg-gray-500/10 text-gray-400/40"
-                      }`}
-                  >
+                      }`}>
                     <FaCheckDouble size={16} />
                   </div>
                   <div>
@@ -784,10 +748,8 @@ const MessageInfoPanel = () => {
 
               <div className="flex items-center justify-between px-5 py-4">
                 <div className="flex items-center gap-4">
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-white/10 text-gray-300" : "bg-gray-100 text-gray-600"
-                      }`}
-                  >
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-white/10 text-gray-300" : "bg-gray-100 text-gray-600"
+                      }`}>
                     <FiCheck size={18} />
                   </div>
                   <div>

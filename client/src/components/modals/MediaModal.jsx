@@ -29,8 +29,7 @@ const MediaModal = ({
 
   return (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 md:p-8 select-none"
+      <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 md:p-8 select-none"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             onClose?.();

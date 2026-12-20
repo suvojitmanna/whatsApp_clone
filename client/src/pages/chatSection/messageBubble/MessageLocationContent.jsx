@@ -112,8 +112,7 @@ export const MessageLocationContent = ({
             <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-medium ${isExpired
               ? "bg-rose-500/15 text-rose-500 border border-rose-500/20"
               : "bg-emerald-500/15 text-emerald-500 border border-emerald-500/20"
-              }`}
-            >
+              }`}>
               <MdOutlineTimer className="w-3.5 h-3.5" />
               <span>
                 {isExpired ? "Expired" : formatCountdown(timeLeft)}
@@ -225,10 +224,8 @@ export const MessageLocationContent = ({
               {loc?.name || message.content || "Live Location"}
             </h4>
             {loc?.address && (
-              <p
-                className={`text-[11.5px] font-normal mt-0.5 break-words line-clamp-2 ${isDark ? "text-white/70" : "text-gray-600"
-                  }`}
-              >
+              <p className={`text-[11.5px] font-normal mt-0.5 break-words line-clamp-2 ${isDark ? "text-white/70" : "text-gray-600"
+                  }`}>
                 {loc.address}
               </p>
             )}
@@ -236,10 +233,8 @@ export const MessageLocationContent = ({
         </div>
 
         {hasCoords && (
-          <div
-            className={`border-t -mx-[9px] -mb-[7px] mt-2.5 rounded-b-[7.5px] overflow-hidden ${isDark ? "border-white/10" : "border-black/10"
-              }`}
-          >
+          <div className={`border-t -mx-[9px] -mb-[7px] mt-2.5 rounded-b-[7.5px] overflow-hidden ${isDark ? "border-white/10" : "border-black/10"
+              }`}>
             {!isBlocked ? (
               <a
                 href={googleMapsUrl}
@@ -268,8 +263,7 @@ export const MessageLocationContent = ({
       </div>
 
       {showLogsModal && (
-        <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center px-4 bg-black/60 backdrop-blur-xs"
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center px-4 bg-black/60 backdrop-blur-xs"
           onClick={() => setShowLogsModal(false)}
         >
           <div
@@ -304,8 +298,7 @@ export const MessageLocationContent = ({
 
             <div className="grid grid-cols-2 gap-2 my-3">
               <div className={`p-2.5 rounded-xl border ${isDark ? "bg-[#202c33]/50 border-white/5" : "bg-gray-50 border-black/5"
-                }`}
-              >
+                }`}>
                 <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block mb-0.5">
                   Times Accessed
                 </span>
@@ -318,15 +311,12 @@ export const MessageLocationContent = ({
               </div>
 
               <div className={`p-2.5 rounded-xl border ${isDark ? "bg-[#202c33]/50 border-white/5" : "bg-gray-50 border-black/5"
-                }`}
-              >
+                }`}>
                 <span className="text-[10px] uppercase font-bold tracking-wider opacity-70 block mb-0.5">
                   Time Remaining
                 </span>
-                <span
-                  className={`text-sm font-bold ${isExpired ? "text-rose-400" : "text-emerald-500"
-                    }`}
-                >
+                <span className={`text-sm font-bold ${isExpired ? "text-rose-400" : "text-emerald-500"
+                    }`}>
                   {loc?.expiresAt
                     ? isExpired
                       ? "Expired"

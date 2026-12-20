@@ -149,10 +149,8 @@ export const RemindMeModal = ({
             }`}
         >
           <div className="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-[#00a884] to-teal-500" />
-          <div
-            className={`flex items-center justify-between px-5 py-4 border-b ${isDark ? "border-white/10 bg-[#182229]" : "border-black/5 bg-[#f0f2f5]"
-              }`}
-          >
+          <div className={`flex items-center justify-between px-5 py-4 border-b ${isDark ? "border-white/10 bg-[#182229]" : "border-black/5 bg-[#f0f2f5]"
+              }`}>
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 border border-emerald-500/30">
                 <MdOutlineAlarm />

@@ -644,10 +644,8 @@ export const ChatHoverPreview = ({
               <span className="font-semibold">
                 {isVideoCall ? "Video call" : "Voice call"}
               </span>
-              <span
-                className={`text-xs ${isMissed ? "text-red-400 font-medium" : "opacity-75"
-                  }`}
-              >
+              <span className={`text-xs ${isMissed ? "text-red-400 font-medium" : "opacity-75"
+                  }`}>
                 • {isMissed ? "Missed" : isDeclined ? "Declined" : duration}
               </span>
             </div>

@@ -141,14 +141,12 @@ const ContactInfoPrivacyTab = ({
           </div>
           <div className="flex items-center gap-3.5">
             <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-              }`}
-            >
+              }`}>
               <FaMapMarkerAlt size={14} className="text-[#00a884]" />
             </div>
             <div className="flex-1 min-w-0">
               <h4 className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
-                }`}
-              >
+                }`}>
                 Location sharing
               </h4>
               <p className="text-[12px] text-[#8696a0]">End-to-end encrypted</p>
@@ -156,15 +154,12 @@ const ContactInfoPrivacyTab = ({
           </div>
           <div className="flex items-center gap-3.5">
             <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-gray-300" : "bg-gray-100 text-gray-700"
-              }`}
-            >
+              }`}>
               <FaCircle size={13} className="text-[#00a884]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h4
-                className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
-                  }`}
-              >
+              <h4 className={`text-[14px] font-medium leading-tight ${isDark ? "text-white" : "text-gray-900"
+                  }`}>
                 Status updates
               </h4>
               <p className="text-[12px] text-[#8696a0]">End-to-end encrypted</p>
@@ -242,8 +237,7 @@ const ContactInfoPrivacyTab = ({
               size={19}
               className="text-[#8696a0] shrink-0 mt-0.5"
             />
-            <p className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"}`}
-            >
+            <p className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"}`}>
               Can&apos;t use AI features like mentioning @Meta AI or summarising unread messages
             </p>
           </div>
@@ -254,16 +248,14 @@ const ContactInfoPrivacyTab = ({
               className="text-[#8696a0] shrink-0 mt-0.5"
             />
             <p className={`text-[13.5px] leading-snug ${isDark ? "text-[#d1d7db]" : "text-gray-800"
-              }`}
-            >
+              }`}>
               Can&apos;t export the chat
             </p>
           </div>
         </div>
 
         <div className={`h-px w-full my-5 ${isDark ? "bg-white/10" : "bg-gray-200"
-          }`}
-        />
+          }`} />
 
         <div
           onClick={() => handleToggleAdvancedPrivacy("enabled")}
@@ -271,8 +263,7 @@ const ContactInfoPrivacyTab = ({
             }`}
         >
           <span className={`text-[15px] font-medium ${isDark ? "text-[#e9edef]" : "text-gray-900"
-            }`}
-          >
+            }`}>
             Advanced chat privacy
           </span>
 
@@ -290,8 +281,7 @@ const ContactInfoPrivacyTab = ({
             <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${advancedPrivacy.enabled
               ? "translate-x-5 bg-white"
               : "translate-x-0 bg-[#8696a0]"
-              }`}
-            />
+              }`} />
           </button>
         </div>
       </motion.div>

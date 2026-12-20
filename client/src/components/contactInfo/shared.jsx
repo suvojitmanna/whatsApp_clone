@@ -12,10 +12,8 @@ export const WhatsAppSwitch = ({ checked, onChange, disabled = false, className 
       : "bg-transparent border-2 border-[#8696a0] justify-start"
       } ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`}
   >
-    <div
-      className={`w-4 h-4 rounded-full transition-transform ${checked ? "bg-[#111b21] mr-0.5" : "bg-[#8696a0] ml-0.5"
-        }`}
-    />
+    <div className={`w-4 h-4 rounded-full transition-transform ${checked ? "bg-[#111b21] mr-0.5" : "bg-[#8696a0] ml-0.5"
+        }`} />
   </button>
 );
 
@@ -40,20 +38,16 @@ export const ActionButton = ({ icon, label, onClick, disabled, theme, title, ...
       }`}
     {...props}
   >
-    <div
-      className={`w-11 h-11 flex items-center justify-center rounded-full border transition-all duration-200 ${theme === "dark"
+    <div className={`w-11 h-11 flex items-center justify-center rounded-full border transition-all duration-200 ${theme === "dark"
         ? "bg-white/5 border-transparent text-[#00a884] group-hover:bg-white/10 group-hover:border-[#00a884]/40"
         : "bg-white border-gray-200 text-[#00a884] group-hover:bg-gray-100 group-hover:border-[#00897b]/40"
-        } shadow-xs`}
-    >
+        } shadow-xs`}>
       {icon}
     </div>
-    <span
-      className={`text-[12px] font-normal tracking-tight transition-colors ${theme === "dark"
+    <span className={`text-[12px] font-normal tracking-tight transition-colors ${theme === "dark"
         ? "text-[#00a884] group-hover:text-[#02906f]"
         : "text-[#00897b] group-hover:text-[#00796b]"
-        }`}
-    >
+        }`}>
       {label}
     </span>
   </button>

@@ -79,18 +79,14 @@ export const MessageCallLinkContent = ({
         </div>
 
         <div className="min-w-0 flex-1 pt-0.5">
-          <h4
-            className={`text-[15.5px] font-semibold leading-tight tracking-normal truncate ${
+          <h4 className={`text-[15.5px] font-semibold leading-tight tracking-normal truncate ${
               isDark ? "text-white" : "text-[#111b21]"
-            }`}
-          >
+            }`}>
             {isVideo ? "WhatsApp Video Call Link" : "WhatsApp Voice Call Link"}
           </h4>
-          <p
-            className={`text-[12.5px] leading-snug mt-1 ${
+          <p className={`text-[12.5px] leading-snug mt-1 ${
               isDark ? "text-[#8696a0]" : "text-[#667781]"
-            }`}
-          >
+            }`}>
             Use this link to join my WhatsApp {isVideo ? "video" : "voice"}{" "}
             call.
           </p>
@@ -254,8 +250,7 @@ export const MessageCallHistoryContent = ({
               : isDark
                 ? "bg-white/10 text-[#00a884]"
                 : "bg-black/5 text-[#00a884]"
-          }`}
-        >
+          }`}>
           {isVideo ? (
             isUserMessage ? (
               <VideoCallOutgoingIcon />
@@ -270,14 +265,12 @@ export const MessageCallHistoryContent = ({
         <div className="flex-1 min-w-0">
           <p className={`text-[14px] font-semibold truncate leading-tight ${
               isMissed ? "text-red-500" : ""
-            }`}
-          >
+            }`}>
             {title}
           </p>
           <p className={`text-[12px] opacity-70 truncate mt-0.5 ${
               isMissed ? "text-red-400" : ""
-            }`}
-          >
+            }`}>
             {durationText}
           </p>
         </div>

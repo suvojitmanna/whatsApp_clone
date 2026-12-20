@@ -113,8 +113,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
         <span className="font-semibold text-[11.5px] tracking-tight bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-200 bg-clip-text text-transparent">
           {current.shortName}
         </span>
-        <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${current.color} shadow-xs shrink-0 animate-pulse`}
-        />
+        <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${current.color} shadow-xs shrink-0 animate-pulse`} />
         <FaCaretDown
           size={9}
           className={`text-gray-400 group-hover:text-cyan-400 transition-transform duration-200 ml-0.5 ${isOpen ? "rotate-180" : ""
@@ -126,8 +125,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
         <div className={`absolute left-0 mt-2 w-72 rounded-2xl shadow-2xl z-50 border overflow-hidden backdrop-blur-xl transition-all animate-in fade-in zoom-in-95 duration-150 ${theme === "dark"
             ? "bg-[#1f2c34]/95 border-[#374248] text-white shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
             : "bg-white/95 border-gray-200 text-gray-900 shadow-[0_12px_40px_rgba(0,0,0,0.15)]"
-            }`}
-        >
+            }`}>
           <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500" />
 
           <div className="px-3.5 pt-2.5 pb-2 flex items-center justify-between border-b border-black/5 dark:border-white/5">
@@ -162,8 +160,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0 transition-transform duration-200 group-hover:scale-110 shadow-xs ${isChosen
                       ? `bg-gradient-to-br ${p.color} text-white shadow-md`
                       : `${p.bgAlpha} ${p.borderAlpha} border`
-                      }`}
-                  >
+                      }`}>
                     <span>{p.icon}</span>
                   </div>
 
@@ -176,8 +173,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
                           : theme === "dark"
                             ? "text-gray-200 group-hover:text-white"
                             : "text-gray-800 group-hover:text-black"
-                          }`}
-                      >
+                          }`}>
                         {p.name}
                       </span>
                       {isChosen ? (
@@ -185,8 +181,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
                           <FaCheck size={9} />
                         </div>
                       ) : (
-                        <span className={`text-[9.5px] px-1.5 py-0.2 rounded font-mono font-medium ${p.bgAlpha} ${p.textColor}`}
-                        >
+                        <span className={`text-[9.5px] px-1.5 py-0.2 rounded font-mono font-medium ${p.bgAlpha} ${p.textColor}`}>
                           {p.tag}
                         </span>
                       )}

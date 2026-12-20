@@ -83,10 +83,8 @@ export const ContactLinksTabContent = ({
                     </div>
                   )}
 
-                  <span
-                    className={`text-[13px] font-medium truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                      }`}
-                  >
+                  <span className={`text-[13px] font-medium truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
+                      }`}>
                     {isOutgoing
                       ? `You ▸ ${otherPartyName}`
                       : `${item.sender?.username || otherPartyName} ▸ You`}
@@ -154,8 +152,7 @@ export const ContactLinksTabContent = ({
                       }}
                     >
                       <div className={`w-[18px] h-[18px] rounded-[3px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
-                        } flex items-center justify-center shadow-sm`}
-                      >
+                        } flex items-center justify-center shadow-sm`}>
                         <FaCheck size={10} className="stroke-[2]" />
                       </div>
                     </div>
@@ -172,8 +169,7 @@ export const ContactLinksTabContent = ({
                       <div className={`w-[18px] h-[18px] rounded-[3px] border-[1.8px] ${isDark
                         ? "border-[#8696a0]/70 bg-black/20 group-hover:border-white hover:border-white"
                         : "border-gray-400 bg-white group-hover:border-gray-600 hover:border-gray-600"
-                        } transition-colors`}
-                      />
+                        } transition-colors`} />
                     </div>
                   )}
 
@@ -181,11 +177,9 @@ export const ContactLinksTabContent = ({
                     <div className={`rounded-lg p-2.5 space-y-1 border ${isDark
                       ? "bg-[#111b21]/80 border-transparent group-hover:border-white/10"
                       : "bg-gray-100/90 border-gray-200/60"
-                      }`}
-                    >
+                      }`}>
                       <div className={`text-[13.5px] font-bold truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                        }`}
-                      >
+                        }`}>
                         {item.domain || "live-classes.vercel.app"}
                       </div>
                       <div className="text-[12px] text-[#8696a0] line-clamp-2 break-all leading-snug">
@@ -230,8 +224,7 @@ export const ContactLinksTabContent = ({
             </div>
             {index < items.length - 1 && (
               <div className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
-                } my-2.5 mx-1`}
-              />
+                } my-2.5 mx-1`} />
             )}
           </React.Fragment>
         );

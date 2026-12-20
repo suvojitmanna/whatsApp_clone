@@ -1311,12 +1311,10 @@ const ChatList = ({ contacts }) => {
   }, [filteredContact.length, selectedContact?._id]);
 
   return (
-    <div
-      className={`h-full w-full border-r relative overflow-hidden z-10 transition-all duration-300 flex flex-col ${theme === "dark"
+    <div className={`h-full w-full border-r relative overflow-hidden z-10 transition-all duration-300 flex flex-col ${theme === "dark"
         ? "bg-[#111b21] border-[#222e35] text-white"
         : "bg-white border-gray-200 text-gray-900"
-        }`}
-    >
+        }`}>
       <div className="px-4 py-3 flex items-center justify-between">
         <h1 className={`text-xl font-bold tracking-tight ${theme === "dark" ? "text-[#e9edef]" : "text-[#111b21]"}`}>
           Chats
@@ -1442,12 +1440,10 @@ const ChatList = ({ contacts }) => {
       </div>
 
       <div className="px-3 pt-1 pb-2 relative z-30">
-        <div
-          className={`flex items-center gap-3 px-4 py-2 rounded-full border-2 transition-all duration-200 ${theme === "dark"
+        <div className={`flex items-center gap-3 px-4 py-2 rounded-full border-2 transition-all duration-200 ${theme === "dark"
             ? "bg-[#161a1d] text-[#e9edef] border-[#00c878]"
             : "bg-[#f0f2f5] text-[#111b21] border-[#00a884]"
-            }`}
-        >
+            }`}>
           <FaSearch className={`shrink-0 ${theme === "dark" ? "text-[#aebac1]" : "text-[#54656f]"
             }`}
             size={16}
@@ -1496,12 +1492,10 @@ const ChatList = ({ contacts }) => {
         </div>
 
         {searchTerms.trim() && (
-          <div
-            className={`absolute left-3 right-3 top-[48px] rounded-2xl shadow-2xl border p-2 z-50 flex flex-col gap-1 backdrop-blur-md animate-in fade-in duration-150 ${theme === "dark"
+          <div className={`absolute left-3 right-3 top-[48px] rounded-2xl shadow-2xl border p-2 z-50 flex flex-col gap-1 backdrop-blur-md animate-in fade-in duration-150 ${theme === "dark"
               ? "bg-[#202c33]/98 border-gray-700/80 text-white"
               : "bg-white/98 border-gray-200 text-gray-900"
-              }`}
-          >
+              }`}>
             <button
               type="button"
               onClick={() => handleSelectMetaAi(searchTerms)}
@@ -1611,12 +1605,10 @@ const ChatList = ({ contacts }) => {
           </button>
 
           {dropdownLists.includes(activeListFilter) && (
-            <div
-              className={`pl-3.5 pr-2 py-1 rounded-full text-[13px] font-medium transition-all shrink-0 flex items-center gap-1.5 ${theme === "dark"
+            <div className={`pl-3.5 pr-2 py-1 rounded-full text-[13px] font-medium transition-all shrink-0 flex items-center gap-1.5 ${theme === "dark"
                 ? "bg-[#0a332c] text-[#00a884] font-medium border border-[#00a884]/25 shadow-xs"
                 : "bg-[#008069] text-white font-medium shadow-xs"
-                }`}
-            >
+                }`}>
               <span>{activeListFilter}</span>
               {listCounts[activeListFilter] > 0 && (
                 <span className="text-[13px] font-normal">
@@ -1733,10 +1725,8 @@ const ChatList = ({ contacts }) => {
                   );
                 })}
 
-                <div
-                  className={`border-t my-1 mx-2 ${theme === "dark" ? "border-white/10" : "border-gray-200"
-                    }`}
-                />
+                <div className={`border-t my-1 mx-2 ${theme === "dark" ? "border-white/10" : "border-gray-200"
+                    }`} />
 
                 <button
                   type="button"
@@ -2029,15 +2019,13 @@ const ChatList = ({ contacts }) => {
                 <div className="relative shrink-0">
                   <ContactAvatar contact={contact} />
                   {isContactOnline && !isMetaAi && (
-                    <span
-                      className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 ${theme === "dark" ? "border-[#111b21]" : "border-white"
+                    <span className={`absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 ${theme === "dark" ? "border-[#111b21]" : "border-white"
                         } bg-emerald-500 shadow-sm`}
                       title={isGroup ? `${groupOnlineCount} online` : "Online"}
                     />
                   )}
                   {hasDisappearing && disappearingDuration !== "Off" && (
-                    <span
-                      className={`absolute bottom-0 ${isContactOnline && !isMetaAi ? "left-0" : "right-0"} w-4 h-4 rounded-full border ${theme === "dark" ? "border-[#111b21] bg-[#202c33]" : "border-white bg-[#f0f2f5]"
+                    <span className={`absolute bottom-0 ${isContactOnline && !isMetaAi ? "left-0" : "right-0"} w-4 h-4 rounded-full border ${theme === "dark" ? "border-[#111b21] bg-[#202c33]" : "border-white bg-[#f0f2f5]"
                         } flex items-center justify-center text-[#8696a0] shadow-sm`}
                       title={`Disappearing messages: ${disappearingDuration}`}
                     >
@@ -2057,9 +2045,7 @@ const ChatList = ({ contacts }) => {
                       </h2>
                     </div>
                     {(contact?.conversation || contactPin || hasDisappearing) && (
-                      <span
-                        className={`text-[12px] shrink-0 ${theme === "dark" ? "text-[#8696a0]" : "text-[#667781]"}`}
-                      >
+                      <span className={`text-[12px] shrink-0 ${theme === "dark" ? "text-[#8696a0]" : "text-[#667781]"}`}>
                         {formatTimestamp(
                           latestTimestamp ||
                           contactPin?.pinnedAt ||
@@ -2070,10 +2056,8 @@ const ChatList = ({ contacts }) => {
                     )}
                   </div>
                   <div className="flex justify-between items-center mt-0.5">
-                    <div
-                      className={`text-sm flex items-center gap-1.5 min-w-0 flex-1 truncate ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-                        }`}
-                    >
+                    <div className={`text-sm flex items-center gap-1.5 min-w-0 flex-1 truncate ${theme === "dark" ? "text-gray-400" : "text-gray-500"
+                        }`}>
                       {(() => {
                         if (isTyping) {
                           const isAi = contact?.isAI || contact?.username === "Meta AI" || String(contact?._id) === META_AI_USER_ID;
@@ -2266,9 +2250,7 @@ const ChatList = ({ contacts }) => {
                                   );
                                 })()}
                               {preview.icon}
-                              <span
-                                className={`truncate ${preview.isDeleted ? "italic opacity-80" : ""}`}
-                              >
+                              <span className={`truncate ${preview.isDeleted ? "italic opacity-80" : ""}`}>
                                 {!isLastMsgFromMe &&
                                   !preview.isSystem &&
                                   !isGroupSystemMessage(lastMsg) &&
@@ -2433,8 +2415,7 @@ const ChatList = ({ contacts }) => {
                           return (
                             <div className="flex items-center gap-1 shrink-0">
                               {hasMentionInChat && (
-                                <span
-                                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[12px] font-bold ${theme === "dark"
+                                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[12px] font-bold ${theme === "dark"
                                     ? "bg-[#00a884]/20 text-[#00a884]"
                                     : "bg-[#00a884]/15 text-[#00897b]"
                                     }`}
@@ -2452,8 +2433,7 @@ const ChatList = ({ contacts }) => {
 
                         if (!isSenderOfLast && hasMentionInChat) {
                           return (
-                            <span
-                              className={`w-5 h-5 rounded-full flex items-center justify-center text-[12px] font-bold shrink-0 ${theme === "dark"
+                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[12px] font-bold shrink-0 ${theme === "dark"
                                 ? "bg-[#00a884]/20 text-[#00a884]"
                                 : "bg-[#00a884]/15 text-[#00897b]"
                                 }`}
@@ -2466,8 +2446,7 @@ const ChatList = ({ contacts }) => {
 
                         if (isMarked) {
                           return (
-                            <span
-                              className="w-2.5 h-2.5 rounded-full bg-[#25d366] shrink-0 inline-block shadow-xs"
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#25d366] shrink-0 inline-block shadow-xs"
                               title="Unread"
                             />
                           );
@@ -2542,8 +2521,7 @@ const ChatList = ({ contacts }) => {
                 </div>
               </div>
               <p className={`text-[13.5px] mb-5 leading-relaxed ${theme === "dark" ? "text-[#8696a0]" : "text-gray-600"
-                }`}
-              >
+                }`}>
                 Chats in this list won't be deleted, only the list filter will be removed.
               </p>
               <div className="flex items-center justify-end gap-2.5">
@@ -2584,8 +2562,7 @@ const ChatList = ({ contacts }) => {
       )}
 
       {showLockedModal && typeof document !== "undefined" && createPortal(
-        <div
-          className="fixed inset-0 z-[10002] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm select-none"
+        <div className="fixed inset-0 z-[10002] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm select-none"
           onClick={() => {
             setShowLockedModal(false);
             setPinInput("");

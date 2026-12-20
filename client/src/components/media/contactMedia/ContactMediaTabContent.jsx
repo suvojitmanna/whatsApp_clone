@@ -57,8 +57,7 @@ export const ContactMediaTabContent = ({
               }`}
           >
             {isSelected ? (
-              <div
-                className="absolute top-1.5 left-1.5 z-20 w-[18px] h-[18px] rounded-[3px] bg-white text-black flex items-center justify-center shadow-md cursor-pointer"
+              <div className="absolute top-1.5 left-1.5 z-20 w-[18px] h-[18px] rounded-[3px] bg-white text-black flex items-center justify-center shadow-md cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   toggleSelectItem(item);
@@ -67,8 +66,7 @@ export const ContactMediaTabContent = ({
                 <FaCheck size={10} className="stroke-[1.5]" />
               </div>
             ) : (
-              <div
-                className={`absolute top-1.5 left-1.5 z-20 transition-all ${selectedItems.length > 0
+              <div className={`absolute top-1.5 left-1.5 z-20 transition-all ${selectedItems.length > 0
                   ? "opacity-100"
                   : "opacity-0 group-hover:opacity-100"
                   }`}
@@ -82,8 +80,7 @@ export const ContactMediaTabContent = ({
             )}
 
             {!isSelected && (
-              <div
-                className={`absolute top-1.5 right-1.5 z-20 flex items-center justify-center rounded-full p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
+              <div className={`absolute top-1.5 right-1.5 z-20 flex items-center justify-center rounded-full p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
                   ? "opacity-100 bg-black/70 text-white shadow-md scale-105"
                   : "opacity-0 group-hover:opacity-100 bg-black/40 hover:bg-black/70 text-white shadow-sm"
                   }`}

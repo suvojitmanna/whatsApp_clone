@@ -428,8 +428,7 @@ export const ChatInputBar = ({
       <div className={`p-3 sm:p-4 select-none flex items-center justify-center gap-3.5 sm:gap-4 border-t transition-colors ${theme === "dark"
         ? "bg-[#202c33] border-[#222d34]"
         : "bg-[#f0f2f5] border-gray-200"
-        }`}
-      >
+        }`}>
         <button
           type="button"
           onClick={() => setShowDeleteConfirm(true)}
@@ -459,8 +458,7 @@ export const ChatInputBar = ({
     <div className={`p-2.5 sm:p-3 border-t flex flex-col relative transition-colors ${theme === "dark"
       ? "bg-[#202c33] border-[#222d34]"
       : "bg-[#f0f2f5] border-gray-200"
-      }`}
-    >
+      }`}>
       <ReplyPreviewBar
         replyingTo={replyingTo}
         setReplyingTo={setReplyingTo}
@@ -572,8 +570,7 @@ export const ChatInputBar = ({
         <div className={`flex items-center justify-between gap-2 sm:gap-3 px-3 py-2 mb-2 rounded-2xl border shadow-md backdrop-blur-xl select-none transition-all duration-200 animate-fadeIn ${theme === "dark"
           ? "bg-[#182229]/95 border-emerald-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
           : "bg-emerald-50/90 border-emerald-300/80 shadow-[0_4px_16px_rgba(16,185,129,0.12)]"
-          }`}
-        >
+          }`}>
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30 shadow-sm">
               <IoTimeOutline className="text-base" />
@@ -661,8 +658,7 @@ export const ChatInputBar = ({
           : theme === "dark"
             ? "bg-[#2a3942] border-white/10 hover:border-emerald-500/40 hover:bg-[#303f49] focus-within:border-emerald-500/70 focus-within:ring-2 focus-within:ring-emerald-500/20"
             : "bg-white border-gray-200/90 hover:border-emerald-500/40 hover:bg-gray-50/80 focus-within:border-emerald-500/70 focus-within:ring-2 focus-within:ring-emerald-500/20"
-          }`}
-        >
+          }`}>
           <div className="relative shrink-0" ref={fileMenuRef}>
             <button
               type="button"
@@ -673,9 +669,7 @@ export const ChatInputBar = ({
               onClick={() => setShowFileMenu(!showFileMenu)}
               title="Attach files, media, contacts & more"
             >
-              <TfiClip
-                className={`h-5 w-5 transform transition-transform duration-200 ${showFileMenu ? "rotate-45" : ""}`}
-              />
+              <TfiClip className={`h-5 w-5 transform transition-transform duration-200 ${showFileMenu ? "rotate-45" : ""}`} />
             </button>
 
             <input
@@ -985,8 +979,7 @@ export const ChatInputBar = ({
             <div className={`absolute left-2 sm:left-4 bottom-full mb-3 w-[300px] sm:w-[350px] max-w-[calc(100vw-24px)] rounded-2xl shadow-2xl border overflow-hidden z-50 animate-fade-in ${theme === "dark"
               ? "bg-[#202c33] border-white/10 text-white shadow-[0_12px_28px_rgba(0,0,0,0.55)]"
               : "bg-white border-black/10 text-gray-900 shadow-[0_12px_28px_rgba(0,0,0,0.18)]"
-              }`}
-            >
+              }`}>
               <div className="px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400 border-b border-black/5 dark:border-white/5 select-none flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00a884]" />
@@ -1029,8 +1022,7 @@ export const ChatInputBar = ({
                           className="w-9 h-9 rounded-full object-cover shrink-0"
                         />
                       ) : (
-                        <div
-                          className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
+                        <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
                           style={{ backgroundColor: getAvatarColor(item.name) }}
                         >
                           {(item.name[0] || "U").toUpperCase()}
@@ -1053,12 +1045,10 @@ export const ChatInputBar = ({
                             </span>
                           )}
                           {item.isAdmin && (
-                            <span
-                              className={`text-[10.5px] font-medium px-1.5 py-0.2 rounded ${theme === "dark"
+                            <span className={`text-[10.5px] font-medium px-1.5 py-0.2 rounded ${theme === "dark"
                                 ? "bg-[#16312e] text-[#00a884]"
                                 : "bg-[#e0f0e9] text-[#00897b]"
-                                }`}
-                            >
+                                }`}>
                               Admin
                             </span>
                           )}

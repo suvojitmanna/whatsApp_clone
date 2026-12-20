@@ -7,8 +7,7 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
         <>
           <div className="space-y-2.5">
             <div className={`h-3 w-24 rounded-md ${isDark ? "bg-[#202c33]" : "bg-gray-200"
-              }`}
-            />
+              }`} />
             <div className="grid grid-cols-3 gap-1.5">
               {[...Array(6)].map((_, i) => (
                 <div
@@ -22,8 +21,7 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
 
           <div className="space-y-2.5">
             <div className={`h-3 w-28 rounded-md ${isDark ? "bg-[#202c33]" : "bg-gray-200"
-              }`}
-            />
+              }`} />
             <div className="grid grid-cols-3 gap-1.5">
               {[...Array(6)].map((_, i) => (
                 <div
@@ -39,29 +37,23 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
 
       {activeTab === "docs" && (
         <div className="space-y-3">
-          <div
-            className={`h-3 w-24 rounded-md mb-2 ${isDark ? "bg-[#202c33]" : "bg-gray-200"
-              }`}
-          />
+          <div className={`h-3 w-24 rounded-md mb-2 ${isDark ? "bg-[#202c33]" : "bg-gray-200"
+              }`} />
           {[...Array(4)].map((_, i) => (
             <React.Fragment key={`doc-skel-${i}`}>
               <div className={`p-3 rounded-xl border flex flex-col gap-2 ${isDark
                 ? "bg-[#202c33] border-transparent"
                 : "bg-white border-transparent"
-                }`}
-              >
+                }`}>
                 {i === 0 && (
                   <div className={`w-full h-24 rounded-t-md mb-1 ${isDark ? "bg-[#182229]" : "bg-gray-100"
-                    }`}
-                  />
+                    }`} />
                 )}
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-9 rounded-[3px] bg-[#e53935]/30 shrink-0" />
                   <div className="flex-1 space-y-2">
-                    <div
-                      className={`h-3.5 w-3/4 rounded ${isDark ? "bg-[#2a3942]" : "bg-gray-200"
-                        }`}
-                    />
+                    <div className={`h-3.5 w-3/4 rounded ${isDark ? "bg-[#2a3942]" : "bg-gray-200"
+                        }`} />
                     <div className={`h-2.5 w-1/2 rounded ${isDark ? "bg-[#2a3942]/60" : "bg-gray-200/70"
                       }`} />
                   </div>
@@ -72,10 +64,8 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
                 </div>
               </div>
               {i < 3 && (
-                <div
-                  className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
-                    } my-2.5 mx-1`}
-                />
+                <div className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
+                    } my-2.5 mx-1`} />
               )}
             </React.Fragment>
           ))}
@@ -85,8 +75,7 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
       {activeTab === "links" && (
         <div className="space-y-4">
           <div className={`h-3 w-24 rounded-md mb-2 ${isDark ? "bg-[#202c33]" : "bg-gray-200"
-            }`}
-          />
+            }`} />
           {[...Array(4)].map((_, i) => (
             <React.Fragment key={`link-skel-${i}`}>
               <div className="space-y-2">
@@ -101,8 +90,7 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
                 <div className={`p-3 rounded-xl border flex gap-3 ${isDark
                   ? "bg-[#202c33] border-transparent"
                   : "bg-white border-transparent"
-                  }`}
-                >
+                  }`}>
                   <div className={`w-16 h-16 rounded-lg shrink-0 ${isDark ? "bg-[#182229]" : "bg-gray-200"}`} />
                   <div className="flex-1 space-y-2 py-1">
                     <div className={`h-3.5 w-4/5 rounded ${isDark ? "bg-[#2a3942]" : "bg-gray-200"}`} />
@@ -113,8 +101,7 @@ export const ContactMediaSkeleton = ({ activeTab, isDark }) => {
               </div>
               {i < 3 && (
                 <div className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
-                  } my-2.5 mx-1`}
-                />
+                  } my-2.5 mx-1`} />
               )}
             </React.Fragment>
           ))}

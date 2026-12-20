@@ -63,13 +63,11 @@ const Security = () => {
         isDark ? "bg-[#0c1317] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
       }`}
     >
-      <div
-        className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${
+      <div className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${
           isDark
             ? "bg-[#111b21]/95 border-white/10 text-white"
             : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
-        }`}
-      >
+        }`}>
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
@@ -136,11 +134,9 @@ const Security = () => {
               }`}
             >
               <div className="flex items-center gap-4">
-                <div
-                  className={`text-xl ${option.color} p-3 rounded-2xl ${
+                <div className={`text-xl ${option.color} p-3 rounded-2xl ${
                     isDark ? "bg-white/5" : "bg-gray-100"
-                  }`}
-                >
+                  }`}>
                   {option.icon}
                 </div>
                 <div>
@@ -153,8 +149,7 @@ const Security = () => {
                 </div>
               </div>
 
-              <span
-                className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shrink-0 ${
+              <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shrink-0 ${
                   option.status === "Always On" || option.status === "Active" || option.status === "Protected" || option.status === "Enabled"
                     ? isDark
                       ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
@@ -162,21 +157,18 @@ const Security = () => {
                     : isDark
                     ? "bg-white/10 text-gray-300"
                     : "bg-gray-100 text-gray-600"
-                }`}
-              >
+                }`}>
                 {option.status}
               </span>
             </motion.div>
           ))}
         </div>
 
-        <div
-          className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${
+        <div className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${
             isDark
               ? "bg-[#1f2c34] border-white/5 text-[#8696a0]"
               : "bg-amber-50 border-amber-200 text-amber-800"
-          }`}
-        >
+          }`}>
           <span className="text-base shrink-0">💡</span>
           <div>
             <span className="font-semibold text-white dark:text-white">Security Tip: </span>

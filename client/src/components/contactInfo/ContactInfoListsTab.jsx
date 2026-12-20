@@ -166,8 +166,7 @@ const ContactInfoListsTab = ({
                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${listName === "Favorites"
                     ? "bg-rose-500/10 text-rose-400"
                     : "bg-emerald-500/10 text-emerald-400"
-                    }`}
-                >
+                    }`}>
                   {listName === "Favorites" ? <FaHeart size={15} /> : <MdList size={18} />}
                 </div>
                 <span className={`text-[14.5px] font-medium ${isDark ? "text-white" : "text-gray-900"}`}>
@@ -175,10 +174,8 @@ const ContactInfoListsTab = ({
                 </span>
               </div>
 
-              <div
-                className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${isInList ? "bg-[#00a884] text-[#111b21]" : "border border-[#8696a0]/40"
-                  }`}
-              >
+              <div className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${isInList ? "bg-[#00a884] text-[#111b21]" : "border border-[#8696a0]/40"
+                  }`}>
                 {isInList && <FaCheck size={11} />}
               </div>
             </div>

@@ -1218,8 +1218,7 @@ const MessageBuble = ({
             : isDark
               ? "border-[#8696a0]/80 bg-transparent hover:border-[#8696a0]"
               : "border-[#8696a0] bg-transparent hover:border-[#54656f]"
-            }`}
-          >
+            }`}>
             {isSelected && <MessageCheckIcon />}
           </div>
         </div>
@@ -1228,8 +1227,7 @@ const MessageBuble = ({
       <div className={`flex-1 flex min-w-0 ${isUserMessage
         ? "justify-end pl-10 sm:pl-16 md:pl-24 pr-1 sm:pr-2.5"
         : "justify-start pr-10 sm:pr-16 md:pr-24 pl-1 sm:pl-2.5"
-        }`}
-      >
+        }`}>
         {isGroupChat && !isUserMessage && (
           <div className="shrink-0 mr-1.5 self-start mt-0.5 select-none">
             {isFirstInSequence ? (
@@ -2153,8 +2151,7 @@ const MessageBuble = ({
               <AnimatePresence>
                 {showOptions && menuCoords && (
                   <>
-                    <div
-                      className="fixed inset-0 z-[9998] bg-transparent"
+                    <div className="fixed inset-0 z-[9998] bg-transparent"
                       onClick={(e) => {
                         e.stopPropagation();
                         setShowOptions(false);

@@ -534,8 +534,7 @@ export function MetaAiImageCard({
 
   return (
     <div className="w-full max-w-[380px] rounded-xl overflow-hidden my-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 shadow-sm">
-      <div
-        className="relative aspect-square w-full cursor-pointer overflow-hidden group bg-neutral-900 flex items-center justify-center"
+      <div className="relative aspect-square w-full cursor-pointer overflow-hidden group bg-neutral-900 flex items-center justify-center"
         onClick={() => onOpenViewer?.(imageUrl)}
       >
         {!loaded && (
@@ -861,16 +860,13 @@ export function MetaAiFeedbackBar({
             <>
               <FaVolumeMute size={12} className="text-indigo-500 dark:text-indigo-400" />
               <span className="flex items-center gap-0.5 h-2.5">
-                <span
-                  className="w-0.5 h-full bg-blue-400 rounded-full animate-bounce"
+                <span className="w-0.5 h-full bg-blue-400 rounded-full animate-bounce"
                   style={{ animationDelay: "0ms" }}
                 />
-                <span
-                  className="w-0.5 h-2/3 bg-indigo-500 rounded-full animate-bounce"
+                <span className="w-0.5 h-2/3 bg-indigo-500 rounded-full animate-bounce"
                   style={{ animationDelay: "150ms" }}
                 />
-                <span
-                  className="w-0.5 h-full bg-purple-400 rounded-full animate-bounce"
+                <span className="w-0.5 h-full bg-purple-400 rounded-full animate-bounce"
                   style={{ animationDelay: "300ms" }}
                 />
               </span>

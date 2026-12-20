@@ -66,8 +66,7 @@ const Privacy = () => {
       <div className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${isDark
         ? "bg-[#111b21]/95 border-white/10 text-white"
         : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
-        }`}
-      >
+        }`}>
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
@@ -98,8 +97,7 @@ const Privacy = () => {
         <div className={`mb-6 p-4.5 rounded-2xl border flex items-center justify-between transition-all ${isDark
           ? "bg-[#1f2c34] border-white/5"
           : "bg-white border-black/5 shadow-xs"
-          }`}
-        >
+          }`}>
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-[#00a884]/15 border border-[#00a884]/30 flex items-center justify-center text-[#00a884] text-xl shrink-0">
               <FaFileContract />
@@ -151,8 +149,7 @@ const Privacy = () => {
                     ? "bg-white/10 text-gray-200"
                     : "bg-gray-100 text-gray-800"
                   : "text-[#00a884]"
-                  }`}
-                >
+                  }`}>
                   {setting.value}
                 </span>
                 {setting.action && (
@@ -166,8 +163,7 @@ const Privacy = () => {
         <div className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${isDark
           ? "bg-[#1f2c34] border-white/5 text-[#8696a0]"
           : "bg-purple-50 border-purple-200 text-purple-900"
-          }`}
-        >
+          }`}>
           <span className="text-base shrink-0">🔒</span>
           <div>
             <span className="font-semibold text-white dark:text-white">Chat Lock Tip: </span>

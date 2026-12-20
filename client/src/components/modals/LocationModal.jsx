@@ -115,8 +115,7 @@ export const LocationModal = ({ isOpen = true, onClose, onSend, theme = "dark" }
   if (!isOpen) return null;
 
   return (
-    <div
-      className={`fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4 backdrop-blur-md transition-all ${isDark ? "bg-black/75" : "bg-black/40"
+    <div className={`fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-4 backdrop-blur-md transition-all ${isDark ? "bg-black/75" : "bg-black/40"
         }`}
       onClick={onClose}
     >
@@ -363,8 +362,7 @@ export const LocationModal = ({ isOpen = true, onClose, onSend, theme = "dark" }
                   </div>
                 </div>
 
-                <div className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[10.5px] leading-tight ${isDark ? "bg-black/35 text-gray-300" : "bg-white text-gray-600 border border-black/5"}`}
-                >
+                <div className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[10.5px] leading-tight ${isDark ? "bg-black/35 text-gray-300" : "bg-white text-gray-600 border border-black/5"}`}>
                   <IoShieldCheckmarkOutline className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span className="truncate">
                     {maxAccesses

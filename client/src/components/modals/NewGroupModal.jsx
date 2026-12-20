@@ -224,8 +224,7 @@ const NewGroupModal = ({ isOpen, onClose }) => {
         >
           {screen === 1 && (
             <div className="flex-1 flex flex-col h-full min-h-0 relative select-none">
-              <div className={`flex items-center gap-4 px-5 py-4 shrink-0 border-b ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-[#008069] text-white border-transparent"}`}
-              >
+              <div className={`flex items-center gap-4 px-5 py-4 shrink-0 border-b ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-[#008069] text-white border-transparent"}`}>
                 <button
                   type="button"
                   onClick={onClose}
@@ -386,10 +385,8 @@ const NewGroupModal = ({ isOpen, onClose }) => {
 
           {screen === 2 && (
             <div className="flex-1 flex flex-col h-full min-h-0 relative select-none">
-              <div
-                className={`flex items-center gap-4 px-5 py-4 shrink-0 border-b ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-[#008069] text-white border-transparent"
-                  }`}
-              >
+              <div className={`flex items-center gap-4 px-5 py-4 shrink-0 border-b ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-[#008069] text-white border-transparent"
+                  }`}>
                 <button
                   type="button"
                   onClick={() => setScreen(1)}
@@ -535,10 +532,8 @@ const NewGroupModal = ({ isOpen, onClose }) => {
 
           {screen === 3 && (
             <div className="flex-1 flex flex-col h-full min-h-0 relative select-none">
-              <div
-                className={`flex items-center gap-4 px-5 py-4 shrink-0 border-b ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-[#008069] text-white border-transparent"
-                  }`}
-              >
+              <div className={`flex items-center gap-4 px-5 py-4 shrink-0 border-b ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-[#008069] text-white border-transparent"
+                  }`}>
                 <button
                   type="button"
                   onClick={() => setScreen(2)}
@@ -709,14 +704,12 @@ const NewGroupModal = ({ isOpen, onClose }) => {
                         onClick={() => setTempDisappearingDuration(opt)}
                         className="flex items-center gap-3.5 py-1.5 cursor-pointer"
                       >
-                        <div
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${isSelected
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${isSelected
                             ? "border-[#00a884]"
                             : isDark
                               ? "border-gray-500"
                               : "border-gray-400"
-                            }`}
-                        >
+                            }`}>
                           {isSelected && (
                             <div className="w-2.5 h-2.5 rounded-full bg-[#00a884]" />
                           )}

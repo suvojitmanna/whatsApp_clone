@@ -25,8 +25,7 @@ const AboutAiMessagesModal = ({ isOpen, onClose, theme = "dark" }) => {
 
   return createPortal(
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-[2px]"
+      <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-[2px]"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             e.stopPropagation();
@@ -52,10 +51,8 @@ const AboutAiMessagesModal = ({ isOpen, onClose, theme = "dark" }) => {
             <WhatsAppAiSparklesLargeIcon size={64} className="text-[#25d366]" />
           </div>
 
-          <h2
-            className={`text-center text-[22px] font-bold leading-tight tracking-tight ${isDark ? "text-white" : "text-gray-900"
-              }`}
-          >
+          <h2 className={`text-center text-[22px] font-bold leading-tight tracking-tight ${isDark ? "text-white" : "text-gray-900"
+              }`}>
             About AI messages
           </h2>
 
@@ -63,16 +60,12 @@ const AboutAiMessagesModal = ({ isOpen, onClose, theme = "dark" }) => {
             <div className="flex items-start gap-4">
               <AiLockQualityIcon size={20} className="text-[#8696a0] shrink-0 mt-1" />
               <div>
-                <h3
-                  className={`text-[15px] font-semibold leading-snug ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                    }`}
-                >
+                <h3 className={`text-[15px] font-semibold leading-snug ${isDark ? "text-[#e9edef]" : "text-gray-900"
+                    }`}>
                   Improving AI quality
                 </h3>
-                <p
-                  className={`text-[13.5px] leading-relaxed mt-1 ${isDark ? "text-[#8696a0]" : "text-gray-600"
-                    }`}
-                >
+                <p className={`text-[13.5px] leading-relaxed mt-1 ${isDark ? "text-[#8696a0]" : "text-gray-600"
+                    }`}>
                   Meta may use your AI messages to improve AI quality. But your
                   personal messages are never sent to Meta. They can't be read
                   and remain end-to-end encrypted.
@@ -83,16 +76,12 @@ const AboutAiMessagesModal = ({ isOpen, onClose, theme = "dark" }) => {
             <div className="flex items-start gap-4">
               <GenerativeAiSparkleIcon size={20} className="text-[#8696a0] shrink-0 mt-1" />
               <div>
-                <h3
-                  className={`text-[15px] font-semibold leading-snug ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                    }`}
-                >
+                <h3 className={`text-[15px] font-semibold leading-snug ${isDark ? "text-[#e9edef]" : "text-gray-900"
+                    }`}>
                   What is generative AI?
                 </h3>
-                <p
-                  className={`text-[13.5px] leading-relaxed mt-1 ${isDark ? "text-[#8696a0]" : "text-gray-600"
-                    }`}
-                >
+                <p className={`text-[13.5px] leading-relaxed mt-1 ${isDark ? "text-[#8696a0]" : "text-gray-600"
+                    }`}>
                   Generative AI is a computer model that has learnt data
                   patterns, so people can use it to create something new like
                   text or images.

@@ -114,10 +114,8 @@ const ListPanelOverChatList = ({
           className={`absolute inset-0 z-40 flex flex-col overflow-hidden select-none ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-white text-[#111b21]"
             }`}
         >
-          <div
-            className={`pt-10 pb-4 px-5 flex items-end gap-6 shrink-0 shadow-xs ${isDark ? "bg-[#202c33] text-[#e9edef]" : "bg-[#008069] text-white"
-              }`}
-          >
+          <div className={`pt-10 pb-4 px-5 flex items-end gap-6 shrink-0 shadow-xs ${isDark ? "bg-[#202c33] text-[#e9edef]" : "bg-[#008069] text-white"
+              }`}>
             <button
               type="button"
               onClick={onClose}
@@ -132,16 +130,12 @@ const ListPanelOverChatList = ({
           </div>
 
           <div className="flex-1 flex flex-col overflow-hidden relative">
-            <div
-              className={`p-4 border-b shrink-0 ${isDark
+            <div className={`p-4 border-b shrink-0 ${isDark
                 ? "border-white/5 bg-[#111b21]"
                 : "border-black/5 bg-[#f0f2f5]/40"
-                }`}
-            >
-              <label
-                className={`block text-[11.5px] font-semibold mb-1.5 uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                  }`}
-              >
+                }`}>
+              <label className={`block text-[11.5px] font-semibold mb-1.5 uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                  }`}>
                 List name
               </label>
               <div className="relative flex items-center">
@@ -175,32 +169,25 @@ const ListPanelOverChatList = ({
                 )}
               </div>
               <div className="flex justify-between items-center mt-1.5 px-1">
-                <span
-                  className={`text-[11px] ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                    }`}
-                >
+                <span className={`text-[11px] ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                    }`}>
                   {listName.trim()
                     ? "Filters chats by this custom list"
                     : "Enter a name for this list"}
                 </span>
-                <span
-                  className={`text-[11px] font-mono ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                    }`}
-                >
+                <span className={`text-[11px] font-mono ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                    }`}>
                   {listName.length}/25
                 </span>
               </div>
             </div>
 
             <div className="px-3 pt-3 pb-2 shrink-0">
-              <div
-                className={`flex items-center gap-3 px-3 py-1.5 rounded-lg transition-all duration-200 group border border-transparent focus-within:border-[#00a884] ring-1 ring-[#00a884]/40 focus-within:ring-2 focus-within:ring-[#00a884] ${isDark
+              <div className={`flex items-center gap-3 px-3 py-1.5 rounded-lg transition-all duration-200 group border border-transparent focus-within:border-[#00a884] ring-1 ring-[#00a884]/40 focus-within:ring-2 focus-within:ring-[#00a884] ${isDark
                   ? "bg-[#202c33] text-[#e9edef]"
                   : "bg-[#f0f2f5] text-[#111b21]"
-                  }`}
-              >
-                <FaSearch
-                  className={`shrink-0 transition-colors group-focus-within:text-[#00a884] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                  }`}>
+                <FaSearch className={`shrink-0 transition-colors group-focus-within:text-[#00a884] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
                     }`}
                   size={13}
                 />
@@ -260,10 +247,8 @@ const ListPanelOverChatList = ({
             )}
 
             <div className="px-4 py-2 flex items-center justify-between shrink-0 border-t border-black/[0.04] dark:border-white/[0.04]">
-              <span
-                className={`text-[12px] font-semibold uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                  }`}
-              >
+              <span className={`text-[12px] font-semibold uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                  }`}>
                 Add chats{" "}
                 {selectedContactIds.length > 0
                   ? `(${selectedContactIds.length})`
@@ -311,10 +296,8 @@ const ListPanelOverChatList = ({
                           <span className="text-[14.5px] font-medium truncate leading-snug">
                             {contact.username}
                           </span>
-                          <span
-                            className={`text-[12.5px] truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                              }`}
-                          >
+                          <span className={`text-[12.5px] truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                              }`}>
                             {contact.about ||
                               contact.phoneNumber ||
                               "Hey there! I am using WhatsApp."}
@@ -322,14 +305,12 @@ const ListPanelOverChatList = ({
                         </div>
                       </div>
 
-                      <div
-                        className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${isSelected
+                      <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${isSelected
                           ? "bg-[#00a884] text-[#111b21] shadow-xs"
                           : isDark
                             ? "border-2 border-[#8696a0]/40"
                             : "border-2 border-gray-300"
-                          }`}
-                      >
+                          }`}>
                         {isSelected && (
                           <FaCheck size={11} className="stroke-[1.5]" />
                         )}

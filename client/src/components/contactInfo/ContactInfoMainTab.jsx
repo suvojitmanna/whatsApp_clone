@@ -859,8 +859,7 @@ const ContactInfoMainTab = ({
       <div className={`relative p-3.5 rounded-2xl transition-all duration-200 border ${theme === "dark"
         ? "bg-white/[0.03] border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
         : "bg-white border-gray-200 shadow-xs"
-        }`}
-      >
+        }`}>
         <div className="flex items-center justify-between mb-2.5 px-0.5">
           <p className="text-[13px] font-medium text-[#8696a0]">
             Groups in common
@@ -899,10 +898,8 @@ const ContactInfoMainTab = ({
                     }`}
                   title={`Open ${gName}`}
                 >
-                  <div
-                    className={`relative shrink-0 w-11 h-11 rounded-full overflow-hidden flex items-center justify-center ${theme === "dark" ? "bg-[#2a3942]" : "bg-gray-100"
-                      } border border-white/10`}
-                  >
+                  <div className={`relative shrink-0 w-11 h-11 rounded-full overflow-hidden flex items-center justify-center ${theme === "dark" ? "bg-[#2a3942]" : "bg-gray-100"
+                      } border border-white/10`}>
                     {gPic ? (
                       <img
                         src={gPic}
@@ -910,8 +907,7 @@ const ContactInfoMainTab = ({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div
-                        className="w-full h-full flex items-center justify-center text-white font-semibold text-[16px]"
+                      <div className="w-full h-full flex items-center justify-center text-white font-semibold text-[16px]"
                         style={{ backgroundColor: getAvatarColor(gName) }}
                       >
                         <FaUsers size={18} />
@@ -919,15 +915,12 @@ const ContactInfoMainTab = ({
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h5
-                      className={`text-[14.5px] font-medium truncate ${theme === "dark" ? "text-[#e9edef]" : "text-gray-800"
-                        }`}
-                    >
+                    <h5 className={`text-[14.5px] font-medium truncate ${theme === "dark" ? "text-[#e9edef]" : "text-gray-800"
+                        }`}>
                       {gName}
                     </h5>
                     <p className={`text-[12px] truncate ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
-                      }`}
-                    >
+                      }`}>
                       {partNames
                         ? `${partNames}${gParts.length > 4 ? ` +${gParts.length - 4}` : ""}`
                         : `${gParts.length} members`}
@@ -1207,8 +1200,7 @@ const ContactInfoMainTab = ({
 
           {((viewingMember && isViewingMemberOnline) ||
             (!viewingMember && online && !isMetaAi && !isGroup)) && (
-              <span
-                className={`absolute bottom-2 right-2 w-4 h-4 bg-[#00a884] border-2 ${theme === "dark" ? "border-[#111b21]" : "border-white"
+              <span className={`absolute bottom-2 right-2 w-4 h-4 bg-[#00a884] border-2 ${theme === "dark" ? "border-[#111b21]" : "border-white"
                   } rounded-full shadow-md z-10`}
                 title={
                   viewingMember
@@ -1225,8 +1217,7 @@ const ContactInfoMainTab = ({
           {viewingMember ? (
             <div className="flex flex-col items-center w-full">
               <h2 className={`text-2xl font-bold tracking-tight mb-1 transition-colors duration-300 flex items-center justify-center gap-2 ${theme === "dark" ? "text-white/95" : "text-gray-900"
-                }`}
-              >
+                }`}>
                 <span>
                   {viewingMember?.username ||
                     viewingMember?.name ||
@@ -1240,8 +1231,7 @@ const ContactInfoMainTab = ({
                     <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[12px] font-medium border shadow-sm ${theme === "dark"
                       ? "bg-[#16312e] text-[#00a884] border-[#00a884]/30"
                       : "bg-[#e0f0e9] text-[#00897b] border-[#00897b]/30"
-                      }`}
-                    >
+                      }`}>
                       <FiTag className="w-3 h-3" />
                       {getMemberTagForHeader(
                         viewingMember?._id || viewingMember?.id,
@@ -1251,17 +1241,14 @@ const ContactInfoMainTab = ({
                 )}
               <div className="flex flex-col items-center gap-1">
                 {viewingMember?.phoneNumber && (
-                  <p
-                    className={`text-[13px] font-medium transition-colors duration-300 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
-                      }`}
-                  >
+                  <p className={`text-[13px] font-medium transition-colors duration-300 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
+                      }`}>
                     {viewingMember.phoneNumber}
                   </p>
                 )}
                 {viewingMember?.email && (
                   <p className={`text-[13px] font-medium transition-colors duration-300 ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-                    }`}
-                  >
+                    }`}>
                     {viewingMember.email}
                   </p>
                 )}
@@ -1276,10 +1263,8 @@ const ContactInfoMainTab = ({
             <div className="flex flex-col items-center w-full">
               {!isEditingGroupName ? (
                 <div className="flex items-center justify-center gap-2 max-w-full px-4">
-                  <h2
-                    className={`text-2xl font-bold tracking-tight truncate ${theme === "dark" ? "text-white/95" : "text-gray-900"
-                      }`}
-                  >
+                  <h2 className={`text-2xl font-bold tracking-tight truncate ${theme === "dark" ? "text-white/95" : "text-gray-900"
+                      }`}>
                     {groupName}
                   </h2>
                   <button
@@ -1365,8 +1350,7 @@ const ContactInfoMainTab = ({
               )}
 
               <p className={`text-[14px] font-normal mt-1 flex items-center justify-center gap-1.5 transition-colors duration-300 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
-                }`}
-              >
+                }`}>
                 <span>Group</span>
                 <span className="opacity-60">•</span>
                 <span
@@ -1393,8 +1377,7 @@ const ContactInfoMainTab = ({
           ) : (
             <>
               <h2 className={`text-2xl font-bold tracking-tight mb-1 transition-colors duration-300 flex items-center justify-center gap-2 ${theme === "dark" ? "text-white/95" : "text-gray-900"
-                }`}
-              >
+                }`}>
                 <span>
                   {selectedContact?.username ||
                     (isMetaAi ? "Meta AI" : "Contact")}
@@ -1418,8 +1401,7 @@ const ContactInfoMainTab = ({
                   <>
                     {selectedContact?.email && (
                       <p className={`text-[13px] font-medium transition-colors duration-300 ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-                        }`}
-                      >
+                        }`}>
                         {selectedContact.email}
                       </p>
                     )}
@@ -1591,10 +1573,8 @@ const ContactInfoMainTab = ({
                   className="cursor-pointer group/desc"
                 >
                   {groupDescription ? (
-                    <p
-                      className={`text-[14.5px] leading-relaxed whitespace-pre-wrap ${theme === "dark" ? "text-[#e9edef]" : "text-gray-800"
-                        }`}
-                    >
+                    <p className={`text-[14.5px] leading-relaxed whitespace-pre-wrap ${theme === "dark" ? "text-[#e9edef]" : "text-gray-800"
+                        }`}>
                       {groupDescription}
                     </p>
                   ) : (
@@ -1741,8 +1721,7 @@ const ContactInfoMainTab = ({
             <div className={`rounded-xl border overflow-hidden ${theme === "dark"
               ? "bg-white/[0.03] border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
               : "bg-white border-gray-200 shadow-sm"
-              }`}
-            >
+              }`}>
               <div
                 onClick={() => setContactInfoTab("media")}
                 className={`flex items-center justify-between p-3.5 cursor-pointer transition-colors ${theme === "dark"
@@ -1756,8 +1735,7 @@ const ContactInfoMainTab = ({
                   </div>
 
                   <span className={`text-[14.5px] font-medium ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                    }`}
-                  >
+                    }`}>
                     Media, links and docs
                   </span>
                 </div>
@@ -1808,8 +1786,7 @@ const ContactInfoMainTab = ({
           <div className={`rounded-xl border overflow-hidden ${theme === "dark"
             ? "bg-white/[0.03] border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
             : "bg-white border-gray-200 shadow-sm"
-            }`}
-          >
+            }`}>
             <div
               onClick={() => setContactInfoTab("starred")}
               className={`flex items-center justify-between p-3.5 cursor-pointer transition-colors ${theme === "dark"
@@ -1824,8 +1801,7 @@ const ContactInfoMainTab = ({
 
                 <div className="min-w-0">
                   <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                    }`}
-                  >
+                    }`}>
                     Starred messages
                   </h4>
                   <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -1842,8 +1818,7 @@ const ContactInfoMainTab = ({
 
             {chatKeptMessages.length > 0 && (
               <>
-                <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-                />
+                <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
                 <div
                   onClick={() => setContactInfoTab("kept")}
                   className={`flex items-center justify-between p-3.5 cursor-pointer transition-colors ${theme === "dark"
@@ -1857,12 +1832,10 @@ const ContactInfoMainTab = ({
                     </div>
 
                     <div className="min-w-0">
-                      <h4
-                        className={`text-[14.5px] font-medium leading-tight ${theme === "dark"
+                      <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark"
                           ? "text-[#e9edef]"
                           : "text-gray-900"
-                          }`}
-                      >
+                          }`}>
                         Kept messages
                       </h4>
                       <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -1892,10 +1865,8 @@ const ContactInfoMainTab = ({
                 </div>
 
                 <div className="min-w-0">
-                  <h4
-                    className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                      }`}
-                  >
+                  <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                      }`}>
                     Disappearing messages
                   </h4>
                   <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -1907,8 +1878,7 @@ const ContactInfoMainTab = ({
               <MdChevronRight size={19} className="text-[#8696a0]" />
             </div>
 
-            <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-            />
+            <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
 
             {!isMetaAi && (
               <>
@@ -1926,8 +1896,7 @@ const ContactInfoMainTab = ({
 
                     <div className="min-w-0">
                       <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                        }`}
-                      >
+                        }`}>
                         Advanced chat privacy
                       </h4>
                       <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -1990,23 +1959,18 @@ const ContactInfoMainTab = ({
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isMetaAi
                   ? "bg-blue-500/10 text-blue-500"
                   : "bg-[#00a884]/10 text-[#00a884]"
-                  }`}
-                >
+                  }`}>
                   {isMetaAi ? <MdShield size={19} /> : <FaLock size={15} />}
                 </div>
 
                 <div className="min-w-0">
-                  <h4
-                    className={`text-[14.5px] font-medium flex items-center gap-2 ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                      }`}
-                  >
+                  <h4 className={`text-[14.5px] font-medium flex items-center gap-2 ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                      }`}>
                     {isMetaAi ? "AI Privacy & Security" : "Encryption"}
-                    <span
-                      className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full ${isMetaAi
+                    <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full ${isMetaAi
                         ? "bg-blue-500/20 text-blue-400"
                         : "bg-[#00a884]/15 text-[#00a884]"
-                        }`}
-                    >
+                        }`}>
                       {isMetaAi ? "Meta AI" : "Active"}
                     </span>
                   </h4>
@@ -2021,9 +1985,7 @@ const ContactInfoMainTab = ({
               <MdChevronRight size={19} className="text-[#8696a0]" />
             </div>
 
-            <div
-              className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-            />
+            <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
 
             <div
               onClick={handleToggleFavorite}
@@ -2033,12 +1995,10 @@ const ContactInfoMainTab = ({
                 }`}
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isFavorite
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isFavorite
                     ? "bg-rose-500/15 text-rose-500"
                     : "bg-white/5 text-[#8696a0]"
-                    }`}
-                >
+                    }`}>
                   {isFavorite ? (
                     <FaHeart size={16} />
                   ) : (
@@ -2047,10 +2007,8 @@ const ContactInfoMainTab = ({
                 </div>
 
                 <div className="min-w-0">
-                  <h4
-                    className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                      }`}
-                  >
+                  <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                      }`}>
                     Favourites
                   </h4>
                   <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -2064,8 +2022,7 @@ const ContactInfoMainTab = ({
               <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${isFavorite
                 ? "bg-rose-500/20 text-rose-400 font-semibold"
                 : "text-[#8696a0]"
-                }`}
-              >
+                }`}>
                 {isFavorite ? "Favourite" : "Add"}
               </span>
             </div>
@@ -2085,10 +2042,8 @@ const ContactInfoMainTab = ({
                 </div>
 
                 <div className="min-w-0">
-                  <h4
-                    className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                      }`}
-                  >
+                  <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                      }`}>
                     Add to list
                   </h4>
                   <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -2130,10 +2085,8 @@ const ContactInfoMainTab = ({
                 </div>
 
                 <div className="min-w-0">
-                  <h4
-                    className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                      }`}
-                  >
+                  <h4 className={`text-[14.5px] font-medium leading-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                      }`}>
                     Export chat
                   </h4>
                   <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -2163,8 +2116,7 @@ const ContactInfoMainTab = ({
 
                 <div className="flex-1 min-w-0">
                   <h4 className={`text-[14.5px] font-medium truncate ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                    }`}
-                  >
+                    }`}>
                     Group permissions
                   </h4>
                   <p className="text-[12.5px] text-[#8696a0] truncate mt-0.5">
@@ -2218,8 +2170,7 @@ const ContactInfoMainTab = ({
             <div className={`rounded-xl border overflow-hidden ${theme === "dark"
               ? "bg-white/[0.03] border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
               : "bg-white border-gray-200 shadow-sm"
-              }`}
-            >
+              }`}>
               <div
                 onClick={handleExecuteClearChat}
                 className={`flex items-center gap-3.5 p-3.5 cursor-pointer transition-colors ${theme === "dark" ? "hover:bg-red-500/10" : "hover:bg-red-50"
@@ -2239,8 +2190,7 @@ const ContactInfoMainTab = ({
                 </div>
               </div>
 
-              <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-              />
+              <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
 
               <div
                 onClick={() => handleToggleBlockMember(viewingMember)}
@@ -2265,8 +2215,7 @@ const ContactInfoMainTab = ({
                 </div>
               </div>
 
-              <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-              />
+              <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
 
               <div
                 onClick={() => setShowReportModal(true)}
@@ -2290,8 +2239,7 @@ const ContactInfoMainTab = ({
                 </div>
               </div>
 
-              <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-              />
+              <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
 
               <div
                 onClick={() => setViewingMember(null)}
@@ -2307,8 +2255,7 @@ const ContactInfoMainTab = ({
             <div className={`rounded-xl border overflow-hidden ${theme === "dark"
               ? "bg-white/[0.03] border-transparent shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
               : "bg-white border-gray-200 shadow-sm"
-              }`}
-            ><div
+              }`}><div
               onClick={handleExecuteClearChat}
               className={`flex items-center gap-3.5 p-3.5 cursor-pointer transition-colors ${theme === "dark" ? "hover:bg-red-500/10" : "hover:bg-red-50"
                 }`}
@@ -2353,8 +2300,7 @@ const ContactInfoMainTab = ({
                         </p>
                       </div>
                     </div>
-                    <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-                    />
+                    <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
                   </>
                 ) : (
                   <>
@@ -2378,15 +2324,13 @@ const ContactInfoMainTab = ({
                         </p>
                       </div>
                     </div>
-                    <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-                    />
+                    <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
                   </>
                 ))}
 
               {!isMetaAi && (
                 <>
-                  <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`}
-                  />
+                  <div className={`border-t ${theme === "dark" ? "border-transparent" : "border-gray-100"}`} />
                   <div
                     onClick={() => setShowReportModal(true)}
                     className={`flex items-center gap-3.5 p-3.5 cursor-pointer transition-colors ${theme === "dark"
@@ -2452,11 +2396,9 @@ const ContactInfoMainTab = ({
           <div className={`w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col ${theme === "dark"
             ? "bg-[#202c33] text-[#e9edef]"
             : "bg-white text-gray-900"
-            }`}
-          >
+            }`}>
             <div className={`flex items-center justify-between px-5 py-4 border-b ${theme === "dark" ? "border-[#2e3b43]" : "border-gray-200"
-              }`}
-            >
+              }`}>
               <h3 className="text-lg font-semibold tracking-tight">
                 Emoji & sticker
               </h3>
@@ -2515,8 +2457,7 @@ const ContactInfoMainTab = ({
             <div className={`px-5 py-3.5 flex justify-end gap-3 border-t ${theme === "dark"
               ? "border-[#2e3b43] bg-[#182229]"
               : "border-gray-200 bg-gray-50"
-              }`}
-            >
+              }`}>
               <button
                 type="button"
                 onClick={() => setShowEmojiStickerModal(false)}

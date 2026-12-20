@@ -385,8 +385,7 @@ const StatusPreview = ({
                     left: 0,
                   }}
                 >
-                  <FiHeart
-                    className="text-green-500 fill-green-500 drop-shadow-lg"
+                  <FiHeart className="text-green-500 fill-green-500 drop-shadow-lg"
                     style={{
                       width: heart.size,
                       height: heart.size,
@@ -513,20 +512,17 @@ const StatusPreview = ({
             </div>
           </div>
 
-          <div
-            className="w-full h-full flex items-center justify-center bg-black cursor-pointer"
+          <div className="w-full h-full flex items-center justify-center bg-black cursor-pointer"
             onClick={() => setIsPaused(!isPaused)}
             onDoubleClick={handleContentDoubleClick}
           >
             {currentStatus.contentType === "text" ? (
-              <div
-                className="w-full h-full flex items-center justify-center text-white p-4 sm:p-6 md:p-8"
+              <div className="w-full h-full flex items-center justify-center text-white p-4 sm:p-6 md:p-8"
                 style={{
                   backgroundColor: currentStatus.bgColor || "#54656f",
                 }}
               >
-                <p
-                  className="text-xl sm:text-2xl md:text-3xl font-medium px-2 sm:px-4 leading-relaxed text-center break-words"
+                <p className="text-xl sm:text-2xl md:text-3xl font-medium px-2 sm:px-4 leading-relaxed text-center break-words"
                   style={{
                     fontFamily:
                       "Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif",
@@ -695,8 +691,7 @@ const StatusPreview = ({
                                   <BiSolidMessageRoundedDetail size={20} />
                                 </button>
                                 {viewerLiked && (
-                                  <div
-                                    className="w-9 h-9rounded-full flex items-center justify-center bg-green-500/10"
+                                  <div className="w-9 h-9rounded-full flex items-center justify-center bg-green-500/10"
                                     aria-label="Liked"
                                   >
                                     <FiHeart className="w-[20px] h-[20px] text-green-500 fill-green-500" />
@@ -836,12 +831,10 @@ const StatusPreview = ({
                     : "bg-white dark:bg-[#202c33]"
                     } ${likeBusy ? "opacity-60" : ""}`}
                 >
-                  <FiHeart
-                    className={`h-5 w-5 sm:h-[22px] sm:w-[22px] transition-transform duration-200 ${isLiked
+                  <FiHeart className={`h-5 w-5 sm:h-[22px] sm:w-[22px] transition-transform duration-200 ${isLiked
                       ? "text-green-500 fill-green-500 scale-110"
                       : "text-[#54656f] dark:text-[#aebac1]"
-                      }`}
-                  />
+                      }`} />
                 </button>
               </div>
             </div>

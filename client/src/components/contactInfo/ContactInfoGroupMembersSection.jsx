@@ -183,8 +183,7 @@ const ContactInfoGroupMembersSection = ({
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${theme === "dark"
                 ? "bg-[#202c33] border-white/5 text-white"
                 : "bg-gray-100 border-gray-200 text-gray-900"
-                }`}
-              >
+                }`}>
                 <FiSearch size={14} className="text-[#8696a0] shrink-0" />
                 <input
                   type="text"
@@ -240,8 +239,7 @@ const ContactInfoGroupMembersSection = ({
                 >
                   <div className="relative shrink-0">
                     <div className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center ${theme === "dark" ? "bg-[#2a3942]" : "bg-gray-100"
-                      } border ${theme === "dark" ? "border-transparent" : "border-gray-200"}`}
-                    >
+                      } border ${theme === "dark" ? "border-transparent" : "border-gray-200"}`}>
                       {member?.profilePicture && !member.profilePicture.includes("default-avatar") ? (
                         <img
                           src={member.profilePicture}
@@ -262,8 +260,7 @@ const ContactInfoGroupMembersSection = ({
                     </div>
 
                     {isMemberOnline && (
-                      <span
-                        className={`absolute bottom-0 right-0 w-3 h-3 bg-[#00a884] rounded-full border-2 ${theme === "dark" ? "border-[#111b21]" : "border-white"
+                      <span className={`absolute bottom-0 right-0 w-3 h-3 bg-[#00a884] rounded-full border-2 ${theme === "dark" ? "border-[#111b21]" : "border-white"
                           } shadow-sm z-10`}
                         title="Online"
                       />
@@ -272,20 +269,16 @@ const ContactInfoGroupMembersSection = ({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span
-                        className={`text-[14.5px] font-normal truncate ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                          }`}
-                      >
+                      <span className={`text-[14.5px] font-normal truncate ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
+                          }`}>
                         {displayName}
                       </span>
                       <div className="flex items-center justify-center gap-1.5 shrink-0 ml-2">
                         {memberTag && (
-                          <span
-                            className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${theme === "dark"
+                          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${theme === "dark"
                               ? "bg-[#16312e] text-[#00a884] border-[#00a884]/30"
                               : "bg-[#e0f0e9] text-[#00897b] border-[#00897b]/30"
-                              } shrink-0 flex items-center gap-1`}
-                          >
+                              } shrink-0 flex items-center gap-1`}>
                             <FiTag className="w-2.5 h-2.5" />
                             {memberTag}
                           </span>
@@ -294,8 +287,7 @@ const ContactInfoGroupMembersSection = ({
                           <span className={`text-[11px] font-normal px-2 py-0.5 rounded ${theme === "dark"
                             ? "bg-[#16312e] text-[#00a884]"
                             : "bg-[#e0f0e9] text-[#00897b]"
-                            } shrink-0`}
-                          >
+                            } shrink-0`}>
                             Group admin
                           </span>
                         )}
@@ -347,8 +339,7 @@ const ContactInfoGroupMembersSection = ({
                       </div>
                     ) : (
                       <p className={`text-[12.5px] truncate font-normal leading-tight mt-0.5 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
-                        }`}
-                      >
+                        }`}>
                         {memberAbout}
                       </p>
                     )}
@@ -432,14 +423,12 @@ const ContactInfoGroupMembersSection = ({
           >
             <div className="flex items-center gap-3.5 min-w-0">
               <div className={`flex items-center justify-center w-10 h-10 rounded-full ${theme === "dark" ? "bg-[#16312e] text-[#00a884]" : "bg-[#e0f0e9] text-[#00897b]"
-                } shrink-0`}
-              >
+                } shrink-0`}>
                 <MdHistory size={20} />
               </div>
               <div className="min-w-0">
                 <h5 className={`text-[14.5px] font-medium leading-snug ${theme === "dark" ? "text-[#e9edef]" : "text-gray-900"
-                  }`}
-                >
+                  }`}>
                   See member changes
                 </h5>
                 <p className="text-[12px] text-[#8696a0] truncate mt-0.5">
@@ -453,8 +442,7 @@ const ContactInfoGroupMembersSection = ({
       </div>
 
       {memberTagPromptOpen && (
-        <div
-          className="fixed inset-0 z-[99999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
+        <div className="fixed inset-0 z-[99999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
           onClick={() => {
             if (!isSavingMemberTag) {
               setMemberTagPromptOpen(false);

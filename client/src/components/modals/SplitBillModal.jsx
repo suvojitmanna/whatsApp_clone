@@ -262,8 +262,7 @@ export const SplitBillModal = ({
             <div className={`p-3.5 sm:p-4 rounded-2xl border transition-all ${isDark
               ? "bg-[#111b21] border-white/10"
               : "bg-gray-50 border-gray-200"
-              }`}
-            >
+              }`}>
               <div className="mb-3">
                 <label className="block text-[11px] font-semibold uppercase tracking-wider mb-1.5 opacity-70">
                   Bill / Expense Title
@@ -348,8 +347,7 @@ export const SplitBillModal = ({
                   Split Strategy
                 </label>
                 <div className={`inline-flex rounded-xl p-1 border ${isDark ? "bg-[#111b21] border-white/10" : "bg-gray-100 border-black/10"
-                  }`}
-                >
+                  }`}>
                   <button
                     type="button"
                     onClick={() => setSplitType("equal")}
@@ -377,8 +375,7 @@ export const SplitBillModal = ({
                 <div className={`p-3 rounded-2xl text-xs flex items-center justify-between border transition-all ${isDark
                   ? "bg-emerald-950/20 border-emerald-500/30 text-emerald-300"
                   : "bg-emerald-50/80 border-emerald-200 text-emerald-900"
-                  }`}
-                >
+                  }`}>
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Each person pays ({selectedCount} people):</span>
@@ -392,8 +389,7 @@ export const SplitBillModal = ({
 
               {splitType === "custom" && numTotal > 0 && (
                 <div className={`p-3 rounded-2xl border transition-all space-y-2 ${isDark ? "bg-[#111b21] border-white/10" : "bg-gray-50 border-gray-200"
-                  }`}
-                >
+                  }`}>
                   <div className="flex items-center justify-between text-xs font-medium">
                     <span>
                       Allocated:{" "}
@@ -420,8 +416,7 @@ export const SplitBillModal = ({
                   </div>
 
                   <div className={`w-full h-1.5 rounded-full overflow-hidden ${isDark ? "bg-white/10" : "bg-black/10"
-                    }`}
-                  >
+                    }`}>
                     <div className={`h-full transition-all duration-300 rounded-full ${Math.abs(remainingCustom) < 0.05
                       ? "bg-emerald-500"
                       : remainingCustom > 0
@@ -485,8 +480,7 @@ export const SplitBillModal = ({
                           : isDark
                             ? "border-white/20 bg-transparent"
                             : "border-black/20 bg-transparent"
-                          }`}
-                        >
+                          }`}>
                           {isSelected && <MdCheck size={14} />}
                         </div>
 
@@ -568,8 +562,7 @@ export const SplitBillModal = ({
                 : isDark
                   ? "border-white/20"
                   : "border-black/20"
-                }`}
-              >
+                }`}>
                 {creatorPaid && <MdCheck size={14} />}
               </div>
               <div className="flex-1 text-left">

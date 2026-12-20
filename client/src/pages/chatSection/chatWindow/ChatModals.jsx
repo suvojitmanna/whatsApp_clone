@@ -287,8 +287,7 @@ export const ChatModals = ({
       )}
 
       {showDeleteSelectedModal && (
-        <div
-          className={`fixed inset-0 z-[10000] flex items-center justify-center px-4 backdrop-blur-xl ${theme === "dark" ? "bg-black/70" : "bg-black/30"
+        <div className={`fixed inset-0 z-[10000] flex items-center justify-center px-4 backdrop-blur-xl ${theme === "dark" ? "bg-black/70" : "bg-black/30"
             }`}
           onClick={() => setShowDeleteSelectedModal(false)}
         >
@@ -303,10 +302,8 @@ export const ChatModals = ({
               }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className={`pointer-events-none absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full blur-3xl ${theme === "dark" ? "bg-red-500/10" : "bg-red-400/10"
-                }`}
-            />
+            <div className={`pointer-events-none absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full blur-3xl ${theme === "dark" ? "bg-red-500/10" : "bg-red-400/10"
+                }`} />
             <button
               type="button"
               aria-label="Close"
@@ -336,16 +333,12 @@ export const ChatModals = ({
               >
                 <RiDeleteBin6Line size={27} />
               </motion.div>
-              <h2
-                className={`text-xl font-bold tracking-tight ${theme === "dark" ? "text-white" : "text-zinc-900"
-                  }`}
-              >
+              <h2 className={`text-xl font-bold tracking-tight ${theme === "dark" ? "text-white" : "text-zinc-900"
+                  }`}>
                 Delete {selectedMessageIds.length} message{selectedMessageIds.length > 1 ? "s" : ""}?
               </h2>
-              <p
-                className={`mt-2 max-w-[290px] text-sm leading-6 ${theme === "dark" ? "text-zinc-400" : "text-zinc-500"
-                  }`}
-              >
+              <p className={`mt-2 max-w-[290px] text-sm leading-6 ${theme === "dark" ? "text-zinc-400" : "text-zinc-500"
+                  }`}>
                 Choose how you want to delete selected messages. This action cannot be undone.
               </p>
             </div>
@@ -491,8 +484,7 @@ export const ChatModals = ({
       />
 
       {showDeleteConfirm && (
-        <div
-          className="fixed inset-0 z-[10001] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
+        <div className="fixed inset-0 z-[10001] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
           onClick={() => setShowDeleteConfirm(false)}
         >
           <motion.div
@@ -507,10 +499,8 @@ export const ChatModals = ({
               }`}
           >
             <h3 className="text-lg font-semibold mb-2">Delete this chat?</h3>
-            <p
-              className={`text-sm mb-6 ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-                }`}
-            >
+            <p className={`text-sm mb-6 ${theme === "dark" ? "text-gray-400" : "text-gray-500"
+                }`}>
               Messages will be deleted for you. This chat will be removed from your chats list.
             </p>
 

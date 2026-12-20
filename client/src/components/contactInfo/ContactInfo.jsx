@@ -1357,15 +1357,12 @@ const ContactInfo = () => {
                   }`}
               >
                 <h3 className={`text-[19px] sm:text-[20px] font-semibold leading-snug mb-3 break-words ${theme === "dark" ? "text-white" : "text-gray-900"
-                    }`}
-                >
+                    }`}>
                   {confirmModalConfig.title}
                 </h3>
                 {confirmModalConfig.description && (
-                  <p
-                    className={`text-[14px] leading-relaxed mb-6 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-600"
-                      }`}
-                  >
+                  <p className={`text-[14px] leading-relaxed mb-6 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-600"
+                      }`}>
                     {confirmModalConfig.description}
                   </p>
                 )}

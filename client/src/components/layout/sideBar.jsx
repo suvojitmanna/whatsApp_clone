@@ -27,7 +27,17 @@ const sideBar = () => {
       fetchStatuses();
       initializeSocket();
     }
+
+    const handleRecovered = () => {
+      if (user?._id) {
+        fetchStatuses();
+        initializeSocket();
+      }
+    };
+    window.addEventListener("server_recovered", handleRecovered);
+
     return () => {
+      window.removeEventListener("server_recovered", handleRecovered);
       cleanupSocket();
     };
   }, [user?._id, fetchStatuses, initializeSocket, cleanupSocket]);
@@ -119,8 +129,7 @@ const sideBar = () => {
             className={getIconClass("status")}
             title="Status"
           >
-            <MdRadioButtonChecked className={`h-6 w-6 transition-colors duration-200 ${hasUnreadStatus && activeTab !== "status" ? "text-[#25d366]" : ""}`}
-            />
+            <MdRadioButtonChecked className={`h-6 w-6 transition-colors duration-200 ${hasUnreadStatus && activeTab !== "status" ? "text-[#25d366]" : ""}`} />
             {hasUnreadStatus && (
               <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#f0f2f5] dark:ring-[#111b21] shadow-xs" title="New status update" />
             )}
@@ -171,8 +180,7 @@ const sideBar = () => {
       <div className={`${isMobile
         ? "flex flex-row justify-between items-center w-full px-6"
         : "flex flex-col gap-3 items-center"
-        }`}
-      >
+        }`}>
         <button
           type="button"
           onClick={(e) => {
@@ -206,8 +214,7 @@ const sideBar = () => {
                 className="h-9 w-9 object-cover"
               />
             ) : (
-              <FaUserCircle className={`h-9 w-9 ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}
-              />
+              <FaUserCircle className={`h-9 w-9 ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`} />
             )}
           </motion.div>
         </Link>
@@ -236,8 +243,7 @@ const sideBar = () => {
         : "bg-[#f0f2f5] border-gray-200"
       } 
     border-t-[1px] md:border-r-[1px] flex items-center z-50 shadow-2xl
-  `}
-    >
+  `}>
       {sidebarContent}
     </div>
   );

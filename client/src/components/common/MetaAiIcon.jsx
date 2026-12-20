@@ -64,8 +64,7 @@ export const MetaAiRing = ({
 };
 
 export const MetaAiBadge = ({ className = "text-[11px]" }) => (
-  <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-medium bg-gradient-to-r from-blue-500/15 via-purple-500/15 to-pink-500/15 text-[#00a884] dark:text-[#25d366] border border-emerald-500/20 ${className}`}
-  >
+  <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-medium bg-gradient-to-r from-blue-500/15 via-purple-500/15 to-pink-500/15 text-[#00a884] dark:text-[#25d366] border border-emerald-500/20 ${className}`}>
     <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
       <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
     </svg>

@@ -17,12 +17,10 @@ export const MultiSelectActionBar = ({
   handleDownloadSelectedMessages,
 }) => {
   return (
-    <div
-      className={`h-[62px] px-6 sm:px-8 border-t flex items-center justify-between transition-colors z-20 ${theme === "dark"
+    <div className={`h-[62px] px-6 sm:px-8 border-t flex items-center justify-between transition-colors z-20 ${theme === "dark"
         ? "bg-[#202c33] border-[#222d34]"
         : "bg-[#f0f2f5] border-gray-200"
-        }`}
-    >
+        }`}>
       <div className="flex items-center gap-6 select-none">
         <button
           type="button"
@@ -35,10 +33,8 @@ export const MultiSelectActionBar = ({
         >
           <RxCross2 size={21} />
         </button>
-        <span
-          className={`text-[15px] font-medium tracking-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-800"
-            }`}
-        >
+        <span className={`text-[15px] font-medium tracking-tight ${theme === "dark" ? "text-[#e9edef]" : "text-gray-800"
+            }`}>
           {selectedMessageIds.length} selected
         </span>
       </div>

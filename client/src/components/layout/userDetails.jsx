@@ -133,8 +133,7 @@ const userDetails = () => {
         <header className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 transition-colors duration-300 ${theme === "dark"
           ? "bg-[#111b21] border-gray-700/50 text-white"
           : "bg-white border-gray-200 text-gray-900"
-          }`}
-        >
+          }`}>
           <h2 className="text-xl font-semibold">Profile</h2>
         </header>
 
@@ -210,8 +209,7 @@ const userDetails = () => {
           <div className={`rounded-2xl p-4 border transition-all duration-200 hover:border-emerald-500/40 ${theme === "dark"
             ? "bg-[#111b21] border-gray-700/50"
             : "bg-gray-50/80 border-gray-200/80"
-            }`}
-          >
+            }`}>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-semibold text-emerald-500 uppercase tracking-wider">
                 Your Name
@@ -300,8 +298,7 @@ const userDetails = () => {
             </div>
 
             <p className={`text-[11px] mt-2 leading-relaxed ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-              }`}
-            >
+              }`}>
               This is not your username or pin. This name will be visible to
               your WhatsApp contacts.
             </p>
@@ -310,8 +307,7 @@ const userDetails = () => {
           <div className={`rounded-2xl p-4 border transition-all duration-200 hover:border-emerald-500/40 ${theme === "dark"
             ? "bg-[#111b21] border-gray-700/50"
             : "bg-gray-50/80 border-gray-200/80"
-            }`}
-          >
+            }`}>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-semibold text-emerald-500 uppercase tracking-wider">
                 About
@@ -407,8 +403,7 @@ const userDetails = () => {
             <div className={`rounded-2xl p-4 border transition-all ${theme === "dark"
               ? "bg-[#111b21] border-gray-700/50"
               : "bg-gray-50/80 border-gray-200/80"
-              }`}
-            >
+              }`}>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-semibold text-blue-500 uppercase tracking-wider">
                   Email Address
@@ -421,8 +416,7 @@ const userDetails = () => {
 
               <div className="flex items-center gap-3">
                 <div className={`p-2 rounded-xl shrink-0 ${theme === "dark" ? "bg-white/5" : "bg-gray-200/60"
-                  }`}
-                >
+                  }`}>
                   <FaEnvelope className="text-blue-500 size-4" />
                 </div>
                 <p className="text-sm font-medium truncate">{user.email}</p>
@@ -434,8 +428,7 @@ const userDetails = () => {
             <div className={`rounded-2xl p-4 border transition-all ${theme === "dark"
               ? "bg-[#111b21] border-gray-7050"
               : "bg-gray-50/80 border-gray-2/80"
-              }`}
-            >
+              }`}>
               <div className="flex items-center justify-between mb-2">
                 <label className="text-xs font-semibold text-emerald-500 uppercase tracking-wider">
                   Phone Number
@@ -448,8 +441,7 @@ const userDetails = () => {
 
               <div className="flex items-center gap-3">
                 <div className={`p-2 rounded-xl shrink-0 ${theme === "dark" ? "bg-white/5" : "bg-gray-200/60"
-                  }`}
-                >
+                  }`}>
                   <FaPhone className="text-emerald-500 size-4" />
                 </div>
                 <p className="text-sm font-medium truncate">

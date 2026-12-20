@@ -56,8 +56,7 @@ export const MessageTimeCapsuleContent = ({
         <div className={`p-3.5 rounded-2xl border flex flex-col gap-2.5 transition-all relative overflow-hidden ${isDark
           ? "bg-gradient-to-br from-[#2a2415] via-[#1a160d] to-[#121212] border-amber-500/30 text-white shadow-lg shadow-amber-950/20"
           : "bg-gradient-to-br from-amber-50 via-amber-100/40 to-white border-amber-300 text-gray-900 shadow-sm"
-          }`}
-        >
+          }`}>
           <div className="absolute -top-10 -right-10 w-28 h-28 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
 
           <div className="flex items-center gap-3">
@@ -77,8 +76,7 @@ export const MessageTimeCapsuleContent = ({
           <div className={`p-2.5 rounded-xl border text-center flex flex-col items-center justify-center ${isDark
             ? "bg-black/40 border-amber-500/20"
             : "bg-white/80 border-amber-200"
-            }`}
-          >
+            }`}>
             <span className="text-[10px] font-medium opacity-70 uppercase tracking-widest mb-0.5">
               Unlocks In
             </span>
@@ -101,8 +99,7 @@ export const MessageTimeCapsuleContent = ({
         <div className={`p-3.5 rounded-2xl border flex flex-col gap-2 transition-all ${isDark
           ? "bg-gradient-to-br from-[#12281e] via-[#101b16] to-[#121212] border-emerald-500/40 text-white"
           : "bg-gradient-to-br from-emerald-50 via-white to-emerald-50/50 border-emerald-300 text-gray-900"
-          }`}
-        >
+          }`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase tracking-wider">
               <MdLockOpen size={17} />
@@ -120,8 +117,7 @@ export const MessageTimeCapsuleContent = ({
           <div className={`p-3 rounded-xl border text-[14px] font-medium leading-relaxed break-words ${isDark
             ? "bg-black/30 border-emerald-500/20 text-emerald-100"
             : "bg-emerald-100/50 border-emerald-200 text-emerald-950"
-            }`}
-          >
+            }`}>
             {message.content}
           </div>
 

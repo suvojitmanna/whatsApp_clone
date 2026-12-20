@@ -235,8 +235,7 @@ const Call = () => {
         <div className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 ${isDark
             ? "bg-[#111b21] border-[#222e35] text-[#e9edef]"
             : "bg-white border-gray-200 text-[#111b21]"
-            }`}
-        >
+            }`}>
           <div className="h-16 px-4 flex items-center justify-between shrink-0">
             <h1 className="text-[22px] font-bold tracking-normal">Calls</h1>
 
@@ -252,12 +251,10 @@ const Call = () => {
                   <MdAddIcCall className="text-xl" />
                 </button>
 
-                <span
-                  className={`absolute -bottom-8 right-0 text-[11px] font-semibold px-2 py-0.5 rounded shadow-md pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-20 whitespace-nowrap ${isDark
+                <span className={`absolute -bottom-8 right-0 text-[11px] font-semibold px-2 py-0.5 rounded shadow-md pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-20 whitespace-nowrap ${isDark
                     ? "bg-[#202c33] text-white"
                     : "bg-white text-[#111b21] border border-gray-200"
-                    }`}
-                >
+                    }`}>
                   New call
                 </span>
               </div>
@@ -339,8 +336,7 @@ const Call = () => {
             <div className={`h-16 px-4 flex items-center justify-between shrink-0 border-b select-none transition-colors ${isDark
                 ? "bg-[#202c33] border-[#222d34] text-white"
                 : "bg-[#f0f2f5] border-gray-200 text-gray-900"
-                }`}
-            >
+                }`}>
               <div className="flex items-center gap-3.5 min-w-0">
                 <button
                   type="button"
@@ -384,8 +380,7 @@ const Call = () => {
               <div className={`flex items-center gap-3 px-5 py-2.5 rounded-full border-2 transition-all duration-300 ${isDark
                   ? "bg-[#161a1d] border-[#00c878]"
                   : "bg-[#f0f2f5] border-[#00a884]"
-                  }`}
-              >
+                  }`}>
                 <MdSearch className={`text-xl shrink-0 ${isDark ? "text-[#aebac1]" : "text-[#54656f]"}`} />
                 <input
                   type="text"
@@ -426,14 +421,11 @@ const Call = () => {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className={`font-semibold text-[16px] leading-tight ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                      }`}
-                  >
+                      }`}>
                     Create call link
                   </div>
-                  <div
-                    className={`text-[13px] truncate mt-0.5 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                      }`}
-                  >
+                  <div className={`text-[13px] truncate mt-0.5 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                      }`}>
                     Share a link for your WhatsApp call
                   </div>
                 </div>
@@ -469,10 +461,8 @@ const Call = () => {
                     <div className="w-12 h-12 rounded-full bg-[#00a884] text-black flex items-center justify-center shrink-0">
                       <FaUserPlus className="text-lg" />
                     </div>
-                    <div
-                      className={`font-medium text-[16px] ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                        }`}
-                    >
+                    <div className={`font-medium text-[16px] ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
+                        }`}>
                       Add favourite
                     </div>
                   </div>
@@ -503,8 +493,7 @@ const Call = () => {
                         >
                           <ContactAvatar contact={fav} size={48} />
                           <div className="min-w-0 flex-1">
-                            <div className={`flex items-center gap-1.5 font-medium text-[16px] truncate ${isDark ? "text-[#e9edef]" : "text-[#111b21]"}`}
-                            >
+                            <div className={`flex items-center gap-1.5 font-medium text-[16px] truncate ${isDark ? "text-[#e9edef]" : "text-[#111b21]"}`}>
                               <span>{name}</span>
                               {fav.isVerified && (
                                 <MdVerified className="text-[#00a884] text-base shrink-0" />
@@ -618,8 +607,7 @@ const Call = () => {
                                   : isDark
                                     ? "border-white/30 bg-transparent hover:border-white/60"
                                     : "border-black/30 bg-transparent hover:border-black/60"
-                                  }`}
-                                >
+                                  }`}>
                                   {isChecked && <MdCheck className="text-white text-sm" />}
                                 </div>
                               </div>
@@ -783,10 +771,8 @@ const Call = () => {
                                         <span>Video call</span>
                                       </button>
 
-                                      <div
-                                        className={`my-1 mx-3 border-t ${isDark ? "border-white/10" : "border-black/10"
-                                          }`}
-                                      />
+                                      <div className={`my-1 mx-3 border-t ${isDark ? "border-white/10" : "border-black/10"
+                                          }`} />
 
                                       <button
                                         type="button"
@@ -801,12 +787,10 @@ const Call = () => {
                                           : "text-[#111b21] hover:bg-red-50 hover:text-red-600"
                                           }`}
                                       >
-                                        <RiDeleteBin6Line
-                                          className={`text-lg shrink-0 transition-colors ${isDark
+                                        <RiDeleteBin6Line className={`text-lg shrink-0 transition-colors ${isDark
                                             ? "text-red-400 group-hover:text-red-500"
                                             : "text-red-500 group-hover:text-red-600"
-                                            }`}
-                                        />
+                                            }`} />
                                         <span>Delete</span>
                                       </button>
                                     </div>
@@ -822,8 +806,7 @@ const Call = () => {
                   </div>
                   <div className={`mx-3 border ${isDark ? "border-white/10" : "border-black/10"}`} />
                   <div className={`pt-1 md:pt-2 ${isDark ? "text-white/60" : "text-black/60"
-                    } text-xs flex items-center justify-center gap-2`}
-                  >
+                    } text-xs flex items-center justify-center gap-2`}>
                     <MdLockOutline />
                     Your personal calls are{" "}
                     <button
@@ -977,8 +960,7 @@ const Call = () => {
               Delete {selectedCallIds.length > 1 ? `${selectedCallIds.length} call logs` : "call log"}?
             </h3>
             <p className={`text-sm mb-6 ${isDark ? "text-gray-300" : "text-gray-600"
-              }`}
-            >
+              }`}>
               {selectedCallIds.length > 1
                 ? "Are you sure you want to delete the selected call entries from your recent history?"
                 : "Are you sure you want to delete this call entry from your recent history?"}

@@ -533,8 +533,7 @@ const ContactInfoSecurityTab = ({
             <div className={`absolute inset-0 rounded-full flex flex-col items-center justify-center transition-all duration-200 ${downloadSuccess
                 ? "bg-[#717d84]/95 opacity-100"
                 : "bg-[#7c878e]/90 opacity-0 group-hover:opacity-100 backdrop-blur-[1px]"
-                }`}
-            >
+                }`}>
               {downloadSuccess ? (
                 <div className="flex flex-col items-center gap-1.5 text-white font-medium">
                   <FaCheck className="text-2xl text-emerald-400" />

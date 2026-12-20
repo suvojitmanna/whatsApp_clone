@@ -212,11 +212,9 @@ const CameraModal = ({ onClose, onCapture, fullScreen = false }) => {
   };
 
   return (
-    <div
-      className={`${
+    <div className={`${
         fullScreen ? "fixed inset-0 z-[200]" : "absolute inset-0 z-50"
-      } bg-[#111b21] flex flex-col justify-between font-sans select-none overflow-hidden`}
-    >
+      } bg-[#111b21] flex flex-col justify-between font-sans select-none overflow-hidden`}>
       {flash && (
         <div className="absolute inset-0 bg-white z-[300] pointer-events-none animate-pulse" />
       )}

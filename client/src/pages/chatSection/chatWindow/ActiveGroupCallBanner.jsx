@@ -96,18 +96,14 @@ const ActiveGroupCallBanner = ({ currentGroupId, theme = "dark" }) => {
 
         <div className="flex flex-col min-w-0">
           <div className="flex items-center gap-2">
-            <span
-              className={`text-[13px] font-semibold tracking-wide ${
+            <span className={`text-[13px] font-semibold tracking-wide ${
                 isDark ? "text-[#00a884]" : "text-[#008069]"
-              }`}
-            >
+              }`}>
               {isAudioCall ? "Voice Call" : "Video Call"}
             </span>
-            <span
-              className={`text-[11px] px-1.5 py-0.5 rounded-full font-medium ${
+            <span className={`text-[11px] px-1.5 py-0.5 rounded-full font-medium ${
                 isDark ? "bg-[#00a884]/20 text-[#00a884]" : "bg-[#00a884]/20 text-[#008069]"
-              }`}
-            >
+              }`}>
               {joinedParticipants.length} {joinedParticipants.length === 1 ? "person" : "people"}
             </span>
           </div>
@@ -128,11 +124,9 @@ const ActiveGroupCallBanner = ({ currentGroupId, theme = "dark" }) => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div
-                        className={`w-full h-full bg-gradient-to-tr ${getAvatarBg(
+                      <div className={`w-full h-full bg-gradient-to-tr ${getAvatarBg(
                           p.username || ""
-                        )} text-white flex items-center justify-center text-[9px] font-bold`}
-                      >
+                        )} text-white flex items-center justify-center text-[9px] font-bold`}>
                         {(p.username || "U").charAt(0).toUpperCase()}
                       </div>
                     )}
@@ -141,11 +135,9 @@ const ActiveGroupCallBanner = ({ currentGroupId, theme = "dark" }) => {
               </div>
             )}
 
-            <p
-              className={`text-[12px] truncate ${
+            <p className={`text-[12px] truncate ${
                 isDark ? "text-gray-300" : "text-gray-700"
-              }`}
-            >
+              }`}>
               {namesSummary}
             </p>
           </div>

@@ -175,8 +175,7 @@ const ReactionDetailsModal = ({
 
   return (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-50 bg-transparent"
+      <div className="fixed inset-0 z-50 bg-transparent"
         onClick={onClose}
       >
         <motion.div

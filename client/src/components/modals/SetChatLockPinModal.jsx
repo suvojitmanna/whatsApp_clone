@@ -111,8 +111,7 @@ const SetChatLockPinModal = ({ isOpen, onClose, onSuccess }) => {
         : "Enter the same 4 digits again to confirm.";
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[10005] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm select-none"
+    <div className="fixed inset-0 z-[10005] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm select-none"
       onClick={onClose}
     >
       <motion.div

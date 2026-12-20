@@ -192,8 +192,7 @@ const ForwardModal = ({ isOpen, onClose, message, messages, theme = "dark" }) =>
             <div className={`flex items-center gap-2 px-3 py-2 rounded-xl border ${isDark
               ? "bg-[#202c33] border-white/10 text-white"
               : "bg-gray-100 border-gray-200 text-gray-800"
-              }`}
-            >
+              }`}>
               <FiSearch size={16} className="opacity-60 shrink-0" />
               <input
                 type="text"
@@ -322,8 +321,7 @@ const ForwardModal = ({ isOpen, onClose, message, messages, theme = "dark" }) =>
 
           {selectedContacts.length > 0 &&
             <div className={`p-4 border-t flex items-center justify-between ${isDark ? "bg-[#202c33]/50 border-white/10" : "bg-gray-50 border-black/10"
-              }`}
-            >
+              }`}>
               <span className="text-xs opacity-75">
                 {selectedContacts.length} {selectedContacts.length === 1 ? "chat" : "chats"} selected
               </span>

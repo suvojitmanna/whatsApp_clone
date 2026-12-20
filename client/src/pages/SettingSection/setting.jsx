@@ -151,8 +151,7 @@ const Settings = () => {
       <div className={`h-full w-full flex flex-col border-r relative z-10 transition-all duration-300 ${theme === "dark"
         ? "bg-[#111b21] border-gray-700 shadow-[4px_0_15px_rgba(0,0,0,0.5)] text-white"
         : "bg-white border-gray-200 shadow-[4px_0_10px_rgba(0,0,0,0.1)] text-gray-900"
-        }`}
-      >
+        }`}>
         {loading && <Loader />}
 
         <AnimatePresence mode="wait">
@@ -368,8 +367,7 @@ const Settings = () => {
               </div>
 
               <div className={`p-3 md:p-4 border-t mt-auto shrink-0 ${theme === "dark" ? "border-gray-700/60" : "border-gray-200"
-                }`}
-              >
+                }`}>
                 <motion.button
                   whileHover={{ scale: loading ? 1 : 1.02 }}
                   whileTap={{ scale: loading ? 1 : 0.98 }}
@@ -445,15 +443,11 @@ const Settings = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span
-                      className="text-[11px] px-2.5 py-0.5 rounded-full font-medium flex items-center gap-1.5 transition-all border border-transparent group-hover:border-emerald-500/30 group-hover:bg-emerald-500/15 text-emerald-400"
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${isLockConfigured
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full font-medium flex items-center gap-1.5 transition-all border border-transparent group-hover:border-emerald-500/30 group-hover:bg-emerald-500/15 text-emerald-400">
+                      <span className={`w-1.5 h-1.5 rounded-full ${isLockConfigured
                           ? "bg-emerald-500 animate-pulse"
                           : "bg-emerald-500"
-                          }`}
-                      />
+                          }`} />
                       {isLockConfigured ? "Protected" : "Setup PIN"}
                     </span>
                     <FaChevronRight className="text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" />
@@ -461,10 +455,8 @@ const Settings = () => {
                 </motion.button>
               </div>
 
-              <div
-                className={`p-3 md:p-4 border-t mt-auto shrink-0 ${theme === "dark" ? "border-gray-700/60" : "border-gray-200"
-                  }`}
-              >
+              <div className={`p-3 md:p-4 border-t mt-auto shrink-0 ${theme === "dark" ? "border-gray-700/60" : "border-gray-200"
+                  }`}>
                 <button
                   type="button"
                   onClick={() => setCurrentView("main")}
@@ -536,12 +528,10 @@ const Settings = () => {
                     </span>
                   </button>
 
-                  <div
-                    className={`flex items-center justify-between p-3.5 rounded-2xl transition-all border border-transparent ${theme === "dark"
+                  <div className={`flex items-center justify-between p-3.5 rounded-2xl transition-all border border-transparent ${theme === "dark"
                       ? "hover:bg-[#202c33] hover:border-white/10"
                       : "hover:bg-gray-100 hover:border-gray-200"
-                      }`}
-                  >
+                      }`}>
                     <div className="flex items-center gap-3.5 min-w-0 flex-1 mr-3">
                       <div className="w-9 h-9 rounded-xl hover:bg-blue-500/15 text-blue-400 flex items-center justify-center text-base shrink-0">
                         <FaFingerprint />
@@ -612,10 +602,8 @@ const Settings = () => {
                 )}
               </div>
 
-              <div
-                className={`p-3 md:p-4 border-t mt-auto shrink-0 ${theme === "dark" ? "border-gray-700/60" : "border-gray-200"
-                  }`}
-              >
+              <div className={`p-3 md:p-4 border-t mt-auto shrink-0 ${theme === "dark" ? "border-gray-700/60" : "border-gray-200"
+                  }`}>
                 <button
                   type="button"
                   onClick={() => setCurrentView("privacy")}

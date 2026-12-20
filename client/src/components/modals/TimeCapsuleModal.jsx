@@ -82,8 +82,7 @@ export const TimeCapsuleModal = ({
         >
           <div className="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-[#00a884] to-teal-500 shrink-0" />
           <div className={`flex items-center justify-between px-5 py-4 border-b shrink-0 ${isDark ? "border-white/10 bg-[#202c33]/50" : "border-black/5 bg-gray-50"
-            }`}
-          >
+            }`}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 border border-emerald-500/30 shadow-inner">
                 <MdHourglassBottom size={22} />
@@ -93,8 +92,7 @@ export const TimeCapsuleModal = ({
                   Seal a Time Capsule
                 </h3>
                 <p className={`text-xs ${isDark ? "text-gray-400" : "text-gray-500"
-                  }`}
-                >
+                  }`}>
                   Locked message that reveals at a future time
                 </p>
               </div>
@@ -224,8 +222,7 @@ export const TimeCapsuleModal = ({
             <div className={`p-3 rounded-xl text-xs border flex items-center justify-between ${isDark
               ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-300"
               : "bg-emerald-50 border-emerald-200 text-emerald-800"
-              }`}
-            >
+              }`}>
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>

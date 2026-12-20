@@ -147,12 +147,10 @@ const NewCallLinkModal = ({
               </button>
             </div>
 
-            <div
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border mb-3 ${isDark
+            <div className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border mb-3 ${isDark
                 ? "bg-[#111b21] border-[#222e35]"
                 : "bg-[#f0f2f5] border-gray-200"
-                }`}
-            >
+                }`}>
               <MdSearch className="text-lg opacity-60" />
               <input
                 type="text"
@@ -228,8 +226,7 @@ const NewCallLinkModal = ({
                   <div className={`absolute top-12 left-0 z-30 w-36 py-1.5 rounded-xl shadow-xl border animate-fadeIn ${isDark
                     ? "bg-[#182229] border-white/10 text-[#e9edef]"
                     : "bg-white border-gray-200 text-[#111b21]"
-                    }`}
-                  >
+                    }`}>
                     <button
                       type="button"
                       onClick={() => {
@@ -268,8 +265,7 @@ const NewCallLinkModal = ({
               <div className={`flex-1 min-w-0 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border ${isDark
                 ? "bg-[#111b21] border-white/[0.06]"
                 : "bg-[#f0f2f5] border-gray-200"
-                }`}
-              >
+                }`}>
                 <span className={`text-[13.5px] truncate font-normal tracking-tight select-all ${isDark ? "text-[#e9edef]" : "text-[#111b21]"}`} title={callUrl} >
                   {callUrl}
                 </span>
@@ -314,10 +310,8 @@ const NewCallLinkModal = ({
                 <span className={`text-[15px] font-semibold ${isDark ? "text-[#e9edef]" : "text-[#111b21]"}`} >
                   Require approval to join
                 </span>
-                <span
-                  className={`text-[13px] leading-tight mt-0.5 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                    }`}
-                >
+                <span className={`text-[13px] leading-tight mt-0.5 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                    }`}>
                   People who don't have WhatsApp will always need approval to
                   join.
                 </span>
@@ -339,8 +333,7 @@ const NewCallLinkModal = ({
                   ? "bg-white translate-x-5"
                   : isDark
                     ? "bg-[#8696a0] translate-x-0"
-                    : "bg-white translate-x-0"}`}
-                />
+                    : "bg-white translate-x-0"}`} />
               </button>
             </div>
 

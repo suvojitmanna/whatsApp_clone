@@ -213,8 +213,7 @@ const GroupCallModal = ({
 
   return (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
         onClick={onClose}
       >
         <motion.div
@@ -228,17 +227,13 @@ const GroupCallModal = ({
             : "bg-white text-gray-800 border-gray-200"
             }`}
         >
-          <div
-            className={`flex items-center justify-between px-5 py-3.5 border-b ${isDark ? "border-white/5" : "border-gray-100"
-              }`}
-          >
+          <div className={`flex items-center justify-between px-5 py-3.5 border-b ${isDark ? "border-white/5" : "border-gray-100"
+              }`}>
             <div className="flex items-center gap-3">
-              <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${callType === "video"
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${callType === "video"
                   ? "bg-emerald-500/15 text-emerald-500"
                   : "bg-emerald-500/15 text-emerald-500"
-                  }`}
-              >
+                  }`}>
                 {callType === "video" ? (
                   <FaVideo className="text-base" />
                 ) : (
@@ -246,16 +241,12 @@ const GroupCallModal = ({
                 )}
               </div>
               <div className="min-w-0">
-                <h3
-                  className={`text-[16px] font-semibold tracking-tight truncate ${isDark ? "text-white" : "text-gray-900"
-                    }`}
-                >
+                <h3 className={`text-[16px] font-semibold tracking-tight truncate ${isDark ? "text-white" : "text-gray-900"
+                    }`}>
                   {callType === "video" ? "Group Video Call" : "Group Voice Call"}
                 </h3>
-                <p
-                  className={`text-[12px] truncate ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                    }`}
-                >
+                <p className={`text-[12px] truncate ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                    }`}>
                   {groupName} • {otherParticipants.length}{" "}
                   {otherParticipants.length === 1 ? "member" : "members"}
                 </p>
@@ -275,10 +266,8 @@ const GroupCallModal = ({
             </button>
           </div>
 
-          <div
-            className={`px-5 pt-3 pb-2 flex items-center gap-2 border-b ${isDark ? "border-white/5 bg-[#182229]/40" : "border-gray-100 bg-gray-50/60"
-              }`}
-          >
+          <div className={`px-5 pt-3 pb-2 flex items-center gap-2 border-b ${isDark ? "border-white/5 bg-[#182229]/40" : "border-gray-100 bg-gray-50/60"
+              }`}>
             <button
               type="button"
               onClick={() => setCallType("audio")}
@@ -329,8 +318,7 @@ const GroupCallModal = ({
                         {mPic && !mPic.includes("default-avatar") ? (
                           <img src={mPic} alt={mName} className="w-full h-full object-cover" />
                         ) : (
-                          <div
-                            className="w-full h-full flex items-center justify-center text-white text-[9px] font-bold"
+                          <div className="w-full h-full flex items-center justify-center text-white text-[9px] font-bold"
                             style={{ backgroundColor: getAvatarColor(mName) }}
                           >
                             {(mName[0] || "U").toUpperCase()}
@@ -345,12 +333,10 @@ const GroupCallModal = ({
               </div>
             )}
 
-            <div
-              className={`relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-full border transition-all ${isDark
+            <div className={`relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-full border transition-all ${isDark
                 ? "bg-[#202c33] border-transparent focus-within:border-[#00a884] focus-within:ring-1 focus-within:ring-[#00a884]"
                 : "bg-gray-100 border-transparent focus-within:border-[#00897b] focus-within:ring-1 focus-within:ring-[#00897b]"
-                }`}
-            >
+                }`}>
               <FiSearch
                 size={17}
                 className={isDark ? "text-[#8696a0]" : "text-gray-400"}
@@ -400,10 +386,8 @@ const GroupCallModal = ({
                   {onlineCount > 0 && (
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   )}
-                  <span
-                    className={`relative inline-flex rounded-full h-2 w-2 ${onlineCount > 0 ? "bg-emerald-500" : "bg-gray-400"
-                      }`}
-                  ></span>
+                  <span className={`relative inline-flex rounded-full h-2 w-2 ${onlineCount > 0 ? "bg-emerald-500" : "bg-gray-400"
+                      }`}></span>
                 </span>
                 <span>
                   {onlineCount} {onlineCount === 1 ? "member" : "members"} online
@@ -415,22 +399,16 @@ const GroupCallModal = ({
           <div className="flex-1 overflow-y-auto px-3 py-1 space-y-1 scrollbar-thin">
             {filteredMembers.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center px-4">
-                <div
-                  className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${isDark ? "bg-[#202c33] text-gray-400" : "bg-gray-100 text-gray-500"
-                    }`}
-                >
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${isDark ? "bg-[#202c33] text-gray-400" : "bg-gray-100 text-gray-500"
+                    }`}>
                   <FaUsers size={22} />
                 </div>
-                <p
-                  className={`text-[14px] font-medium ${isDark ? "text-[#e9edef]" : "text-gray-800"
-                    }`}
-                >
+                <p className={`text-[14px] font-medium ${isDark ? "text-[#e9edef]" : "text-gray-800"
+                    }`}>
                   {searchQuery ? "No members match your search" : "No members found"}
                 </p>
-                <p
-                  className={`text-[12px] mt-1 ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                    }`}
-                >
+                <p className={`text-[12px] mt-1 ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                    }`}>
                   {searchQuery
                     ? "Try searching with a different name or number"
                     : "Add members to this group to start calling"}
@@ -468,8 +446,7 @@ const GroupCallModal = ({
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div
-                            className="w-full h-full flex items-center justify-center text-white font-semibold text-[15px]"
+                          <div className="w-full h-full flex items-center justify-center text-white font-semibold text-[15px]"
                             style={{
                               backgroundColor: getAvatarColor(displayName),
                             }}
@@ -485,45 +462,37 @@ const GroupCallModal = ({
 
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span
-                            className={`text-[14px] font-medium truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                              }`}
-                          >
+                          <span className={`text-[14px] font-medium truncate ${isDark ? "text-[#e9edef]" : "text-gray-900"
+                              }`}>
                             {displayName}
                           </span>
                           {isAdmin && (
-                            <span
-                              className={`text-[10px] font-normal px-1.5 py-0.5 rounded ${isDark
+                            <span className={`text-[10px] font-normal px-1.5 py-0.5 rounded ${isDark
                                 ? "bg-[#16312e] text-[#00a884]"
                                 : "bg-[#e0f0e9] text-[#00897b]"
-                                }`}
-                            >
+                                }`}>
                               Admin
                             </span>
                           )}
                         </div>
-                        <p
-                          className={`text-[12px] truncate ${isOnline
+                        <p className={`text-[12px] truncate ${isOnline
                             ? "text-emerald-500 font-medium"
                             : isDark
                               ? "text-[#8696a0]"
                               : "text-gray-500"
-                            }`}
-                        >
+                            }`}>
                           {isOnline ? "Online" : member?.about || "Offline"}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0 ml-3">
-                      <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-200 ${isSelected
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-200 ${isSelected
                           ? "bg-[#00a884] border-[#00a884] text-white shadow-xs scale-105"
                           : isDark
                             ? "border-[#8696a0]/50 group-hover:border-[#00a884]"
                             : "border-gray-300 group-hover:border-[#00a884]"
-                          }`}
-                      >
+                          }`}>
                         {isSelected && <FaCheck size={11} className="text-white" />}
                       </div>
                     </div>
@@ -548,12 +517,10 @@ const GroupCallModal = ({
             </button>
           </div>
 
-          <div
-            className={`px-5 py-3 border-t text-[11.5px] flex items-center justify-between font-semibold ${isDark
+          <div className={`px-5 py-3 border-t text-[11.5px] flex items-center justify-between font-semibold ${isDark
               ? "border-white/5 bg-[#182229]/50 "
               : "border-gray-100 bg-gray-50"
-              }`}
-          >
+              }`}>
             <span className="text-green-500">End-to-end encrypted calls</span>
             <button
               type="button"

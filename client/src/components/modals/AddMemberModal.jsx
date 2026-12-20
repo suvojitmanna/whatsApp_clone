@@ -19,10 +19,8 @@ const WhatsAppSwitch = ({ checked, onChange, disabled = false, className = "" })
       : "bg-transparent border-2 border-[#8696a0] justify-start"
       } ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`}
   >
-    <div
-      className={`w-4 h-4 rounded-full transition-transform ${checked ? "bg-[#111b21] mr-0.5" : "bg-[#8696a0] ml-0.5"
-        }`}
-    />
+    <div className={`w-4 h-4 rounded-full transition-transform ${checked ? "bg-[#111b21] mr-0.5" : "bg-[#8696a0] ml-0.5"
+        }`} />
   </button>
 );
 

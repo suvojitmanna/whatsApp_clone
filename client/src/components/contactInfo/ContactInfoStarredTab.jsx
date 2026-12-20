@@ -132,10 +132,8 @@ const ContactInfoStarredTab = ({
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`text-[12.5px] font-semibold truncate ${isMe ? "text-emerald-400" : isDark ? "text-white" : "text-gray-900"
-                          }`}
-                      >
+                      <span className={`text-[12.5px] font-semibold truncate ${isMe ? "text-emerald-400" : isDark ? "text-white" : "text-gray-900"
+                          }`}>
                         {senderName}
                       </span>
                       <span className="text-[11px] text-[#8696a0] shrink-0">
@@ -152,10 +150,8 @@ const ContactInfoStarredTab = ({
                     </button>
                   </div>
 
-                  <div
-                    className={`text-[13.5px] leading-relaxed break-words ${isDark ? "text-gray-200" : "text-gray-800"
-                      }`}
-                  >
+                  <div className={`text-[13.5px] leading-relaxed break-words ${isDark ? "text-gray-200" : "text-gray-800"
+                      }`}>
                     {msg.content ? (
                       <p>{msg.content}</p>
                     ) : msg.messageType === "image" ? (
@@ -233,10 +229,8 @@ const ContactInfoStarredTab = ({
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className={`text-[12.5px] font-semibold truncate ${isMe ? "text-emerald-400" : isDark ? "text-white" : "text-gray-900"
-                          }`}
-                      >
+                      <span className={`text-[12.5px] font-semibold truncate ${isMe ? "text-emerald-400" : isDark ? "text-white" : "text-gray-900"
+                          }`}>
                         {senderName}
                       </span>
                       <span className="text-[11px] text-[#8696a0] shrink-0">

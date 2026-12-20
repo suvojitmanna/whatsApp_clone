@@ -21,42 +21,32 @@ export const MessageEventContent = ({
   return (
     <div className="flex flex-col min-w-[260px] max-w-[310px] w-full select-none">
       <div className="flex items-start gap-3">
-        <div
-          className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${isDark
+        <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${isDark
             ? "bg-[#143d2e] text-[#25d366]"
             : "bg-emerald-600/15 text-emerald-700"
-            }`}
-        >
+            }`}>
           <MdEventNote size={24} />
         </div>
         <div className="flex-1 min-w-0 pt-0.5">
-          <h4
-            className={`text-[16px] font-bold leading-tight break-words ${message.eventData?.isCancelled
+          <h4 className={`text-[16px] font-bold leading-tight break-words ${message.eventData?.isCancelled
               ? "line-through opacity-60"
               : ""
-              }`}
-          >
+              }`}>
             {message.eventData?.title || message.content}
           </h4>
-          <p
-            className={`text-[13px] font-normal mt-1 ${isDark ? "text-white/75" : "text-gray-700"
-              }`}
-          >
+          <p className={`text-[13px] font-normal mt-1 ${isDark ? "text-white/75" : "text-gray-700"
+              }`}>
             {formatEventSchedule(message.eventData)}
           </p>
           {message.eventData?.description && (
-            <p
-              className={`text-[14px] font-normal mt-1 break-words ${isDark ? "text-white/90" : "text-gray-800"
-                }`}
-            >
+            <p className={`text-[14px] font-normal mt-1 break-words ${isDark ? "text-white/90" : "text-gray-800"
+                }`}>
               {message.eventData.description}
             </p>
           )}
           {message.eventData?.hasCallLink && (
-            <p
-              className={`text-[13px] font-normal mt-1 ${isDark ? "text-white/75" : "text-gray-700"
-                }`}
-            >
+            <p className={`text-[13px] font-normal mt-1 ${isDark ? "text-white/75" : "text-gray-700"
+                }`}>
               WhatsApp video call
             </p>
           )}
@@ -84,38 +74,28 @@ export const MessageEventContent = ({
                   }`}
               />
             ) : (
-              <div
-                className={`w-5 h-5 rounded-full bg-emerald-700 border flex items-center justify-center text-[9px] text-white ${isDark ? "border-[#005c4b]" : "border-[#d9fdd3]"
-                  }`}
-              >
+              <div className={`w-5 h-5 rounded-full bg-emerald-700 border flex items-center justify-center text-[9px] text-white ${isDark ? "border-[#005c4b]" : "border-[#d9fdd3]"
+                  }`}>
                 {senderDisplayName.charAt(0).toUpperCase()}
               </div>
             )}
-            <div
-              className={`w-5 h-5 rounded-full bg-[#7a3b2e] border flex items-center justify-center text-white ${isDark ? "border-[#005c4b]" : "border-[#d9fdd3]"
-                }`}
-            >
+            <div className={`w-5 h-5 rounded-full bg-[#7a3b2e] border flex items-center justify-center text-white ${isDark ? "border-[#005c4b]" : "border-[#d9fdd3]"
+                }`}>
               <RiContactsFill size={10} />
             </div>
           </div>
-          <span
-            className={`font-normal text-[13px] ${isDark ? "text-white/70" : "text-gray-600"
-              }`}
-          >
+          <span className={`font-normal text-[13px] ${isDark ? "text-white/70" : "text-gray-600"
+              }`}>
             {goingCount} going
           </span>
         </div>
-        <div
-          className={`flex items-center gap-1 text-[11px] ${isDark ? "text-white/60" : "text-gray-500"
-            }`}
-        >
+        <div className={`flex items-center gap-1 text-[11px] ${isDark ? "text-white/60" : "text-gray-500"
+            }`}>
           {renderTimestampAndStatus(false)}
         </div>
       </div>
-      <div
-        className={`border-t -mx-[9px] -mb-[7px] mt-2.5 rounded-b-[7.5px] overflow-hidden ${isDark ? "border-white/10" : "border-black/10"
-          }`}
-      >
+      <div className={`border-t -mx-[9px] -mb-[7px] mt-2.5 rounded-b-[7.5px] overflow-hidden ${isDark ? "border-white/10" : "border-black/10"
+          }`}>
         <button
           type="button"
           onClick={(e) => {

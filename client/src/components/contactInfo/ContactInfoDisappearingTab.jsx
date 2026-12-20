@@ -75,14 +75,12 @@ const ContactInfoDisappearingTab = ({
                 className="flex items-center gap-4 cursor-pointer select-none group py-1"
               >
                 <div className="relative flex items-center justify-center">
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${isSelected
+                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${isSelected
                       ? "border-[#00a884]"
                       : isDark
                         ? "border-[#8696a0]/70 group-hover:border-white"
                         : "border-gray-400 group-hover:border-gray-600"
-                      }`}
-                  >
+                      }`}>
                     {isSelected && (
                       <div className="w-2.5 h-2.5 rounded-full bg-[#00a884]" />
                     )}
@@ -95,8 +93,7 @@ const ContactInfoDisappearingTab = ({
                     : isDark
                       ? "text-[#d1d7db] group-hover:text-white"
                       : "text-gray-700 group-hover:text-gray-900"
-                    }`}
-                >
+                    }`}>
                   {option}
                 </span>
               </label>
@@ -143,14 +140,12 @@ const ContactInfoDisappearingTab = ({
                 className="flex items-center gap-4 cursor-pointer select-none group py-1"
               >
                 <div className="relative flex items-center justify-center">
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${isSelected
+                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${isSelected
                       ? "border-[#00a884]"
                       : isDark
                         ? "border-[#8696a0]/70 group-hover:border-white"
                         : "border-gray-400 group-hover:border-gray-600"
-                      }`}
-                  >
+                      }`}>
                     {isSelected && (
                       <div className="w-2.5 h-2.5 rounded-full bg-[#00a884]" />
                     )}
@@ -163,8 +158,7 @@ const ContactInfoDisappearingTab = ({
                     : isDark
                       ? "text-[#d1d7db] group-hover:text-white"
                       : "text-gray-700 group-hover:text-gray-900"
-                    }`}
-                >
+                    }`}>
                   {option}
                 </span>
               </label>

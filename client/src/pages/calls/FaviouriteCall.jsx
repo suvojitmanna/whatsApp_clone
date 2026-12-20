@@ -156,8 +156,7 @@ export const AddFavouritesModal = ({
             <MdClose className="text-2xl" />
           </button>
           <h2 className={`text-[19px] font-semibold tracking-tight ${isDark ? "text-white" : "text-[#111b21]"
-            }`}
-          >
+            }`}>
             Add to Favourites
           </h2>
         </div>
@@ -243,8 +242,7 @@ export const AddFavouritesModal = ({
                       : isDark
                         ? "border-2 border-[#8696a0]"
                         : "border-2 border-[#8696a0]"
-                      }`}
-                    >
+                      }`}>
                       {isSelected && <MdCheck className="text-sm font-bold stroke-2" />}
                     </div>
                   </div>
@@ -259,10 +257,8 @@ export const AddFavouritesModal = ({
                         <MdVerified className="text-[#00a884] text-base shrink-0" />
                       )}
                     </div>
-                    <div
-                      className={`text-xs truncate mt-0.5 max-w-[280px] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                        }`}
-                    >
+                    <div className={`text-xs truncate mt-0.5 max-w-[280px] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                        }`}>
                       {subtitle}
                     </div>
                   </div>
@@ -324,11 +320,9 @@ export const FavouritesView = ({
     <div className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 ${isDark
       ? "bg-[#111b21] border-[#222e35] text-[#e9edef]"
       : "bg-white border-gray-200 text-[#111b21]"
-      }`}
-    >
+      }`}>
       <div className={`h-16 px-4 flex items-center justify-between shrink-0 border-b ${isDark ? "border-[#222e35]" : "border-gray-200"
-        }`}
-      >
+        }`}>
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -342,8 +336,7 @@ export const FavouritesView = ({
             <MdArrowBack className="text-2xl" />
           </button>
           <h2 className={`text-[20px] font-bold ${isDark ? "text-white" : "text-[#111b21]"
-            }`}
-          >
+            }`}>
             Favourites
           </h2>
         </div>
@@ -411,10 +404,8 @@ export const FavouritesView = ({
                 >
                   <ContactAvatar contact={fav} size={48} />
                   <div className="min-w-0 flex-1">
-                    <div
-                      className={`flex items-center gap-1.5 font-medium text-[16px] truncate ${isDark ? "text-white" : "text-[#111b21]"
-                        }`}
-                    >
+                    <div className={`flex items-center gap-1.5 font-medium text-[16px] truncate ${isDark ? "text-white" : "text-[#111b21]"
+                        }`}>
                       <span>{name}</span>
                       {fav.isVerified && (
                         <MdVerified className="text-[#00a884] text-base shrink-0" />
@@ -493,10 +484,8 @@ const EditFavouritesView = ({
   return (
     <div className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 ${isDark
       ? "bg-[#111b21] border-[#222e35] text-[#e9edef]"
-      : "bg-white border-gray-200 text-[#111b21]"}`}
-    >
-      <div className={`h-16 px-4 flex items-center justify-between shrink-0 border-b ${isDark ? "border-[#222e35]" : "border-gray-200"}`}
-      >
+      : "bg-white border-gray-200 text-[#111b21]"}`}>
+      <div className={`h-16 px-4 flex items-center justify-between shrink-0 border-b ${isDark ? "border-[#222e35]" : "border-gray-200"}`}>
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -509,8 +498,7 @@ const EditFavouritesView = ({
           >
             <MdArrowBack className="text-2xl" />
           </button>
-          <h2 className={`text-[20px] font-bold ${isDark ? "text-white" : "text-[#111b21]"}`}
-          >
+          <h2 className={`text-[20px] font-bold ${isDark ? "text-white" : "text-[#111b21]"}`}>
             Edit favourites
           </h2>
         </div>

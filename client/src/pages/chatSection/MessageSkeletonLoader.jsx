@@ -67,8 +67,7 @@ const MessageSkeletonLoader = ({ theme = "dark" }) => {
         <div className={`relative w-64 sm:w-72 p-3 rounded-2xl rounded-tl-sm animate-pulse ${isDark
           ? "bg-[#202c33] border border-white/5 shadow-md"
           : "bg-white border border-gray-100 shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]"
-          }`}
-        >
+          }`}>
           <div className="flex items-center gap-3">
             <div className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center ${isDark ? "bg-[#2a3942] text-[#8696a0]" : "bg-gray-200 text-gray-400"}`}>
               <FaPlay className="text-xs ml-0.5" />
@@ -97,8 +96,7 @@ const MessageSkeletonLoader = ({ theme = "dark" }) => {
         <div className={`relative max-w-[80%] sm:max-w-[360px] p-3 rounded-2xl rounded-tr-sm animate-pulse ${isDark
           ? "bg-[#005c4b] border border-emerald-600/20 shadow-md"
           : "bg-[#d9fdd3] border border-green-200/40 shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]"
-          }`}
-        >
+          }`}>
           <div className="flex flex-col space-y-2">
             <div className={`h-3 w-44 sm:w-56 rounded-md ${isDark ? "bg-[#056162]" : "bg-[#c2ecc0]"}`} />
             <div className={`h-3 w-28 sm:w-36 rounded-md ${isDark ? "bg-[#056162]/70" : "bg-[#c2ecc0]/70"}`} />

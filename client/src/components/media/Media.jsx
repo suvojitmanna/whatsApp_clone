@@ -902,17 +902,13 @@ const Media = ({
   ];
 
   return (
-    <div
-      className={`flex flex-col h-full w-full select-none relative overflow-hidden ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-white text-gray-900"
-        }`}
-    >
+    <div className={`flex flex-col h-full w-full select-none relative overflow-hidden ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-white text-gray-900"
+        }`}>
       {!hideHeader && (
-        <div
-          className={`h-[60px] px-4 sm:px-6 flex items-center justify-between border-b shrink-0 z-20 ${isDark
+        <div className={`h-[60px] px-4 sm:px-6 flex items-center justify-between border-b shrink-0 z-20 ${isDark
             ? "bg-[#202c33] border-[#222d34] text-white"
             : "bg-white border-gray-200 text-gray-800"
-            }`}
-        >
+            }`}>
           <div className="flex items-center gap-3 min-w-0">
             {(mode === "drawer" || (isMobile && mode !== "modal")) && (
               <button
@@ -935,10 +931,8 @@ const Media = ({
               <h2 className="text-[17px] font-semibold tracking-tight truncate leading-tight">
                 Media
               </h2>
-              <span
-                className={`text-[12px] truncate ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                  }`}
-              >
+              <span className={`text-[12px] truncate ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                  }`}>
                 {scope === "all"
                   ? "Media from all chats"
                   : contact?.username
@@ -959,12 +953,10 @@ const Media = ({
                 transition={{ duration: 0.15, ease: "easeOut" }}
                 className="flex-1 max-w-[460px] ml-auto mr-2 sm:mr-3"
               >
-                <div
-                  className={`flex items-center h-[38px] px-3.5 rounded-full border transition-all ${isDark
+                <div className={`flex items-center h-[38px] px-3.5 rounded-full border transition-all ${isDark
                     ? "bg-[#111b21] border-[#00a884] text-[#e9edef]"
                     : "bg-white border-[#00a884] text-gray-900 shadow-sm"
-                    }`}
-                >
+                    }`}>
                   <button
                     type="button"
                     onClick={() => {
@@ -1117,37 +1109,29 @@ const Media = ({
                               : "hover:bg-gray-100 active:bg-gray-200"
                               }`}
                           >
-                            <div
-                              className={`w-[19px] h-[19px] rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${isSelected
+                            <div className={`w-[19px] h-[19px] rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${isSelected
                                 ? isDark
                                   ? "border-white"
                                   : "border-[#111b21]"
                                 : isDark
                                   ? "border-white/80"
                                   : "border-gray-500"
-                                }`}
-                            >
+                                }`}>
                               {isSelected && (
-                                <div
-                                  className={`w-[9px] h-[9px] rounded-full ${isDark ? "bg-white" : "bg-[#111b21]"
-                                    }`}
-                                />
+                                <div className={`w-[9px] h-[9px] rounded-full ${isDark ? "bg-white" : "bg-[#111b21]"
+                                    }`} />
                               )}
                             </div>
-                            <span
-                              className={`text-[15px] font-medium leading-none ${isDark ? "text-white" : "text-gray-900"
-                                }`}
-                            >
+                            <span className={`text-[15px] font-medium leading-none ${isDark ? "text-white" : "text-gray-900"
+                                }`}>
                               {opt.label}
                             </span>
                           </button>
                         );
                       })}
                     </div>
-                    <div
-                      className={`my-2 border-t ${isDark ? "border-[#2a3942]" : "border-gray-200"
-                        }`}
-                    />
+                    <div className={`my-2 border-t ${isDark ? "border-[#2a3942]" : "border-gray-200"
+                        }`} />
                     <div className="px-3 pt-1 pb-1.5 text-[13px] font-semibold text-[#8696a0]">
                       Sort by
                     </div>
@@ -1169,27 +1153,21 @@ const Media = ({
                               : "hover:bg-gray-100 active:bg-gray-200"
                               }`}
                           >
-                            <div
-                              className={`w-[19px] h-[19px] rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${isSelected
+                            <div className={`w-[19px] h-[19px] rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${isSelected
                                 ? isDark
                                   ? "border-white"
                                   : "border-[#111b21]"
                                 : isDark
                                   ? "border-white/80"
                                   : "border-gray-500"
-                                }`}
-                            >
+                                }`}>
                               {isSelected && (
-                                <div
-                                  className={`w-[9px] h-[9px] rounded-full ${isDark ? "bg-white" : "bg-[#111b21]"
-                                    }`}
-                                />
+                                <div className={`w-[9px] h-[9px] rounded-full ${isDark ? "bg-white" : "bg-[#111b21]"
+                                    }`} />
                               )}
                             </div>
-                            <span
-                              className={`text-[15px] font-medium leading-none ${isDark ? "text-white" : "text-gray-900"
-                                }`}
-                            >
+                            <span className={`text-[15px] font-medium leading-none ${isDark ? "text-white" : "text-gray-900"
+                                }`}>
                               {opt.label}
                             </span>
                           </button>
@@ -1244,12 +1222,10 @@ const Media = ({
       )}
 
       {!loading && filteredItems.length > 0 && activeTab === "docs" ? (
-        <div
-          className={`flex items-center justify-between px-6 sm:px-8 py-2.5 text-[11.5px] font-semibold uppercase tracking-wider border-y select-none shrink-0 transition-colors ${isDark
+        <div className={`flex items-center justify-between px-6 sm:px-8 py-2.5 text-[11.5px] font-semibold uppercase tracking-wider border-y select-none shrink-0 transition-colors ${isDark
             ? "bg-[#111b21] border-[#4b555b] text-[#8696a0]"
             : "bg-[#f0f2f5] border-gray-200 text-gray-500"
-            }`}
-        >
+            }`}>
           <div className="w-[45%] sm:w-[40%] flex items-center pl-7 sm:pl-8">
             <span>Doc</span>
           </div>
@@ -1261,12 +1237,10 @@ const Media = ({
           </div>
         </div>
       ) : !loading && filteredItems.length > 0 && activeTab === "links" ? (
-        <div
-          className={`flex items-center justify-between px-6 sm:px-8 py-2.5 text-[11.5px] font-semibold uppercase tracking-wider border-b select-none shrink-0 transition-colors ${isDark
+        <div className={`flex items-center justify-between px-6 sm:px-8 py-2.5 text-[11.5px] font-semibold uppercase tracking-wider border-b select-none shrink-0 transition-colors ${isDark
             ? "bg-[#111b21] border-[#222d34] text-[#8696a0]"
             : "bg-[#f0f2f5] border-gray-200 text-gray-500"
-            }`}
-        >
+            }`}>
           <div className="w-[45%] sm:w-[40%] flex items-center pl-7 sm:pl-8">
             <span>Link</span>
           </div>
@@ -1284,10 +1258,8 @@ const Media = ({
           <MediaSkeletonLoader activeTab={activeTab} isDark={isDark} />
         ) : filteredItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full min-h-[350px] text-center px-6 select-none">
-            <h4
-              className={`text-[20px] font-bold mb-1.5 ${isDark ? "text-white" : "text-gray-800"
-                }`}
-            >
+            <h4 className={`text-[20px] font-bold mb-1.5 ${isDark ? "text-white" : "text-gray-800"
+                }`}>
               {searchQuery
                 ? `No ${activeTab} found`
                 : sentByFilter !== "all"
@@ -1299,10 +1271,8 @@ const Media = ({
                       : "No links"}
             </h4>
 
-            <p
-              className={`text-[14px] max-w-[280px] leading-relaxed mb-6 ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                }`}
-            >
+            <p className={`text-[14px] max-w-[280px] leading-relaxed mb-6 ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                }`}>
               {searchQuery
                 ? `No results matching "${searchQuery}"`
                 : scope === "chat"
@@ -1354,17 +1324,13 @@ const Media = ({
               return (
                 <div key={`${primary}_${sub || ""}`} className="space-y-2">
                   <div className="space-y-0.5 mb-2.5 px-0.5">
-                    <h4
-                      className={`text-[15px] font-semibold leading-tight ${isDark ? "text-[#e9edef]" : "text-gray-900"
-                        }`}
-                    >
+                    <h4 className={`text-[15px] font-semibold leading-tight ${isDark ? "text-[#e9edef]" : "text-gray-900"
+                        }`}>
                       {primary}
                     </h4>
                     {sub && (
-                      <p
-                        className={`text-[12px] leading-tight ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                          }`}
-                      >
+                      <p className={`text-[12px] leading-tight ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                          }`}>
                         {sub}
                       </p>
                     )}
@@ -1445,8 +1411,7 @@ const Media = ({
       />
 
       {showDeleteModal && (
-        <div
-          className={`fixed inset-0 z-[10000] flex items-center justify-center px-4 backdrop-blur-xs ${isDark ? "bg-black/60" : "bg-black/40"
+        <div className={`fixed inset-0 z-[10000] flex items-center justify-center px-4 backdrop-blur-xs ${isDark ? "bg-black/60" : "bg-black/40"
             }`}
           onClick={() => setShowDeleteModal(false)}
         >
@@ -1461,17 +1426,13 @@ const Media = ({
               }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2
-              className={`text-[17px] font-medium leading-snug ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                }`}
-            >
+            <h2 className={`text-[17px] font-medium leading-snug ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
+                }`}>
               Delete {selectedItems.length === 1 ? "message" : `${selectedItems.length} messages`}?
             </h2>
 
-            <p
-              className={`mt-3 text-[14px] leading-relaxed ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                }`}
-            >
+            <p className={`mt-3 text-[14px] leading-relaxed ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                }`}>
               {canDeleteForEveryone
                 ? "You can delete messages for everyone or just for yourself."
                 : selectedItems.length === 1
