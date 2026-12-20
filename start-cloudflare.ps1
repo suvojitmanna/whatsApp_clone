@@ -165,6 +165,19 @@ try {
                 throw "npm run build failed (exit code $LASTEXITCODE)."
             }
 
+            $distDir = Join-Path $clientDir "dist"
+            $apiConfigPath = Join-Path $distDir "api-config.json"
+            $headersPath = Join-Path $distDir "_headers"
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            $apiConfigJson = @{
+                apiUrl     = $tunnelUrl
+                deployedAt = (Get-Date).ToUniversalTime().ToString("o")
+            } | ConvertTo-Json
+            [System.IO.File]::WriteAllText($apiConfigPath, $apiConfigJson, $utf8NoBom)
+
+            $headersContent = "/api-config.json`n  Cache-Control: no-store, no-cache, must-revalidate`n`n/index.html`n  Cache-Control: no-store, no-cache, must-revalidate`n"
+            [System.IO.File]::WriteAllText($headersPath, $headersContent, $utf8NoBom)
+
             Write-Host "4/4 Deploying client/dist to Cloudflare Workers ..." -ForegroundColor Cyan
             npx wrangler deploy
             if ($LASTEXITCODE -ne 0) {
