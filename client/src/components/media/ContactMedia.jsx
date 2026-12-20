@@ -395,21 +395,17 @@ const ContactMedia = ({
   ];
 
   return (
-    <div
-      className={`flex flex-col h-full w-full select-none relative overflow-hidden ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-white text-gray-900"
-        }`}
-    >
+    <div className={`flex flex-col h-full w-full select-none relative overflow-hidden ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-white text-gray-900"
+        }`}>
       <div className="flex flex-col shrink-0 z-20">
-        <div
-          className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 transition-colors select-none ${isDark
+        <div className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 transition-colors select-none ${isDark
             ? selectedItems.length > 0
               ? "bg-[#202c33] border-[#222d34] text-[#e9edef]"
               : "bg-[#111b21] border-[#222d34] text-[#e9edef]"
             : selectedItems.length > 0
               ? "bg-[#f0f2f5] border-gray-200 text-gray-900"
               : "bg-white border-gray-200 text-gray-900"
-            }`}
-        >
+            }`}>
           {selectedItems.length > 0 ? (
             <ContactMediaTopBar
               isDark={isDark}
@@ -505,10 +501,8 @@ const ContactMedia = ({
           )}
         </div>
 
-        <div
-          className={`h-[44px] flex items-center border-b shrink-0 px-2 select-none ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
-            }`}
-        >
+        <div className={`h-[44px] flex items-center border-b shrink-0 px-2 select-none ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
+            }`}>
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -545,10 +539,8 @@ const ContactMedia = ({
           <ContactMediaSkeleton activeTab={activeTab} isDark={isDark} />
         ) : groupedItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full min-h-[350px] text-center px-6 select-none">
-            <h4
-              className={`text-[18px] font-bold mb-1.5 ${isDark ? "text-white" : "text-gray-900"
-                }`}
-            >
+            <h4 className={`text-[18px] font-bold mb-1.5 ${isDark ? "text-white" : "text-gray-900"
+                }`}>
               No {activeTab} found
             </h4>
             <p className="text-[13px] text-[#8696a0] max-w-[260px] leading-relaxed">

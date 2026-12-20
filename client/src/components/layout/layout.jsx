@@ -68,10 +68,8 @@ const Layout = ({
   }, []);
 
   return (
-    <div
-      className={`h-screen h-[100dvh] w-full flex overflow-hidden ${theme === "dark" ? "bg-[#111b21] text-white" : "bg-gray-100 text-gray-900"
-        }`}
-    >
+    <div className={`h-screen h-[100dvh] w-full flex overflow-hidden ${theme === "dark" ? "bg-[#111b21] text-white" : "bg-gray-100 text-gray-900"
+        }`}>
       {!isMobile && (
         <div className="w-20 flex-shrink-0 h-full">
           <SideBar />
@@ -100,10 +98,8 @@ const Layout = ({
                   {effectiveRightContent}
                 </div>
               ) : null}
-              <div
-                className={`h-full w-full ${effectiveRightContent ? "hidden" : "block"
-                  }`}
-              >
+              <div className={`h-full w-full ${effectiveRightContent ? "hidden" : "block"
+                  }`}>
                 <ChatWindow
                   selectedContact={effectiveSelectedContact}
                   setSelectedContact={setSelectedContact}
@@ -164,8 +160,7 @@ const Layout = ({
 
       {isMobile && !isStatusPreviewOpen && <SideBar />}
       {isThemeDialogOpen && (
-        <div
-          className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-[100]"
+        <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-[100]"
           onClick={toggleThemeDialoge}
         >
           <div

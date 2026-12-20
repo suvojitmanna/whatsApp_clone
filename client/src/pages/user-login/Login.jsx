@@ -256,11 +256,8 @@ const Login = () => {
 
   const ProgressBar = () => {
     return (
-      <div
-        className={`w-full ${theme === "dark" ? "bg-gray-700" : "bg-gray-200"} rounded-full h-2.5 mb-6`}
-      >
-        <div
-          className="bg-green-500 h-2.5 rounded-full transition-all duration-500 ease-in-out"
+      <div className={`w-full ${theme === "dark" ? "bg-gray-700" : "bg-gray-200"} rounded-full h-2.5 mb-6`}>
+        <div className="bg-green-500 h-2.5 rounded-full transition-all duration-500 ease-in-out"
           style={{ width: `${(step / 3) * 100}%` }}
         ></div>
       </div>
@@ -283,12 +280,10 @@ const Login = () => {
   }, [otp]);
 
   return (
-    <div
-      className={`min-h-screen ${theme === "dark"
+    <div className={`min-h-screen ${theme === "dark"
         ? "bg-gray-900"
         : "bg-gradient-to-br from-green-400 to-blue-500"
-        } flex items-center justify-center overflow-hidden`}
-    >
+        } flex items-center justify-center overflow-hidden`}>
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -309,23 +304,18 @@ const Login = () => {
         >
           <FaWhatsapp className="h-16 w-16 text-white" />
         </motion.div>
-        <h1
-          className={`text-3xl font-bold text-center mb-6 ${theme === "dark" ? "text-white" : "text-gray-800"
-            }`}
-        >
+        <h1 className={`text-3xl font-bold text-center mb-6 ${theme === "dark" ? "text-white" : "text-gray-800"
+            }`}>
           WhatsApp Login
         </h1>
         <ProgressBar />
 
         {error && <p className="text-red-500 text-center mb-4"></p>}
         {step === 1 && (
-          <form
-            className="space-y-4"
+          <form className="space-y-4"
             onSubmit={handleLoginSubmit(onLoginSubmit)}
           >
-            <p
-              className={`text-center ${theme === "dark" ? "text-gray-300" : "text-gray-600"}`}
-            >
+            <p className={`text-center ${theme === "dark" ? "text-gray-300" : "text-gray-600"}`}>
               Enter your phone number to receive OTP
             </p>
             <div className="relative">
@@ -354,15 +344,11 @@ const Login = () => {
                     <FaChevronDown className="ml-2 " />
                   </button>
                   {showDropDown && (
-                    <div
-                      className={`absolute z-10 w-full mt-1 border rounded-md shadow-lg max-h-60 overflow-auto ${theme === "dark"
+                    <div className={`absolute z-10 w-full mt-1 border rounded-md shadow-lg max-h-60 overflow-auto ${theme === "dark"
                         ? "bg-gray-700 border-gray-600"
                         : "bg-white border-gray-300"
-                        }`}
-                    >
-                      <div
-                        className={`sticky top-0 ${theme === "dark" ? "bg-gray-700" : "bg-white"} p-2`}
-                      >
+                        }`}>
+                      <div className={`sticky top-0 ${theme === "dark" ? "bg-gray-700" : "bg-white"} p-2`}>
                         <input
                           type="text"
                           placeholder="Country..."
@@ -426,11 +412,8 @@ const Login = () => {
               <div className="flex-grow h-px bg-gray-300 dark:bg-gray-600" />
             </div>
 
-            <div
-              className={`flex items-center border rounded-md px-3 py-2 transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500 focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-500/30 ${theme === "dark" ? "bg-gray-700 border-gray-600" : "bg-white border-gray-300"}`}
-            >
-              <FaUser className={`mr-2 text-gray-400 ${theme === "dark" ? "text-gray-400 " : " text-gray-500 "} `}
-              />
+            <div className={`flex items-center border rounded-md px-3 py-2 transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500 focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-500/30 ${theme === "dark" ? "bg-gray-700 border-gray-600" : "bg-white border-gray-300"}`}>
+              <FaUser className={`mr-2 text-gray-400 ${theme === "dark" ? "text-gray-400 " : " text-gray-500 "} `} />
               <input
                 type="email"
                 {...loginRegister("email")}
@@ -474,19 +457,15 @@ const Login = () => {
             typeof="number"
           >
             <div className="space-y-2 text-center mb-8">
-              <h2
-                className={`text-2xl font-semibold tracking-tight ${theme === "dark" ? "text-white" : "text-slate-900"
-                  }`}
-              >
+              <h2 className={`text-2xl font-semibold tracking-tight ${theme === "dark" ? "text-white" : "text-slate-900"
+                  }`}>
                 Verify your identity
               </h2>
 
               <p className={`text-sm leading-relaxed max-w-xs mx-auto ${theme === "dark" ? "text-slate-400" : "text-slate-500"
-                }`}
-              >
+                }`}>
                 Please enter the 6-digit OTP sent to{" "}
-                <span className={`font-medium ${theme === "dark" ? "text-blue-400" : "text-blue-600"}`}
-                >
+                <span className={`font-medium ${theme === "dark" ? "text-blue-400" : "text-blue-600"}`}>
                   {email ||
                     `${userPhoneData?.phoneSuffix} ${userPhoneData?.phoneNumber}`}
                 </span>
@@ -595,8 +574,7 @@ const Login = () => {
                 />
               </div>
 
-              <p className={`text-sm ${theme === "dark" ? "text-gray-300" : "text-gray-500"} mb-2`}
-              >
+              <p className={`text-sm ${theme === "dark" ? "text-gray-300" : "text-gray-500"} mb-2`}>
                 Choose an Avatar
               </p>
 
@@ -616,9 +594,7 @@ const Login = () => {
             </div>
 
             <div className="relative group">
-              <FaUser
-                className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${theme === "dark" ? "text-gray-400 group-focus-within:text-green-500" : "text-gray-400 group-focus-within:text-green-600"}`}
-              />
+              <FaUser className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${theme === "dark" ? "text-gray-400 group-focus-within:text-green-500" : "text-gray-400 group-focus-within:text-green-600"}`} />
               <input
                 type="text"
                 {...profileRegister("username")}

@@ -151,12 +151,10 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
   ];
 
   return (
-    <div
-      className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 overflow-y-auto ${isDark
+    <div className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 overflow-y-auto ${isDark
         ? "bg-[#111b21] border-[#222e35] text-[#e9edef]"
         : "bg-white border-gray-200 text-[#111b21]"
-        }`}
-    >
+        }`}>
       <div className="h-16 px-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-4">
           <button
@@ -255,10 +253,8 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
             </div>
           </div>
 
-          <p
-            className={`text-center text-[13.5px] mt-6 mb-7 px-4 font-normal ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-              }`}
-          >
+          <p className={`text-center text-[13.5px] mt-6 mb-7 px-4 font-normal ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+              }`}>
             Enter a phone number to start a call
           </p>
 
@@ -320,10 +316,8 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
                     {item.digit}
                   </span>
                   {item.sub ? (
-                    <span
-                      className={`text-[11px] font-medium tracking-widest mt-1 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                        }`}
-                    >
+                    <span className={`text-[11px] font-medium tracking-widest mt-1 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                        }`}>
                       {item.sub}
                     </span>
                   ) : null}
@@ -391,10 +385,8 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
             </div>
           </div>
 
-          <p
-            className={`text-center text-[13.5px] mt-4 mb-5 px-4 font-normal ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-              }`}
-          >
+          <p className={`text-center text-[13.5px] mt-4 mb-5 px-4 font-normal ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+              }`}>
             Enter an email address to start a call
           </p>
 
@@ -419,10 +411,8 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
           </div>
           {matchingEmailContacts.length > 0 && (
             <div className="px-4 mb-4 flex flex-col gap-1.5">
-              <span
-                className={`text-[11px] font-semibold uppercase tracking-wider px-1 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                  }`}
-              >
+              <span className={`text-[11px] font-semibold uppercase tracking-wider px-1 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                  }`}>
                 Suggested Contacts
               </span>
               {matchingEmailContacts.map((c) => {
@@ -440,10 +430,8 @@ const PhoneNumberView = ({ onBack, onStartCall, contacts = [] }) => {
                     <ContactAvatar contact={c} size={36} />
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-medium truncate">{name}</div>
-                      <div
-                        className={`text-xs truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                          }`}
-                      >
+                      <div className={`text-xs truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                          }`}>
                         {email}
                       </div>
                     </div>

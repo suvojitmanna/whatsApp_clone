@@ -71,8 +71,7 @@ export const LinksTabContent = ({
                 }`}
             >
               <div className="w-[45%] sm:w-[40%] flex items-center gap-3 min-w-0 pr-3">
-                <div
-                  className={`shrink-0 transition-opacity duration-150 ${isSelectMode || isSelected
+                <div className={`shrink-0 transition-opacity duration-150 ${isSelectMode || isSelected
                     ? "opacity-100"
                     : "opacity-0 group-hover:opacity-100"
                     }`}
@@ -83,41 +82,33 @@ export const LinksTabContent = ({
                   }}
                 >
                   {isSelected ? (
-                    <div
-                      className={`w-[19px] h-[19px] rounded-[4px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
-                        } flex items-center justify-center font-bold shadow-md`}
-                    >
+                    <div className={`w-[19px] h-[19px] rounded-[4px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
+                        } flex items-center justify-center font-bold shadow-md`}>
                       <FaCheck size={11} className="stroke-[2]" />
                     </div>
                   ) : (
-                    <div
-                      className={`w-[19px] h-[19px] rounded-[4px] border-[1.8px] ${isDark
+                    <div className={`w-[19px] h-[19px] rounded-[4px] border-[1.8px] ${isDark
                         ? "border-[#8696a0]/70 bg-black/20 group-hover:border-white hover:border-white"
                         : "border-gray-400 bg-white group-hover:border-gray-600 hover:border-gray-600"
-                        } transition-colors`}
-                    />
+                        } transition-colors`} />
                   )}
                 </div>
 
-                <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${isDark
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${isDark
                     ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
                     : "bg-emerald-50 border-emerald-200 text-emerald-600"
-                    }`}
-                >
+                    }`}>
                   <FiLink size={18} />
                 </div>
 
                 <div className="flex flex-col min-w-0">
-                  <span
-                    className={`text-[13.5px] sm:text-[14px] font-medium truncate leading-tight ${isDark ? "text-white" : "text-gray-900"
+                  <span className={`text-[13.5px] sm:text-[14px] font-medium truncate leading-tight ${isDark ? "text-white" : "text-gray-900"
                       }`}
                     title={item.title || item.url}
                   >
                     {item.title || item.url}
                   </span>
-                  <span
-                    className={`text-[11.5px] truncate mt-0.5 ${isDark ? "text-emerald-400/90" : "text-emerald-600"
+                  <span className={`text-[11.5px] truncate mt-0.5 ${isDark ? "text-emerald-400/90" : "text-emerald-600"
                       }`}
                     title={item.url}
                   >
@@ -127,8 +118,7 @@ export const LinksTabContent = ({
               </div>
 
               <div className="w-[20%] sm:w-[35%] hidden sm:flex items-center min-w-0 px-2">
-                <span
-                  className={`text-[12.5px] truncate ${attachedMessage
+                <span className={`text-[12.5px] truncate ${attachedMessage
                     ? isDark
                       ? "text-[#d1d7db]"
                       : "text-gray-700"
@@ -144,18 +134,15 @@ export const LinksTabContent = ({
 
               <div className="w-[35%] sm:w-[25%] flex items-center justify-end gap-2 shrink-0">
                 <div className="flex flex-col items-end min-w-0 max-w-[120px] sm:max-w-[140px]">
-                  <span
-                    className={`text-[12.5px] font-medium truncate w-full text-right ${isDark ? "text-[#e9edef]" : "text-gray-800"
+                  <span className={`text-[12.5px] font-medium truncate w-full text-right ${isDark ? "text-[#e9edef]" : "text-gray-800"
                       }`}
                     title={senderName}
                   >
                     {senderName}
                   </span>
                   {timeDisplay && (
-                    <div
-                      className={`flex items-center gap-1 text-[11px] mt-0.5 ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                        }`}
-                    >
+                    <div className={`flex items-center gap-1 text-[11px] mt-0.5 ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                        }`}>
                       {isStarred && (
                         <FaStar
                           size={10}
@@ -200,8 +187,7 @@ export const LinksTabContent = ({
                 </a>
 
                 {!isSelectMode && (
-                  <div
-                    className={`p-1.5 rounded-full cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
+                  <div className={`p-1.5 rounded-full cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
                       ? isDark
                         ? "opacity-100 bg-black/40 text-white shadow-md scale-105"
                         : "opacity-100 bg-gray-200 text-gray-900 shadow-md scale-105"
@@ -233,10 +219,8 @@ export const LinksTabContent = ({
               </div>
             </div>
             {index < items.length - 1 && (
-              <div
-                className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
-                  } my-2 mx-1`}
-              />
+              <div className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
+                  } my-2 mx-1`} />
             )}
           </React.Fragment>
         );

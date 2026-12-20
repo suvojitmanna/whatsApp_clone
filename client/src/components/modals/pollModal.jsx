@@ -153,14 +153,12 @@ const PollModal = ({ onClose, onSend, theme }) => {
                                     className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
                                     title="Add emoji to question"
                                 >
-                                    <FaRegFaceSmile
-                                        className={`transition-transform duration-200 ${activeEmojiTarget === "question"
+                                    <FaRegFaceSmile className={`transition-transform duration-200 ${activeEmojiTarget === "question"
                                             ? "text-emerald-500 scale-110"
                                             : isDark
                                                 ? "text-gray-400 hover:text-emerald-400 hover:scale-110"
                                                 : "text-gray-500 hover:text-emerald-600 hover:scale-110"
-                                            }`}
-                                    />
+                                            }`} />
                                 </button>
                             </div>
                         </div>
@@ -209,14 +207,12 @@ const PollModal = ({ onClose, onSend, theme }) => {
                                                     className="p-1 rounded-full hover:bg-black/10 dark:hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
                                                     title={`Add emoji to option ${idx + 1}`}
                                                 >
-                                                    <FaRegFaceSmile
-                                                        className={`transition-transform duration-200 ${activeEmojiTarget === idx
+                                                    <FaRegFaceSmile className={`transition-transform duration-200 ${activeEmojiTarget === idx
                                                             ? "text-emerald-500 scale-110"
                                                             : isDark
                                                                 ? "text-gray-400 hover:text-emerald-400 hover:scale-110"
                                                                 : "text-gray-500 hover:text-emerald-600 hover:scale-110"
-                                                            }`}
-                                                    />
+                                                            }`} />
                                                 </button>
 
                                                 <div
@@ -226,12 +222,10 @@ const PollModal = ({ onClose, onSend, theme }) => {
                                                     className="p-1 cursor-grab active:cursor-grabbing hover:bg-black/10 dark:hover:bg-white/10 rounded-lg transition-colors flex items-center justify-center select-none"
                                                     title="Drag to reorder option"
                                                 >
-                                                    <TfiLineDouble
-                                                        className={`pointer-events-none transition-colors ${isDark
+                                                    <TfiLineDouble className={`pointer-events-none transition-colors ${isDark
                                                             ? "text-gray-500 hover:text-emerald-400"
                                                             : "text-gray-400 hover:text-emerald-600"
-                                                            }`}
-                                                    />
+                                                            }`} />
                                                 </div>
                                             </div>
                                         </div>
@@ -282,10 +276,8 @@ const PollModal = ({ onClose, onSend, theme }) => {
                                         : "bg-gray-300 hover:bg-gray-400"
                                     }`}
                             >
-                                <div
-                                    className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${allowMultiple ? "translate-x-5" : "translate-x-0"
-                                        }`}
-                                />
+                                <div className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${allowMultiple ? "translate-x-5" : "translate-x-0"
+                                        }`} />
                             </button>
                         </div>
                     </div>

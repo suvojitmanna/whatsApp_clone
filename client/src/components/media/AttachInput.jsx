@@ -18,12 +18,10 @@ const AttachInput = ({
     if (!activeFile) return null;
 
     return (
-        <div
-            className={`p-3 border-t flex flex-col gap-2.5 transition-colors ${theme === "dark"
+        <div className={`p-3 border-t flex flex-col gap-2.5 transition-colors ${theme === "dark"
                     ? "bg-[#1f2c33] border-white/10 text-white"
                     : "bg-gray-100 border-gray-200 text-gray-800"
-                }`}
-        >
+                }`}>
             <div className="flex items-center justify-between gap-3">
                 <div
                     onClick={() => {

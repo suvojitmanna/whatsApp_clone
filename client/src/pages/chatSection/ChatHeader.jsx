@@ -403,10 +403,8 @@ const ChatHeader = ({
                     }`}
                   title={isUserInCurrentCall ? "You are in this call" : "Join ongoing group call"}
                 >
-                  <span
-                    className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${isUserInCurrentCall ? "bg-emerald-400" : "bg-white animate-ping"
-                      }`}
-                  />
+                  <span className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${isUserInCurrentCall ? "bg-emerald-400" : "bg-white animate-ping"
+                      }`} />
                   <span>
                     {isUserInCurrentCall
                       ? "In Call"
@@ -430,18 +428,15 @@ const ChatHeader = ({
                   title="Call group"
                 >
                   <LuVideo className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
-                  <FaCaretDown
-                    className={`h-2.5 w-2.5 transition-transform duration-200 ${isCallDropdownOpen ? "rotate-180" : ""
-                      }`}
-                  />
+                  <FaCaretDown className={`h-2.5 w-2.5 transition-transform duration-200 ${isCallDropdownOpen ? "rotate-180" : ""
+                      }`} />
                 </button>
 
                 {isCallDropdownOpen && (
                   <div className={`absolute right-0 top-full mt-2 w-52 sm:w-56 max-w-[calc(100vw-24px)] rounded-2xl py-2 shadow-2xl z-50 border transition-all animate-in fade-in zoom-in-95 duration-150 ${theme === "dark"
                     ? "bg-[#233138] border-[#374248] text-[#e9edef]"
                     : "bg-white border-gray-100 text-[#111b21] shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
-                    }`}
-                  >
+                    }`}>
                     <button
                       type="button"
                       onClick={() => {
@@ -606,12 +601,10 @@ const ChatHeader = ({
             </button>
 
             {isTranslateDropdownOpen && (
-              <div
-                className={`absolute right-0 top-full mt-2 w-60 max-w-[calc(100vw-24px)] rounded-2xl p-2.5 shadow-2xl z-50 border transition-all animate-in fade-in zoom-in-95 duration-150 ${theme === "dark"
+              <div className={`absolute right-0 top-full mt-2 w-60 max-w-[calc(100vw-24px)] rounded-2xl p-2.5 shadow-2xl z-50 border transition-all animate-in fade-in zoom-in-95 duration-150 ${theme === "dark"
                   ? "bg-[#233138] border-[#374248] text-[#e9edef]"
                   : "bg-white border-gray-100 text-[#111b21] shadow-[0_10px_35px_rgba(0,0,0,0.12)]"
-                  }`}
-              >
+                  }`}>
                 <div className="flex items-center justify-between px-2 py-1.5 pb-2.5 border-b border-black/10 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     <LuLanguages className="w-4 h-4 text-blue-500" />
@@ -630,10 +623,8 @@ const ChatHeader = ({
                     className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${liveTranslateEnabled ? "bg-blue-600" : "bg-gray-300 dark:bg-gray-600"
                       }`}
                   >
-                    <span
-                      className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out ${liveTranslateEnabled ? "translate-x-4" : "translate-x-0"
-                        }`}
-                    />
+                    <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out ${liveTranslateEnabled ? "translate-x-4" : "translate-x-0"
+                        }`} />
                   </button>
                 </div>
 
@@ -696,11 +687,9 @@ const ChatHeader = ({
 
           <div className={`transition-all duration-200 z-40 ${isSearchOpen
             ? "absolute inset-x-2 sm:inset-x-auto sm:right-0 top-1/2 -translate-y-1/2 w-auto sm:w-72 md:w-80 scale-100 opacity-100"
-            : "absolute right-0 top-1/2 -translate-y-1/2 w-0 scale-95 opacity-0 pointer-events-none"}`}
-          >
+            : "absolute right-0 top-1/2 -translate-y-1/2 w-0 scale-95 opacity-0 pointer-events-none"}`}>
             <div className="relative flex items-center w-full">
-              <div className={`relative flex items-center w-full h-9 rounded-full px-3 border shadow-md transition-all ${theme === "dark" ? "bg-[#111b21] border-[#313d45] text-white focus-within:border-emerald-500/60" : "bg-white border-gray-300 text-gray-900 focus-within:border-emerald-500/60"}`}
-              >
+              <div className={`relative flex items-center w-full h-9 rounded-full px-3 border shadow-md transition-all ${theme === "dark" ? "bg-[#111b21] border-[#313d45] text-white focus-within:border-emerald-500/60" : "bg-white border-gray-300 text-gray-900 focus-within:border-emerald-500/60"}`}>
                 <FiSearch className="w-4 h-4 text-[#54656f] dark:text-[#8696a0] shrink-0 mr-2" />
                 <input
                   autoFocus

@@ -27,8 +27,7 @@ const PinDurationModal = ({
 
   const modalContent = (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]"
+      <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]"
         onClick={onClose}
       >
         <motion.div
@@ -42,16 +41,12 @@ const PinDurationModal = ({
             : "bg-white border-black/10 text-[#111b21]"
             }`}
         >
-          <h3
-            className={`text-[17px] font-bold tracking-tight leading-snug ${isDark ? "text-white" : "text-gray-900"
-              }`}
-          >
+          <h3 className={`text-[17px] font-bold tracking-tight leading-snug ${isDark ? "text-white" : "text-gray-900"
+              }`}>
             Choose how long your pin lasts
           </h3>
-          <p
-            className={`text-[13.5px] mt-1.5 mb-5 leading-normal ${isDark ? "text-[#8696a0]" : "text-gray-500"
-              }`}
-          >
+          <p className={`text-[13.5px] mt-1.5 mb-5 leading-normal ${isDark ? "text-[#8696a0]" : "text-gray-500"
+              }`}>
             You can unpin at any time.
           </p>
           <div className="space-y-4">
@@ -63,28 +58,24 @@ const PinDurationModal = ({
                   onClick={() => setDuration(opt)}
                   className="flex items-center gap-4 cursor-pointer group py-0.5"
                 >
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected
+                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected
                       ? "border-[#00a884]"
                       : isDark
                         ? "border-[#8696a0]/80 group-hover:border-[#8696a0]"
                         : "border-gray-400 group-hover:border-gray-600"
-                      }`}
-                  >
+                      }`}>
                     {isSelected && (
                       <div className="w-2.5 h-2.5 rounded-full bg-[#00a884]" />
                     )}
                   </div>
-                  <span
-                    className={`text-[15px] font-normal transition-colors ${isSelected
+                  <span className={`text-[15px] font-normal transition-colors ${isSelected
                       ? isDark
                         ? "text-white font-medium"
                         : "text-gray-900 font-medium"
                       : isDark
                         ? "text-[#d1d7db]"
                         : "text-gray-700"
-                      }`}
-                  >
+                      }`}>
                     {opt}
                   </span>
                 </div>

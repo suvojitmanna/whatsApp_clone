@@ -117,8 +117,7 @@ export const MessageImageContent = ({
 
   return (
     <div className="max-w-full">
-      <div
-        className="relative group/img cursor-pointer inline-block"
+      <div className="relative group/img cursor-pointer inline-block"
         onClick={(e) => {
           e.stopPropagation();
           handleOpenViewer();
@@ -158,8 +157,7 @@ export const MessageImageContent = ({
           </span>
         </div>
       )}
-      <div
-        className="mt-2 flex flex-col gap-1.5"
+      <div className="mt-2 flex flex-col gap-1.5"
         onClick={(e) => e.stopPropagation()}
       >
         {!aiAnalysis ? (

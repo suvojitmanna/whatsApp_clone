@@ -34,10 +34,8 @@ export const PinnedBanner = ({
           className={`shrink-0 ${theme === "dark" ? "text-[#8696a0]" : "text-gray-500"
             }`}
         />
-        <span
-          className={`text-[13.5px] truncate font-normal ${theme === "dark" ? "text-[#d1d7db]" : "text-gray-800"
-            }`}
-        >
+        <span className={`text-[13.5px] truncate font-normal ${theme === "dark" ? "text-[#d1d7db]" : "text-gray-800"
+            }`}>
           {decryptedPinnedText || getPinnedPreviewText(activePin.message)}
         </span>
       </div>

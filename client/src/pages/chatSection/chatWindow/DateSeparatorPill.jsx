@@ -26,12 +26,10 @@ export const DateSeparatorPill = ({
 
   return (
     <div className="flex flex-col items-center justify-center my-2 select-none gap-2">
-      <span
-        className={`px-3 py-1 text-xs font-normal rounded-lg shadow-sm transition-colors ${theme === "dark"
+      <span className={`px-3 py-1 text-xs font-normal rounded-lg shadow-sm transition-colors ${theme === "dark"
           ? "bg-[#182229] text-[#8696a0]"
           : "bg-white text-[#54656f] border border-black/5"
-          }`}
-      >
+          }`}>
         {dateString}
       </span>
 

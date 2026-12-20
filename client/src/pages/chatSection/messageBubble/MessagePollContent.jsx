@@ -91,12 +91,10 @@ export const MessagePollContent = ({
                     <span className={`w-5 h-5 rounded-full border-2 shrink-0 ${isDark ? "border-[#8696a0]/80" : "border-gray-400"
                       }`}></span>
                   )}
-                  <span
-                    className={`text-[14.5px] leading-snug break-words ${hasVoted
+                  <span className={`text-[14.5px] leading-snug break-words ${hasVoted
                       ? isDark ? "font-semibold text-white" : "font-semibold text-gray-900"
                       : isDark ? "font-normal text-white/95" : "font-normal text-gray-800"
-                      }`}
-                  >
+                      }`}>
                     {option.text}
                   </span>
                 </div>
@@ -136,8 +134,7 @@ export const MessagePollContent = ({
 
               <div className={`w-full h-[6px] rounded-full overflow-hidden ${isDark ? "bg-[#2a3942]" : "bg-black/10"
                 }`}>
-                <div
-                  className="h-full bg-[#00a884] rounded-full transition-all duration-300"
+                <div className="h-full bg-[#00a884] rounded-full transition-all duration-300"
                   style={{ width: `${percentage}%` }}
                 />
               </div>

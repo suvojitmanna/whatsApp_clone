@@ -18,12 +18,10 @@ export const MediaTabContent = ({
   starredMessages,
 }) => {
   return (
-    <div
-      className={`grid ${mode === "modal"
+    <div className={`grid ${mode === "modal"
         ? "grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4"
         : "grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-5"
-        } gap-2 sm:gap-2.5`}
-    >
+        } gap-2 sm:gap-2.5`}>
       {items.map((item) => {
         const isVideo = item.mediaType === "video";
         const itemId = item.messageId || item._id;
@@ -70,8 +68,7 @@ export const MediaTabContent = ({
                 : "border-transparent hover:border-[#00a884] hover:brightness-105"
               }`}
           >
-            <div
-              className={`absolute top-2 left-2 z-20 transition-all ${isSelectMode || isSelected
+            <div className={`absolute top-2 left-2 z-20 transition-all ${isSelectMode || isSelected
                 ? "opacity-100 scale-100"
                 : "opacity-0 group-hover:opacity-100 scale-100"
                 }`}
@@ -82,10 +79,8 @@ export const MediaTabContent = ({
               }}
             >
               {isSelected ? (
-                <div
-                  className={`w-[19px] h-[19px] rounded-[4px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
-                    } flex items-center justify-center font-bold shadow-md transition-transform active:scale-90`}
-                >
+                <div className={`w-[19px] h-[19px] rounded-[4px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
+                    } flex items-center justify-center font-bold shadow-md transition-transform active:scale-90`}>
                   <FaCheck size={11} className="stroke-[2]" />
                 </div>
               ) : (
@@ -94,8 +89,7 @@ export const MediaTabContent = ({
             </div>
 
             {!isSelectMode && (
-              <div
-                className={`absolute top-1 right-1 z-20 flex items-center justify-center rounded-full border p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
+              <div className={`absolute top-1 right-1 z-20 flex items-center justify-center rounded-full border p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
                   ? "opacity-100 bg-black/50 backdrop-blur-xs border-white/25 text-white shadow-md scale-105"
                   : "opacity-0 group-hover:opacity-100 border-transparent hover:bg-black/30 hover:backdrop-blur-xs hover:border-white/10 text-white"
                   }`}

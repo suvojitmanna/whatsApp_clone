@@ -75,14 +75,12 @@ const CallPlaceholder = ({
 
   return (
     <div className={`h-full w-full flex flex-col items-center justify-between p-6 sm:p-8 select-none transition-colors duration-300 relative overflow-y-auto ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
-      }`}
-    >
+      }`}>
       <div className="my-auto flex flex-col items-center justify-center w-full max-w-lg">
         <div className={`w-full max-w-[440px] rounded-[28px] p-8 sm:px-10 sm:py-9 flex flex-col items-center text-center transition-all ${isDark
           ? "bg-[#182229] border border-white/[0.05] shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
           : "bg-white border border-gray-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
-          }`}
-        >
+          }`}>
           <CallLaptopIllustration />
 
           <h2 className={`text-[22px] sm:text-[23px] font-semibold tracking-tight mt-6 mb-2.5 ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
@@ -91,8 +89,7 @@ const CallPlaceholder = ({
           </h2>
 
           <p className={`text-[13.5px] sm:text-[14px] leading-relaxed max-w-[320px] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-            }`}
-          >
+            }`}>
             Share your screen, react with emoji and more, with up to 32 people.
           </p>
         </div>
@@ -108,10 +105,8 @@ const CallPlaceholder = ({
             >
               <MdVideoCall className="text-3xl text-[#111b21]" />
             </button>
-            <span
-              className={`text-xs font-medium mt-2.5 text-center ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                }`}
-            >
+            <span className={`text-xs font-medium mt-2.5 text-center ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
+                }`}>
               Start call
             </span>
           </div>
@@ -129,10 +124,8 @@ const CallPlaceholder = ({
             >
               <MdLink className="text-2xl" />
             </button>
-            <span
-              className={`text-xs font-medium mt-2.5 text-center ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                }`}
-            >
+            <span className={`text-xs font-medium mt-2.5 text-center ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
+                }`}>
               New call link
             </span>
           </div>
@@ -157,8 +150,7 @@ const CallPlaceholder = ({
               <MdDialpad className="text-2xl" />
             </button>
             <span className={`text-xs font-medium mt-2.5 text-center ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                }`}
-            >
+                }`}>
               Call a number or email
             </span>
           </div>
@@ -166,8 +158,7 @@ const CallPlaceholder = ({
       </div>
 
       <div className={`flex items-center gap-2 text-xs select-none pt-4 pb-2 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-          }`}
-      >
+          }`}>
         <MdLockOutline className="text-sm opacity-80" />
         <span>Your personal calls are end-to-end encrypted.</span>
         <span

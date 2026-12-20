@@ -425,8 +425,7 @@ const ChatlistMenu = ({
       {typeof document !== "undefined" &&
         createPortal(
           <>
-            <div
-              className="fixed inset-0 z-[9998]"
+            <div className="fixed inset-0 z-[9998]"
               onClick={(e) => {
                 e.stopPropagation();
                 onClose();
@@ -573,8 +572,7 @@ const ChatlistMenu = ({
                     } ${isDark
                       ? "bg-[#182229] border-[#313d45]/70 text-[#d1d7db]"
                       : "bg-white border-gray-200 text-[#111b21]"
-                    }`}
-                  >
+                    }`}>
                     {availableLists.map((listName) => {
                       const inList = isContactInList(contact, listName);
                       return (
@@ -611,10 +609,8 @@ const ChatlistMenu = ({
                   </div>
                 )}
               </div>
-              <div
-                className={`my-1.5 border-t ${isDark ? "border-[#313d45]/70" : "border-gray-200"
-                  }`}
-              />
+              <div className={`my-1.5 border-t ${isDark ? "border-[#313d45]/70" : "border-gray-200"
+                  }`} />
               <button
                 type="button"
                 onClick={handleToggleBlock}

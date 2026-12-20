@@ -88,12 +88,10 @@ const PollDetailsPanel = () => {
             : "bg-[#f0f2f5] border-gray-200 text-gray-900"
           } shadow-2xl`}
       >
-        <div
-          className={`h-[60px] px-6 flex items-center gap-6 shrink-0 border-b ${isDark
+        <div className={`h-[60px] px-6 flex items-center gap-6 shrink-0 border-b ${isDark
               ? "bg-[#111b21] border-[#222d34]"
               : "bg-white border-gray-200"
-            }`}
-        >
+            }`}>
           <button
             type="button"
             onClick={() => setSelectedPollDetails(null)}

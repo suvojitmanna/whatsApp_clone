@@ -104,12 +104,10 @@ export const NewCallView = ({
   };
 
   return (
-    <div
-      className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 ${isDark
+    <div className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 ${isDark
         ? "bg-[#111b21] border-[#222e35] text-[#e9edef]"
         : "bg-white border-gray-200 text-[#111b21]"
-        }`}
-    >
+        }`}>
       <div className="h-16 px-4 flex items-center gap-6 shrink-0">
         <button
           type="button"
@@ -123,10 +121,8 @@ export const NewCallView = ({
           <MdClose className="text-2xl" />
         </button>
 
-        <h2
-          className={`text-[20px] font-bold tracking-tight ${isDark ? "text-white" : "text-[#111b21]"
-            }`}
-        >
+        <h2 className={`text-[20px] font-bold tracking-tight ${isDark ? "text-white" : "text-[#111b21]"
+            }`}>
           New call
         </h2>
       </div>
@@ -144,10 +140,8 @@ export const NewCallView = ({
               >
                 <div className="flex items-center gap-3.5 min-w-0 flex-1">
                   <ContactAvatar contact={contact} size={36} />
-                  <span
-                    className={`font-medium text-[15px] truncate ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                      }`}
-                  >
+                  <span className={`font-medium text-[15px] truncate ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
+                      }`}>
                     {name}
                   </span>
                 </div>
@@ -170,16 +164,12 @@ export const NewCallView = ({
       )}
 
       <div className="px-4 pb-2 shrink-0">
-        <div
-          className={`flex items-center gap-3 px-3.5 py-2 rounded-xl border transition-all ${isDark
+        <div className={`flex items-center gap-3 px-3.5 py-2 rounded-xl border transition-all ${isDark
             ? "bg-[#111b21] border-[#222e35] focus-within:border-[#00a884]"
             : "bg-[#f0f2f5] border-gray-200 focus-within:border-[#00a884]"
-            }`}
-        >
-          <MdSearch
-            className={`text-xl shrink-0 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-              }`}
-          />
+            }`}>
+          <MdSearch className={`text-xl shrink-0 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+              }`} />
           <input
             ref={searchInputRef}
             type="text"
@@ -205,10 +195,8 @@ export const NewCallView = ({
         </div>
       </div>
 
-      <div
-        className={`border-b shrink-0 ${isDark ? "border-[#222e35]" : "border-gray-200"
-          }`}
-      />
+      <div className={`border-b shrink-0 ${isDark ? "border-[#222e35]" : "border-gray-200"
+          }`} />
 
       <div className="flex-1 overflow-y-auto px-2 py-2 scrollbar-thin">
         {!searchTerm && selectedIds.length === 0 && (
@@ -229,11 +217,9 @@ export const NewCallView = ({
                   <div className="font-semibold text-[15.5px]">
                     New call link
                   </div>
-                  <div
-                    className={`text-[12.5px] truncate ${
+                  <div className={`text-[12.5px] truncate ${
                       isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                    }`}
-                  >
+                    }`}>
                     Share a link for your WhatsApp call
                   </div>
                 </div>
@@ -256,11 +242,9 @@ export const NewCallView = ({
                   <div className="font-semibold text-[15.5px]">
                     Call a phone number or email
                   </div>
-                  <div
-                    className={`text-[12.5px] truncate ${
+                  <div className={`text-[12.5px] truncate ${
                       isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                    }`}
-                  >
+                    }`}>
                     Enter a number or email to start a voice or video call
                   </div>
                 </div>
@@ -270,10 +254,8 @@ export const NewCallView = ({
         )}
 
         {filteredContacts.length === 0 ? (
-          <div
-            className={`py-12 text-center text-sm ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-              }`}
-          >
+          <div className={`py-12 text-center text-sm ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+              }`}>
             No contacts found
           </div>
         ) : (
@@ -301,17 +283,13 @@ export const NewCallView = ({
                   <ContactAvatar contact={contact} size={48} />
 
                   <div className="min-w-0 flex-1">
-                    <div
-                      className={`font-medium text-[16px] truncate leading-tight ${isDark ? "text-white" : "text-[#111b21]"
-                        }`}
-                    >
+                    <div className={`font-medium text-[16px] truncate leading-tight ${isDark ? "text-white" : "text-[#111b21]"
+                        }`}>
                       {contactName}
                     </div>
                     {about && (
-                      <div
-                        className={`text-[13px] truncate mt-0.5 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                          }`}
-                      >
+                      <div className={`text-[13px] truncate mt-0.5 ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                          }`}>
                         {about}
                       </div>
                     )}
@@ -324,12 +302,10 @@ export const NewCallView = ({
       </div>
 
       {selectedContacts.length > 0 && (
-        <div
-          className={`px-4 py-3.5 border-t shrink-0 flex items-center justify-between select-none animate-fadeIn ${isDark
+        <div className={`px-4 py-3.5 border-t shrink-0 flex items-center justify-between select-none animate-fadeIn ${isDark
             ? "bg-[#111b21] border-[#222e35]"
             : "bg-white border-gray-200"
-            }`}
-        >
+            }`}>
           <button
             type="button"
             onClick={() => setSelectedIds([])}
@@ -372,12 +348,10 @@ const NewCallModal = ({
   if (!isOpen) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-sm animate-fadeIn"
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
-      <div
-        className="w-full max-w-[480px] h-[88vh] max-h-[700px] rounded-3xl shadow-2xl flex flex-col overflow-hidden relative transition-all duration-200"
+      <div className="w-full max-w-[480px] h-[88vh] max-h-[700px] rounded-3xl shadow-2xl flex flex-col overflow-hidden relative transition-all duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         <NewCallView

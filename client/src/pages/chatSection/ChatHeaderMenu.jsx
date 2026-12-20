@@ -535,8 +535,7 @@ const ChatHeaderMenu = ({
         typeof document !== "undefined" &&
         createPortal(
           <>
-            <div
-              className="fixed inset-0 z-[9998] bg-transparent"
+            <div className="fixed inset-0 z-[9998] bg-transparent"
               onClick={onClose}
               onContextMenu={(e) => {
                 e.preventDefault();
@@ -802,8 +801,7 @@ const ChatHeaderMenu = ({
                     <span>Select messages</span>
                   </button>
 
-                  <div
-                    className="relative"
+                  <div className="relative"
                     onMouseEnter={() => !isMuted && setActiveSubmenu("mute")}
                     onMouseLeave={() => setActiveSubmenu(null)}
                   >
@@ -988,8 +986,7 @@ const ChatHeaderMenu = ({
                     </span>
                   </button>
 
-                  <div
-                    className="relative"
+                  <div className="relative"
                     onMouseEnter={() => setActiveSubmenu("list")}
                     onMouseLeave={() => setActiveSubmenu(null)}
                   >
@@ -1003,8 +1000,7 @@ const ChatHeaderMenu = ({
                     >
                       <MdOutlinePlaylistAdd size={19} className="text-[#8696a0] shrink-0" />
                       <span className="flex-1">Add to list</span>
-                      <span
-                        className="p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded-md transition-colors"
+                      <span className="p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded-md transition-colors"
                         onClick={(e) => {
                           e.stopPropagation();
                           setActiveSubmenu(activeSubmenu === "list" ? null : "list");
@@ -1105,10 +1101,8 @@ const ChatHeaderMenu = ({
                     <span>Close chat</span>
                   </button>
 
-                  <div
-                    className={`my-1 border-t ${isDark ? "border-white/10" : "border-black/10"
-                      }`}
-                  />
+                  <div className={`my-1 border-t ${isDark ? "border-white/10" : "border-black/10"
+                      }`} />
                   <button
                     type="button"
                     onClick={handleSendCallLink}
@@ -1130,10 +1124,8 @@ const ChatHeaderMenu = ({
                     <span>New group call</span>
                   </button>
 
-                  <div
-                    className={`my-1 border-t ${isDark ? "border-white/10" : "border-black/10"
-                      }`}
-                  />
+                  <div className={`my-1 border-t ${isDark ? "border-white/10" : "border-black/10"
+                      }`} />
 
                   <button
                     type="button"
@@ -1184,8 +1176,7 @@ const ChatHeaderMenu = ({
       {confirmDialog &&
         typeof document !== "undefined" &&
         createPortal(
-          <div
-            className="fixed inset-0 z-[10001] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          <div className="fixed inset-0 z-[10001] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
             onClick={() => setConfirmDialog(null)}
           >
             <motion.div
@@ -1205,10 +1196,8 @@ const ChatHeaderMenu = ({
                     ? "Delete this chat?"
                     : `Block ${contactName}?`}
               </h3>
-              <p
-                className={`text-[13.5px] leading-relaxed mb-6 ${isDark ? "text-[#8696a0]" : "text-gray-500"
-                  }`}
-              >
+              <p className={`text-[13.5px] leading-relaxed mb-6 ${isDark ? "text-[#8696a0]" : "text-gray-500"
+                  }`}>
                 {confirmDialog.type === "clear"
                   ? "Messages will be cleared from this device. Media in this chat may also be removed."
                   : confirmDialog.type === "delete"

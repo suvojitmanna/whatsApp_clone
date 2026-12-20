@@ -302,10 +302,8 @@ export const CallInfo = ({
   };
 
   return (
-    <div className={`h-full w-full flex flex-col overflow-y-auto transition-colors duration-200 select-none ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"}`}
-    >
-      <div className={`h-16 px-6 flex items-center justify-between shrink-0 sticky top-0 z-10 ${isDark ? "bg-[#111b21]" : "bg-[#f0f2f5]"}`}
-      >
+    <div className={`h-full w-full flex flex-col overflow-y-auto transition-colors duration-200 select-none ${isDark ? "bg-[#111b21] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"}`}>
+      <div className={`h-16 px-6 flex items-center justify-between shrink-0 sticky top-0 z-10 ${isDark ? "bg-[#111b21]" : "bg-[#f0f2f5]"}`}>
         <div className="flex items-center gap-3">
           {isMobile && (
             <button
@@ -337,8 +335,7 @@ export const CallInfo = ({
       </div>
 
       <div className="px-6 py-2 max-w-6xl w-full flex flex-col gap-4">
-        <div className={`rounded-2xl overflow-hidden border transition-colors shadow-xs ${isDark ? "border-[#222e35]/80 bg-[#111b21]" : "border-gray-200 bg-white shadow-sm"}`}
-        >
+        <div className={`rounded-2xl overflow-hidden border transition-colors shadow-xs ${isDark ? "border-[#222e35]/80 bg-[#111b21]" : "border-gray-200 bg-white shadow-sm"}`}>
           <div className="p-4 sm:p-5 flex items-center justify-between">
             <div className="flex items-center gap-4 min-w-0 flex-1 pr-2">
               <ContactAvatar
@@ -364,8 +361,7 @@ export const CallInfo = ({
               </div>
             </div>
 
-            <div className={`flex items-center gap-5 sm:gap-6 shrink-0 ${isDark ? "text-[#e9edef]" : "text-[#54656f]"}`}
-            >
+            <div className={`flex items-center gap-5 sm:gap-6 shrink-0 ${isDark ? "text-[#e9edef]" : "text-[#54656f]"}`}>
               <button
                 type="button"
                 onClick={handleOpenChat}
@@ -399,15 +395,12 @@ export const CallInfo = ({
           </div>
 
           {(contactPhone || contactEmail) && (
-            <div className={`border-t px-4 py-3.5 sm:px-5 flex flex-col gap-3 ${isDark ? "border-[#222e35]/70 bg-white/[0.02]" : "border-gray-100 bg-gray-50/60"}`}
-            >
+            <div className={`border-t px-4 py-3.5 sm:px-5 flex flex-col gap-3 ${isDark ? "border-[#222e35]/70 bg-white/[0.02]" : "border-gray-100 bg-gray-50/60"}`}>
               {contactPhone && (
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-[#00c878]" : "bg-[#e7fce3] text-[#008f5a]"
-                        }`}
-                    >
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-[#00c878]" : "bg-[#e7fce3] text-[#008f5a]"
+                        }`}>
                       <MdOutlineCall className="text-base" />
                     </div>
                     <div className="min-w-0">
@@ -475,8 +468,7 @@ export const CallInfo = ({
           )}
         </div>
 
-        <div className={`rounded-2xl overflow-hidden border transition-colors shadow-xs ${isDark ? "border-[#222e35]/80 bg-[#111b21]" : "border-gray-200 bg-white shadow-sm"}`}
-        >
+        <div className={`rounded-2xl overflow-hidden border transition-colors shadow-xs ${isDark ? "border-[#222e35]/80 bg-[#111b21]" : "border-gray-200 bg-white shadow-sm"}`}>
           <div className={`p-4 sm:p-5 border-b flex items-center gap-3.5 ${isAnsweredCall
             ? isDark
               ? "bg-emerald-500/[0.08] border-emerald-500/20"
@@ -488,18 +480,15 @@ export const CallInfo = ({
               : isDark
                 ? "border-[#222e35]/70"
                 : "border-gray-100"
-            }`}
-          >
-            <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isAnsweredCall
+            }`}>
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isAnsweredCall
                 ? "bg-emerald-500/20 text-[#00a884]"
                 : isMissedCall
                   ? "bg-red-500/20 text-[#ea0038]"
                   : isDark
                     ? "bg-[#202c33] text-[#8696a0]"
                     : "bg-[#f0f2f5] text-[#54656f]"
-                }`}
-            >
+                }`}>
               {isMissedCall ? (
                 <MdCallMissed className="text-xl transform rotate-180" />
               ) : isIncomingCall ? (
@@ -519,8 +508,7 @@ export const CallInfo = ({
                   : isDark
                     ? "text-white"
                     : "text-[#111b21]"
-                }`}
-              >
+                }`}>
                 {isGroupCall ? (
                   call.answeredByName ? (
                     `Call received & answered by ${user?._id && String(call.answeredBy) === String(user._id)
@@ -558,8 +546,7 @@ export const CallInfo = ({
             <div className={`p-3.5 rounded-xl border flex items-start gap-3 ${isDark
               ? "bg-white/[0.02] border-[#222e35]/70"
               : "bg-gray-50/70 border-gray-100"
-              }`}
-            >
+              }`}>
               <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-emerald-400" : "bg-emerald-100 text-emerald-700"}`}>
                 <MdAccessTime className="text-lg" />
               </div>
@@ -567,12 +554,10 @@ export const CallInfo = ({
                 <div className={`text-[11px] font-semibold uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}>
                   Call Time
                 </div>
-                <div className={`text-[14px] font-medium mt-0.5 ${isDark ? "text-white" : "text-[#111b21]"}`}
-                >
+                <div className={`text-[14px] font-medium mt-0.5 ${isDark ? "text-white" : "text-[#111b21]"}`}>
                   {dateLabel} at {timeLabel}
                 </div>
-                <div className={`text-[11px] mt-0.5 truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}
-                >
+                <div className={`text-[11px] mt-0.5 truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}>
                   Initiated by {call.callerName || (call.direction === "outgoing" ? "You" : contactName)}
                 </div>
               </div>
@@ -581,24 +566,19 @@ export const CallInfo = ({
             <div className={`p-3.5 rounded-xl border flex items-start gap-3 ${isDark
               ? "bg-white/[0.02] border-[#222e35]/70"
               : "bg-gray-50/70 border-gray-100"
-              }`}
-            >
+              }`}>
               <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-[#202c33] text-blue-400" : "bg-blue-100 text-blue-700"
-                }`}
-              >
+                }`}>
                 <MdTimer className="text-lg" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className={`text-[11px] font-semibold uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}
-                >
+                <div className={`text-[11px] font-semibold uppercase tracking-wider ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}>
                   Speaking Time
                 </div>
-                <div className={`text-[14px] font-medium mt-0.5 ${isDark ? "text-white" : "text-[#111b21]"}`}
-                >
+                <div className={`text-[14px] font-medium mt-0.5 ${isDark ? "text-white" : "text-[#111b21]"}`}>
                   {speakingDuration}
                 </div>
-                <div className={`text-[11px] mt-0.5 truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}
-                >
+                <div className={`text-[11px] mt-0.5 truncate ${isDark ? "text-[#8696a0]" : "text-[#54656f]"}`}>
                   {isAnsweredCall ? "Duration of active conversation" : "No conversation duration"}
                 </div>
               </div>
@@ -608,11 +588,9 @@ export const CallInfo = ({
 
         {isGroupCall && (
           <div className={`rounded-2xl overflow-hidden border transition-colors shadow-xs ${isDark ? "border-[#222e35]/80 bg-[#111b21]" : "border-gray-200 bg-white shadow-sm"
-            }`}
-          >
+            }`}>
             <div className={`px-4 py-3 sm:px-5 flex items-center justify-between border-b ${isDark ? "border-[#222e35]/70" : "border-gray-100"
-              }`}
-            >
+              }`}>
               <div className="flex items-center gap-2">
                 <MdPeople className="text-emerald-500 text-lg" />
                 <span className={`text-[15px] font-semibold ${isDark ? "text-white" : "text-[#111b21]"}`}>
@@ -622,8 +600,7 @@ export const CallInfo = ({
               <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${isDark
                 ? "bg-[#202c33] text-[#8696a0]"
                 : "bg-[#f0f2f5] text-[#54656f]"
-                }`}
-              >
+                }`}>
                 {groupMembers.length} {groupMembers.length === 1 ? "member" : "members"}
               </span>
             </div>
@@ -662,16 +639,12 @@ export const CallInfo = ({
                         size={40}
                       />
                       <div className="min-w-0 flex-1">
-                        <div
-                          className={`text-[14px] font-medium truncate flex items-center gap-1.5 ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
-                            }`}
-                        >
+                        <div className={`text-[14px] font-medium truncate flex items-center gap-1.5 ${isDark ? "text-[#e9edef]" : "text-[#111b21]"
+                            }`}>
                           <span className="truncate">{member.username}</span>
                           {isYou && (
-                            <span
-                              className={`text-[11px] px-1.5 py-0.2 rounded font-normal ${isDark ? "bg-[#202c33] text-[#8696a0]" : "bg-gray-100 text-[#54656f]"
-                                }`}
-                            >
+                            <span className={`text-[11px] px-1.5 py-0.2 rounded font-normal ${isDark ? "bg-[#202c33] text-[#8696a0]" : "bg-gray-100 text-[#54656f]"
+                                }`}>
                               You
                             </span>
                           )}
@@ -689,10 +662,8 @@ export const CallInfo = ({
                               Received Call {call.speakingTime ? `(${call.speakingTime})` : ""}
                             </span>
                           ) : (
-                            <span
-                              className={`text-[11px] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
-                                }`}
-                            >
+                            <span className={`text-[11px] ${isDark ? "text-[#8696a0]" : "text-[#54656f]"
+                                }`}>
                               Rung • Not answered
                             </span>
                           )}
@@ -732,13 +703,11 @@ export const CallInfo = ({
         )}
 
         <div className={`rounded-2xl overflow-hidden border transition-colors shadow-xs ${isDark ? "border-[#222e35]/80 bg-[#111b21]" : "border-gray-200 bg-white shadow-sm"
-          }`}
-        >
+          }`}>
           <div className={`px-4 py-3 sm:px-5 border-b text-[13px] font-semibold uppercase tracking-wider ${isDark
             ? "border-[#222e35]/70 text-[#8696a0]"
             : "border-gray-100 text-[#54656f]"
-            }`}
-          >
+            }`}>
             Call History
           </div>
 
@@ -807,8 +776,7 @@ export const CallInfo = ({
               : isDark
                 ? "bg-[#202c33] text-gray-400"
                 : "bg-[#f0f2f5] text-[#54656f]"
-              }`}
-            >
+              }`}>
               {isFav ? (
                 <MdStar className="text-2xl text-yellow-500" />
               ) : (

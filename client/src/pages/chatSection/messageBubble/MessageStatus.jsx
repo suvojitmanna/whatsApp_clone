@@ -35,8 +35,7 @@ export const MessageStatusIcon = ({
     message.messageStatus !== "read"
   ) {
     return (
-      <span
-        className="inline-flex items-center gap-0.5 text-amber-500 font-medium text-[10px]"
+      <span className="inline-flex items-center gap-0.5 text-amber-500 font-medium text-[10px]"
         title={
           message.scheduledFor
             ? `Scheduled to send at ${new Date(message.scheduledFor).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
@@ -241,18 +240,14 @@ export const MessageTimestampAndStatus = ({
   }
 
   return (
-    <span
-      className={`float-right inline-flex items-center gap-1 text-[11px] select-none ml-2 leading-none self-end shrink-0 relative top-[1px] ${isDark ? "text-white/60" : "text-[#667781]"
-        }`}
-    >
+    <span className={`float-right inline-flex items-center gap-1 text-[11px] select-none ml-2 leading-none self-end shrink-0 relative top-[1px] ${isDark ? "text-white/60" : "text-[#667781]"
+        }`}>
       {hasActiveReminder && (
         <span className="text-amber-500 font-bold text-xs" title="Active reminder">⏰</span>
       )}
       {isPinned && (
-        <WhatsAppPinIcon
-          className={`w-[11px] h-[13px] shrink-0 ${isDark ? "text-[#8696a0]" : "text-[#667781]"
-            }`}
-        />
+        <WhatsAppPinIcon className={`w-[11px] h-[13px] shrink-0 ${isDark ? "text-[#8696a0]" : "text-[#667781]"
+            }`} />
       )}
       {disappearingDuration && disappearingDuration !== "Off" && (
         <WhatsAppDisappearingIcon
@@ -274,10 +269,8 @@ export const MessageTimestampAndStatus = ({
         />
       )}
       {message.edited && (
-        <span
-          className={`text-[9.5px] italic mr-0.5 ${isDark ? "text-white/50" : "text-black/50"
-            }`}
-        >
+        <span className={`text-[9.5px] italic mr-0.5 ${isDark ? "text-white/50" : "text-black/50"
+            }`}>
           Edited
         </span>
       )}

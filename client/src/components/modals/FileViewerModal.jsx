@@ -1321,10 +1321,8 @@ const FileViewerModal = ({
                     }`}
                 >
                   <div className="relative flex items-center justify-center">
-                    <span
-                      className={`border ${isHd ? "border-[#00a884] text-[#00a884]" : "border-current"
-                        } rounded-[4px] px-1 py-0.5 text-[10px] font-bold tracking-tight leading-none`}
-                    >
+                    <span className={`border ${isHd ? "border-[#00a884] text-[#00a884]" : "border-current"
+                        } rounded-[4px] px-1 py-0.5 text-[10px] font-bold tracking-tight leading-none`}>
                       HD
                     </span>
                     <span className="absolute -bottom-1 -right-1 text-[7px] leading-none opacity-80">
@@ -1819,8 +1817,7 @@ const FileViewerModal = ({
                       onTouchStart={(e) => handleStartDragOverlay("text", t.id, e)}
                       className="group cursor-grab active:cursor-grabbing select-none z-20"
                     >
-                      <div
-                        className={`px-3 py-1 rounded-lg font-bold shadow-lg flex items-center gap-1.5 ${t.hasBg ? "bg-black/65 backdrop-blur-xs" : ""
+                      <div className={`px-3 py-1 rounded-lg font-bold shadow-lg flex items-center gap-1.5 ${t.hasBg ? "bg-black/65 backdrop-blur-xs" : ""
                           } ${t.size === "sm"
                             ? "text-xs"
                             : t.size === "lg"

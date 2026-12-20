@@ -188,8 +188,7 @@ const ContactInfoThemeTab = ({
             <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${doodlesEnabled
               ? "translate-x-5 bg-[#111b21]"
               : "translate-x-0 bg-[#8696a0]"
-              }`}
-            />
+              }`} />
           </button>
         </div>
         <div className="px-5 pt-3.5">
@@ -403,8 +402,7 @@ const ContactInfoThemeTab = ({
                 }}
               >
                 {!themeItem.imageUrl && themeItem.hasDoodles && (
-                  <div
-                    className="absolute inset-0 opacity-40 pointer-events-none"
+                  <div className="absolute inset-0 opacity-40 pointer-events-none"
                     style={{
                       backgroundImage:
                         "url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png')",
@@ -456,8 +454,7 @@ const ContactInfoThemeTab = ({
             <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${doodlesEnabled
               ? "translate-x-5 bg-[#111b21]"
               : "translate-x-0 bg-[#8696a0]"
-              }`}
-            />
+              }`} />
           </button>
         </div>
 

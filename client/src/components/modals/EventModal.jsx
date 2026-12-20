@@ -157,14 +157,12 @@ const EventModal = ({
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
                 title="Add emoji to event name"
               >
-                <FaRegFaceSmile
-                  className={`text-base transition-transform duration-200 ${activeEmojiTarget === "question"
+                <FaRegFaceSmile className={`text-base transition-transform duration-200 ${activeEmojiTarget === "question"
                     ? "text-emerald-500 scale-110"
                     : isDark
                       ? "text-gray-400 hover:text-emerald-400 hover:scale-110"
                       : "text-gray-500 hover:text-emerald-600 hover:scale-110"
-                    }`}
-                />
+                    }`} />
               </button>
             </div>
           </div>
@@ -195,14 +193,12 @@ const EventModal = ({
                 className="absolute right-2.5 top-3 p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/15 active:scale-95 transition-all cursor-pointer"
                 title="Add emoji to description"
               >
-                <FaRegFaceSmile
-                  className={`text-base transition-transform duration-200 ${activeEmojiTarget === "description"
+                <FaRegFaceSmile className={`text-base transition-transform duration-200 ${activeEmojiTarget === "description"
                     ? "text-emerald-500 scale-110"
                     : isDark
                       ? "text-gray-400 hover:text-emerald-400 hover:scale-110"
                       : "text-gray-500 hover:text-emerald-600 hover:scale-110"
-                    }`}
-                />
+                    }`} />
               </button>
             </div>
           </div>
@@ -314,8 +310,7 @@ const EventModal = ({
                   }`}
               />
 
-              <MdOutlineLocationOn
-                className={`absolute right-3 top-1/2 -translate-y-1/2 text-lg pointer-events-none transition-colors duration-200 ${isDark
+              <MdOutlineLocationOn className={`absolute right-3 top-1/2 -translate-y-1/2 text-lg pointer-events-none transition-colors duration-200 ${isDark
                   ? "text-gray-400 group-hover:text-emerald-400"
                   : "text-gray-500 group-hover:text-emerald-600"
                   }`}
@@ -324,22 +319,18 @@ const EventModal = ({
             </div>
           </div>
 
-          <div
-            className={`p-3 rounded-2xl border transition-all duration-200 hover:border-emerald-500/30 ${isDark
+          <div className={`p-3 rounded-2xl border transition-all duration-200 hover:border-emerald-500/30 ${isDark
               ? "bg-[#202c33]/60 border-white/10"
               : "bg-gray-50 border-gray-200"
-              }`}
-          >
+              }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 ${hasCallLink
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 ${hasCallLink
                     ? "bg-emerald-500/20 text-emerald-400 scale-105"
                     : isDark
                       ? "bg-white/5 text-gray-400"
                       : "bg-gray-200 text-gray-500"
-                    }`}
-                >
+                    }`}>
                   <FaVideo size={16} />
                 </div>
                 <div>
@@ -359,10 +350,8 @@ const EventModal = ({
                   }`}
                 title={hasCallLink ? "Disable WhatsApp call link" : "Enable WhatsApp call link"}
               >
-                <div
-                  className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-200 ease-in-out ${hasCallLink ? "translate-x-5" : "translate-x-0"
-                    }`}
-                />
+                <div className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-200 ease-in-out ${hasCallLink ? "translate-x-5" : "translate-x-0"
+                    }`} />
               </button>
             </div>
           </div>

@@ -132,8 +132,7 @@ const AddToListModal = ({ isOpen, onClose, contact }) => {
 
   return createPortal(
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm select-none"
+      <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm select-none"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose?.();
         }}
@@ -207,9 +206,7 @@ const AddToListModal = ({ isOpen, onClose, contact }) => {
                     }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${bg}`}
-                    >
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${bg}`}>
                       {icon}
                     </div>
                     <span className="text-[14.5px] font-semibold truncate">
@@ -228,14 +225,12 @@ const AddToListModal = ({ isOpen, onClose, contact }) => {
                         <FaTrash size={12} />
                       </button>
                     )}
-                    <div
-                      className={`w-5.5 h-5.5 rounded-md flex items-center justify-center transition-all ${isChecked
+                    <div className={`w-5.5 h-5.5 rounded-md flex items-center justify-center transition-all ${isChecked
                         ? "bg-[#00a884] text-[#111b21] shadow-sm"
                         : isDark
                           ? "border-2 border-[#8696a0]/50 group-hover:border-[#8696a0]"
                           : "border-2 border-gray-300 group-hover:border-gray-400"
-                        }`}
-                    >
+                        }`}>
                       {isChecked && <FaCheck size={12} className="stroke-[1.5]" />}
                     </div>
                   </div>

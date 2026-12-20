@@ -21,10 +21,8 @@ export const MessageReactionsHoverPicker = ({
   emojiPickerRef,
 }) => {
   return (
-    <div
-      className={`absolute ${isUserMessage ? "-left-8" : "-right-8"
-        } top-1/2 -translate-y-1/2 flex flex-col items-center z-10`}
-    >
+    <div className={`absolute ${isUserMessage ? "-left-8" : "-right-8"
+        } top-1/2 -translate-y-1/2 flex flex-col items-center z-10`}>
       <AnimatePresence>
         {showReactions && (
           <motion.div
@@ -59,13 +57,10 @@ export const MessageReactionsHoverPicker = ({
               );
             })}
 
-            <div
-              className={`w-px h-5 mx-1 ${isDark ? "bg-white/15" : "bg-black/10"
-                }`}
-            />
+            <div className={`w-px h-5 mx-1 ${isDark ? "bg-white/15" : "bg-black/10"
+                }`} />
 
-            <button
-              className={`rounded-full p-1.5 cursor-pointer transition-colors ${isDark
+            <button className={`rounded-full p-1.5 cursor-pointer transition-colors ${isDark
                 ? "hover:bg-white/10 text-gray-300"
                 : "hover:bg-black/[0.06] text-gray-600"
                 }`}
@@ -174,10 +169,8 @@ export const MessageReactionBadge = ({
         ))}
       </div>
       {validReactions.length > 1 && (
-        <span
-          className={`text-[11px] font-medium ml-1 leading-none ${isDark ? "text-[#8696a0]" : "text-[#667781]"
-            }`}
-        >
+        <span className={`text-[11px] font-medium ml-1 leading-none ${isDark ? "text-[#8696a0]" : "text-[#667781]"
+            }`}>
           {validReactions.length}
         </span>
       )}

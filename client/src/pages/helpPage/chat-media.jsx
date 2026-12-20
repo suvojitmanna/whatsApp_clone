@@ -73,13 +73,11 @@ const ChatMedia = () => {
         isDark ? "bg-[#0c1317] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
       }`}
     >
-      <div
-        className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${
+      <div className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${
           isDark
             ? "bg-[#111b21]/95 border-white/10 text-white"
             : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
-        }`}
-      >
+        }`}>
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
@@ -108,11 +106,9 @@ const ChatMedia = () => {
       </div>
 
       <div className="flex-1 p-6 max-w-2xl mx-auto w-full">
-        <div
-          className={`mb-6 p-5 rounded-2xl border ${
+        <div className={`mb-6 p-5 rounded-2xl border ${
             isDark ? "bg-[#1f2c34] border-white/5" : "bg-white border-black/5 shadow-xs"
-          }`}
-        >
+          }`}>
           <div className="flex justify-between items-end mb-2.5">
             <div>
               <h3 className="font-bold text-sm">Media & Storage Cache</h3>
@@ -120,11 +116,9 @@ const ChatMedia = () => {
             </div>
             <span className="text-xs font-semibold text-emerald-400">92% Space Available</span>
           </div>
-          <div
-            className={`w-full h-2 rounded-full overflow-hidden ${
+          <div className={`w-full h-2 rounded-full overflow-hidden ${
               isDark ? "bg-white/10" : "bg-gray-200"
-            }`}
-          >
+            }`}>
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "8%" }}
@@ -150,9 +144,7 @@ const ChatMedia = () => {
               }`}
             >
               <div className="flex items-center gap-4">
-                <div
-                  className={`text-xl ${option.color} p-3 rounded-2xl shrink-0`}
-                >
+                <div className={`text-xl ${option.color} p-3 rounded-2xl shrink-0`}>
                   {option.icon}
                 </div>
                 <div>
@@ -173,13 +165,11 @@ const ChatMedia = () => {
           ))}
         </div>
 
-        <div
-          className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${
+        <div className={`mt-8 p-4 rounded-2xl border flex gap-3 text-xs leading-relaxed ${
             isDark
               ? "bg-[#1f2c34] border-white/5 text-[#8696a0]"
               : "bg-emerald-50 border-emerald-200 text-emerald-900"
-          }`}
-        >
+          }`}>
           <span className="text-base shrink-0">💡</span>
           <div>
             <span className="font-semibold text-white dark:text-white">Pro Tip: </span>

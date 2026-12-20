@@ -26,12 +26,10 @@ export default function ChatSummaryModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fade-in"
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-fade-in"
       onClick={onClose}
     >
-      <div
-        className={`relative w-full max-w-[560px] max-h-[85vh] rounded-2xl flex flex-col shadow-2xl border overflow-hidden ${theme === "dark"
+      <div className={`relative w-full max-w-[560px] max-h-[85vh] rounded-2xl flex flex-col shadow-2xl border overflow-hidden ${theme === "dark"
           ? "bg-[#1f2c34] border-white/10 text-white"
           : "bg-white border-black/10 text-gray-900"
           }`}

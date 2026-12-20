@@ -195,12 +195,10 @@ const status = () => {
           : "bg-white border-gray-200 text-gray-900"
           }`}
       >
-        <header
-          className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 transition-colors duration-300 ${theme === "dark"
+        <header className={`h-[60px] px-4 flex items-center justify-between border-b shrink-0 transition-colors duration-300 ${theme === "dark"
             ? "bg-[#111b21] border-gray-700/50 text-white"
             : "bg-white border-gray-200 text-gray-900"
-            }`}
-        >
+            }`}>
           <h2 className="text-xl font-semibold">Status</h2>
           <div className="flex items-center gap-2">
             <button
@@ -230,15 +228,12 @@ const status = () => {
             </motion.div>
           )}
 
-          <section
-            className={`rounded-2xl border transition-all ${theme === "dark"
+          <section className={`rounded-2xl border transition-all ${theme === "dark"
               ? "bg-[#111b21] border-gray-700/40 hover:bg-white/5"
               : "bg-gray-50/80 border-gray-200/70 hover:bg-gray-100/70"
-              } p-3`}
-          >
+              } p-3`}>
             <div className="flex items-center gap-3">
-              <div
-                className="relative flex-shrink-0 cursor-pointer group"
+              <div className="relative flex-shrink-0 cursor-pointer group"
                 onClick={() =>
                   userStatuses
                     ? handleStatusPreview(userStatuses)
@@ -282,8 +277,7 @@ const status = () => {
                   My Status
                 </h4>
                 <p className={`text-xs mt-1 truncate ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-                  }`}
-                >
+                  }`}>
                   {userStatuses
                     ? `${userStatuses.statuses.length} updates • ${latestMyStatus
                       ? formatTimestamp(latestMyStatus.timeStamp)
@@ -299,8 +293,7 @@ const status = () => {
                   className="p-2 rounded-xl hover:bg-gray-500/10 active:bg-gray-500/20 transition-all cursor-pointer"
                   title="Options"
                 >
-                  <FaEllipsisH
-                    className={
+                  <FaEllipsisH className={
                       theme === "dark" ? "text-gray-400" : "text-gray-500"
                     }
                     size={14}
@@ -339,8 +332,7 @@ const status = () => {
           <div>
             <div className="flex items-center justify-between px-1 mb-2">
               <h3 className={`text-xs font-semibold uppercase tracking-wider ${theme === "dark" ? "text-gray-400" : "text-gray-500"
-                }`}
-              >
+                }`}>
                 Recent Updates
               </h3>
             </div>
@@ -356,8 +348,7 @@ const status = () => {
                 </p>
               </div>
             ) : otherStatuses.length > 0 ? (
-              <div className={`rounded-2xl overflow-hidden border divide-y transition-all ${theme === "dark" ? "bg-[#111b21] border-gray-700/40 divide-gray-700/40" : "bg-white border-gray-200 divide-gray-100"}`}
-              >
+              <div className={`rounded-2xl overflow-hidden border divide-y transition-all ${theme === "dark" ? "bg-[#111b21] border-gray-700/40 divide-gray-700/40" : "bg-white border-gray-200 divide-gray-100"}`}>
                 {otherStatuses.map((contact, index) => (
                   <div
                     key={contact.id}
@@ -437,8 +428,7 @@ const status = () => {
                       title="Remove media"
                       className="absolute top-4 right-4 z-10 bg-black/60 backdrop-blur-md p-2.5 rounded-full text-white hover:bg-red-500 transition-all duration-300 ease-out active:scale-90 cursor-pointer shadow-lg group"
                     >
-                      <RxCross2
-                        className="transition-transform duration-300 group-hover:rotate-90"
+                      <RxCross2 className="transition-transform duration-300 group-hover:rotate-90"
                         size={20}
                       />
                     </button>
@@ -462,12 +452,10 @@ const status = () => {
                       title="Upload photo or video"
                       className="flex-1 cursor-pointer group"
                     >
-                      <div
-                        className={`flex items-center justify-center gap-3 p-4 rounded-2xl border-2 transition-all duration-200 group-hover:scale-[1.02] group-active:scale-95 ${theme === "dark"
+                      <div className={`flex items-center justify-center gap-3 p-4 rounded-2xl border-2 transition-all duration-200 group-hover:scale-[1.02] group-active:scale-95 ${theme === "dark"
                           ? "border-white/10 hover:border-green-500/50 hover:bg-white/5"
                           : "border-gray-200 hover:border-green-500/50 hover:bg-gray-50"
-                          }`}
-                      >
+                          }`}>
                         <FaCamera className="text-green-500" size={20} />
                         <span className="font-bold text-sm uppercase tracking-wider">
                           Media

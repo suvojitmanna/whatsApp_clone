@@ -25,8 +25,7 @@ const ReportModal = ({
 
   const modalContent = (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
+      <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
         onMouseDown={(e) => {
           if (e.target === e.currentTarget) {
             e.stopPropagation();
@@ -53,19 +52,15 @@ const ReportModal = ({
               : "bg-white border-black/10 text-[#111b21]"
           }`}
         >
-          <h2
-            className={`text-center text-[22px] font-semibold leading-tight ${
+          <h2 className={`text-center text-[22px] font-semibold leading-tight ${
               isDark ? "text-white" : "text-gray-900"
-            }`}
-          >
+            }`}>
             Report to WhatsApp
           </h2>
 
-          <p
-            className={`text-[13.5px] leading-relaxed mt-4.5 ${
+          <p className={`text-[13.5px] leading-relaxed mt-4.5 ${
               isDark ? "text-[#8696a0]" : "text-gray-600"
-            }`}
-          >
+            }`}>
             The last 5 messages in this chat will be sent to WhatsApp. This person
             won't know you reported or blocked them.{" "}
             <span
@@ -80,11 +75,9 @@ const ReportModal = ({
             </span>
           </p>
 
-          <p
-            className={`text-[13.5px] leading-relaxed mt-3.5 mb-7 ${
+          <p className={`text-[13.5px] leading-relaxed mt-3.5 mb-7 ${
               isDark ? "text-[#8696a0]" : "text-gray-600"
-            }`}
-          >
+            }`}>
             If you report and block, this person won't be able to message or call you.
           </p>
 

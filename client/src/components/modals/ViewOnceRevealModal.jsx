@@ -63,8 +63,7 @@ export const ViewOnceRevealModal = ({
 
   return (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[999999] flex flex-col items-center justify-between bg-black/95 backdrop-blur-md select-none p-4 sm:p-6"
+      <div className="fixed inset-0 z-[999999] flex flex-col items-center justify-between bg-black/95 backdrop-blur-md select-none p-4 sm:p-6"
         onContextMenu={(e) => e.preventDefault()}
         onCopy={(e) => e.preventDefault()}
       >

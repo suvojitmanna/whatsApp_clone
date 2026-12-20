@@ -104,8 +104,7 @@ const MediaMenu = ({
 
   const menuContent = (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[9999] select-none"
+      <div className="fixed inset-0 z-[9999] select-none"
         onClick={(e) => {
           e.stopPropagation();
           onClose?.();
@@ -139,10 +138,8 @@ const MediaMenu = ({
               : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
               }`}
           >
-            <span
-              className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                }`}
-            >
+            <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                }`}>
               <SelectCheckboxIcon />
             </span>
             <span className="leading-tight">Select</span>
@@ -164,19 +161,15 @@ const MediaMenu = ({
                   : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
                   }`}
               >
-                <span
-                  className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                    }`}
-                >
+                <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                    }`}>
                   <FiExternalLink size={18} />
                 </span>
                 <span className="leading-tight">Open link in a new tab</span>
               </button>
 
-              <div
-                className={`my-1 border-t ${isDark ? "border-[#374248]/70" : "border-gray-200"
-                  }`}
-              />
+              <div className={`my-1 border-t ${isDark ? "border-[#374248]/70" : "border-gray-200"
+                  }`} />
             </>
           )}
 
@@ -188,10 +181,8 @@ const MediaMenu = ({
               : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
               }`}
           >
-            <span
-              className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                }`}
-            >
+            <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                }`}>
               <GoToMessageIcon />
             </span>
             <span className="leading-tight">Go to message</span>
@@ -205,10 +196,8 @@ const MediaMenu = ({
               : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
               }`}
           >
-            <span
-              className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                }`}
-            >
+            <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                }`}>
               <ReplyArrowIcon />
             </span>
             <span className="leading-tight">Reply</span>
@@ -223,10 +212,8 @@ const MediaMenu = ({
                 : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
                 }`}
             >
-              <span
-                className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                  }`}
-              >
+              <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                  }`}>
                 <ReplyPrivatelyIcon />
               </span>
               <span className="leading-tight">Reply privately</span>
@@ -242,10 +229,8 @@ const MediaMenu = ({
                 : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
                 }`}
             >
-              <span
-                className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                  }`}
-              >
+              <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                  }`}>
                 <DownloadIcon />
               </span>
               <span className="leading-tight">Download</span>
@@ -260,10 +245,8 @@ const MediaMenu = ({
               : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
               }`}
           >
-            <span
-              className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                }`}
-            >
+            <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                }`}>
               <CopyIcon />
             </span>
             <span className="leading-tight">{isLinkItem ? "Copy link" : "Copy"}</span>
@@ -277,10 +260,8 @@ const MediaMenu = ({
               : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
               }`}
           >
-            <span
-              className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
-                }`}
-            >
+            <span className={`shrink-0 transition-colors ${isDark ? "text-[#8696a0] group-hover:text-white" : "text-[#54656f] group-hover:text-[#111b21]"
+                }`}>
               <ForwardDoubleArrowIcon />
             </span>
             <span className="leading-tight">Forward</span>
@@ -294,14 +275,12 @@ const MediaMenu = ({
               : "hover:bg-[#f0f2f5] active:bg-[#e8ebee]"
               }`}
           >
-            <span
-              className={`shrink-0 transition-colors ${isStarred
+            <span className={`shrink-0 transition-colors ${isStarred
                 ? "text-amber-400"
                 : isDark
                   ? "text-[#8696a0] group-hover:text-white"
                   : "text-[#54656f] group-hover:text-[#111b21]"
-                }`}
-            >
+                }`}>
               <StarIcon filled={isStarred} />
             </span>
             <span className="leading-tight">
@@ -309,10 +288,8 @@ const MediaMenu = ({
             </span>
           </button>
 
-          <div
-            className={`my-1 border-t ${isDark ? "border-[#374248]/70" : "border-gray-200"
-              }`}
-          />
+          <div className={`my-1 border-t ${isDark ? "border-[#374248]/70" : "border-gray-200"
+              }`} />
 
           <button
             type="button"

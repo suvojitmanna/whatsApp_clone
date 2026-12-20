@@ -83,12 +83,10 @@ export const GroupSystemNotice = ({
 
   return (
     <div className="flex justify-center my-2 select-none px-4">
-      <div
-        className={`max-w-[520px] px-3.5 py-1.5 rounded-lg text-xs font-normal leading-[18px] shadow-sm text-center inline-flex items-center justify-center gap-1.5 transition-colors border select-none ${theme === "dark"
+      <div className={`max-w-[520px] px-3.5 py-1.5 rounded-lg text-xs font-normal leading-[18px] shadow-sm text-center inline-flex items-center justify-center gap-1.5 transition-colors border select-none ${theme === "dark"
           ? "bg-[#182229] border-[#222d34]/60 text-[#8696a0]"
           : "bg-white border-black/5 text-[#54656f]"
-          }`}
-      >
+          }`}>
         <span>{text}</span>
       </div>
     </div>

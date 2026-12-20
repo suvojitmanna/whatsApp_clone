@@ -37,8 +37,7 @@ const BlockModal = ({
 
   const modalContent = (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
+      <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
         onMouseDown={(e) => {
           if (e.target === e.currentTarget) {
             e.stopPropagation();
@@ -65,19 +64,15 @@ const BlockModal = ({
               : "bg-white border-black/10 text-[#111b21]"
           }`}
         >
-          <h2
-            className={`text-center text-[21px] sm:text-[22px] font-semibold leading-snug mb-3.5 break-words ${
+          <h2 className={`text-center text-[21px] sm:text-[22px] font-semibold leading-snug mb-3.5 break-words ${
               isDark ? "text-white" : "text-gray-900"
-            }`}
-          >
+            }`}>
             Block {contactName}?
           </h2>
 
-          <p
-            className={`text-left text-[14px] leading-relaxed mb-6 ${
+          <p className={`text-left text-[14px] leading-relaxed mb-6 ${
               isDark ? "text-[#8696a0]" : "text-gray-600"
-            }`}
-          >
+            }`}>
             This person won't be able to message or call you. They won't know
             you blocked or reported them.
           </p>
@@ -101,33 +96,27 @@ const BlockModal = ({
             }}
             className="flex items-start gap-3.5 mb-7 cursor-pointer select-none group"
           >
-            <div
-              className={`w-5 h-5 rounded-[4px] border mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
+            <div className={`w-5 h-5 rounded-[4px] border mt-0.5 flex items-center justify-center shrink-0 transition-colors ${
                 reportToWhatsApp
                   ? "bg-[#00a884] border-[#00a884] text-white"
                   : isDark
                     ? "border-[#8696a0]/60 group-hover:border-[#8696a0] bg-transparent"
                     : "border-gray-400 group-hover:border-gray-600 bg-transparent"
-              }`}
-            >
+              }`}>
               {reportToWhatsApp && (
                 <CheckmarkIcon className="w-3.5 h-3.5 fill-current stroke-current" />
               )}
             </div>
 
             <div className="flex-1 text-[13.5px] leading-snug">
-              <span
-                className={`font-semibold block mb-1 ${
+              <span className={`font-semibold block mb-1 ${
                   isDark ? "text-white" : "text-gray-900"
-                }`}
-              >
+                }`}>
                 Report to WhatsApp
               </span>
-              <span
-                className={`text-[13px] leading-normal ${
+              <span className={`text-[13px] leading-normal ${
                   isDark ? "text-[#8696a0]" : "text-gray-500"
-                }`}
-              >
+                }`}>
                 The last 5 messages from this user will be sent to WhatsApp.{" "}
                 <span
                   onMouseDown={(e) => e.stopPropagation()}

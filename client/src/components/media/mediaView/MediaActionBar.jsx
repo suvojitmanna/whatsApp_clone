@@ -25,10 +25,8 @@ export const MediaActionBar = ({
   return (
     <>
       {scope === "chat" && !isSelectMode && (
-        <div
-          className={`shrink-0 h-[52px] border-t px-4 flex items-center justify-center select-none ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
-            }`}
-        >
+        <div className={`shrink-0 h-[52px] border-t px-4 flex items-center justify-center select-none ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
+            }`}>
           <button
             type="button"
             onClick={() => {
@@ -93,12 +91,10 @@ export const MediaActionBar = ({
                 <span className="text-[14.5px] font-medium tracking-wide">
                   {selectedItems.length} selected
                 </span>
-                <span
-                  className={`text-[12px] px-2 py-0.5 rounded-full ${isDark
+                <span className={`text-[12px] px-2 py-0.5 rounded-full ${isDark
                     ? "bg-white/10 text-[#8696a0]"
                     : "bg-gray-100 text-gray-600"
-                    }`}
-                >
+                    }`}>
                   {selectedTotalSize}
                 </span>
               </div>

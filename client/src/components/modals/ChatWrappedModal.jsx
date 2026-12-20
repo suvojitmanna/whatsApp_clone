@@ -85,10 +85,8 @@ export const ChatWrappedModal = ({
           : "bg-gradient-to-br from-white via-emerald-50/20 to-zinc-50 border-black/10 text-gray-900"
           }`}
       >
-        <div
-          className={`flex items-center justify-between px-6 py-4 border-b shrink-0 ${isDark ? "border-white/10 bg-[#202c33]/40" : "border-black/5 bg-gray-50/70"
-            }`}
-        >
+        <div className={`flex items-center justify-between px-6 py-4 border-b shrink-0 ${isDark ? "border-white/10 bg-[#202c33]/40" : "border-black/5 bg-gray-50/70"
+            }`}>
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-md">
               <HiSparkles size={18} />
@@ -186,8 +184,7 @@ export const ChatWrappedModal = ({
                                 </span>
                               </div>
                               <div className="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-                                <div
-                                  className="h-full bg-emerald-500 rounded-full"
+                                <div className="h-full bg-emerald-500 rounded-full"
                                   style={{ width: `${pct}%` }}
                                 />
                               </div>

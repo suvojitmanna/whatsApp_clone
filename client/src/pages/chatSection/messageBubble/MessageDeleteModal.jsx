@@ -13,8 +13,7 @@ export const MessageDeleteModal = ({
 
   return createPortal(
     <AnimatePresence>
-      <div
-        className="fixed inset-0 z-[999999] flex items-center justify-center p-4"
+      <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4"
         onClick={(e) => {
           e.stopPropagation();
           setDeleteModal(null);
@@ -44,12 +43,10 @@ export const MessageDeleteModal = ({
             }`}
         >
           <div className="flex flex-col items-center text-center">
-            <div
-              className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${isDark
+            <div className={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl ${isDark
                 ? "bg-red-500/10 text-red-400 ring-1 ring-red-500/20"
                 : "bg-red-50 text-red-500 ring-1 ring-red-100"
-                }`}
-            >
+                }`}>
               <RiDeleteBin6Line size={26} />
             </div>
 
@@ -57,10 +54,8 @@ export const MessageDeleteModal = ({
               Delete message?
             </h3>
 
-            <p
-              className={`mt-1.5 text-xs leading-relaxed max-w-[240px] ${isDark ? "text-zinc-400" : "text-zinc-500"
-                }`}
-            >
+            <p className={`mt-1.5 text-xs leading-relaxed max-w-[240px] ${isDark ? "text-zinc-400" : "text-zinc-500"
+                }`}>
               Choose how you would like to delete this message.
             </p>
           </div>
@@ -142,10 +137,8 @@ export const MessageDeleteModal = ({
             </motion.button>
           </div>
 
-          <div
-            className={`mt-5 text-center text-[11px] ${isDark ? "text-zinc-600" : "text-zinc-400"
-              }`}
-          >
+          <div className={`mt-5 text-center text-[11px] ${isDark ? "text-zinc-600" : "text-zinc-400"
+              }`}>
             Deleted messages cannot be recovered
           </div>
         </motion.div>
