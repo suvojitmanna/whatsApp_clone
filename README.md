@@ -25,7 +25,7 @@
 
 ## 🌍 Live Demo & Repository
 
-- 🚀 **Live Application:** [https://whatsapp-gilt-alpha.vercel.app](https://whatsapp-gilt-alpha.vercel.app)
+- 🚀 **Live Application:** [https://whatsapp-gilt-alpha.vercel.app](https://whatsapp-clon.suvojitmanna.workers.dev).
 - 💻 **GitHub Repository:** [https://github.com/suvojitmanna/whatsApp_clone](https://github.com/suvojitmanna/whatsApp_clone)
 
 ---
