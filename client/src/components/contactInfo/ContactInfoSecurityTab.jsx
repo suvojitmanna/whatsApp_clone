@@ -104,7 +104,6 @@ const ContactInfoSecurityTab = ({
   const handleValidateScannedCode = useCallback(
     (scannedRaw) => {
       stopCamera();
-
       if (!scannedRaw || typeof scannedRaw !== "string" || !scannedRaw.trim()) {
         setScanStatus(null);
         setScanError({
@@ -114,9 +113,7 @@ const ContactInfoSecurityTab = ({
         });
         return;
       }
-
       let isMatch = false;
-
       try {
         const parsed = JSON.parse(scannedRaw);
         if (
@@ -533,8 +530,7 @@ const ContactInfoSecurityTab = ({
               )}
             </div>
 
-            <div
-              className={`absolute inset-0 rounded-full flex flex-col items-center justify-center transition-all duration-200 ${downloadSuccess
+            <div className={`absolute inset-0 rounded-full flex flex-col items-center justify-center transition-all duration-200 ${downloadSuccess
                 ? "bg-[#717d84]/95 opacity-100"
                 : "bg-[#7c878e]/90 opacity-0 group-hover:opacity-100 backdrop-blur-[1px]"
                 }`}
@@ -554,10 +550,7 @@ const ContactInfoSecurityTab = ({
           </div>
         </div>
 
-        <div
-          className={`flex flex-col items-center gap-1.5 font-mono text-[14px] sm:text-[15.5px] tracking-[0.16em] sm:tracking-[0.2em] select-all my-4 text-center ${isDark ? "text-gray-200" : "text-gray-800"
-            }`}
-        >
+        <div className={`flex flex-col items-center gap-1.5 font-mono text-[14px] sm:text-[15.5px] tracking-[0.16em] sm:tracking-[0.2em] select-all my-4 text-center ${isDark ? "text-gray-200" : "text-gray-800"}`}>
           <div>{safetyNumber.blocks.slice(0, 4).join("   ")}</div>
           <div>{safetyNumber.blocks.slice(4, 8).join("   ")}</div>
           <div>{safetyNumber.blocks.slice(8, 12).join("   ")}</div>

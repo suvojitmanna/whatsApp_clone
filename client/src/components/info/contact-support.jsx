@@ -42,11 +42,10 @@ const ContactSupport = () => {
       className={`min-h-screen flex flex-col font-sans transition-colors duration-200 select-none ${isDark ? "bg-[#0c1317] text-[#e9edef]" : "bg-[#f0f2f5] text-[#111b21]"
         }`}
     >
-      <div
-        className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${isDark
-            ? "bg-[#111b21]/95 border-white/10 text-white"
-            : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
-          }`}
+      <div className={`p-4 flex items-center justify-between border-b sticky top-0 z-20 backdrop-blur-md transition-colors ${isDark
+        ? "bg-[#111b21]/95 border-white/10 text-white"
+        : "bg-white/95 border-black/10 text-gray-900 shadow-xs"
+        }`}
       >
         <div className="flex items-center gap-3">
           <button
@@ -91,8 +90,7 @@ const ContactSupport = () => {
               Your issue has been received. Our team typically responds within a few hours.
             </p>
 
-            <div
-              className={`p-4 rounded-2xl mb-6 inline-flex items-center gap-2 text-xs font-mono font-bold ${isDark ? "bg-black/20 text-emerald-400" : "bg-emerald-50 text-emerald-700"
+            <div className={`p-4 rounded-2xl mb-6 inline-flex items-center gap-2 text-xs font-mono font-bold ${isDark ? "bg-black/20 text-emerald-400" : "bg-emerald-50 text-emerald-700"
                 }`}
             >
               <span>Ticket ID:</span>

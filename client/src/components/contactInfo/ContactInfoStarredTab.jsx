@@ -78,7 +78,9 @@ const ContactInfoStarredTab = ({
     setKeptMessagesMap(updated);
     try {
       localStorage.setItem("whatsapp_kept_messages", JSON.stringify(updated));
-    } catch { }
+    } catch (e){
+      console.log(e);
+     }
     toast.info("Message unkept");
   };
 
@@ -251,10 +253,7 @@ const ContactInfoStarredTab = ({
                     </button>
                   </div>
 
-                  <div
-                    className={`text-[13.5px] leading-relaxed break-words ${isDark ? "text-gray-200" : "text-gray-800"
-                      }`}
-                  >
+                  <div className={`text-[13.5px] leading-relaxed break-words ${isDark ? "text-gray-200" : "text-gray-800"}`}>
                     {msg.content || <span className="text-xs italic text-[#8696a0]">[Media / Attachment]</span>}
                   </div>
                 </div>

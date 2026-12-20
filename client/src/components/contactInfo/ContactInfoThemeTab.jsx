@@ -144,8 +144,7 @@ const ContactInfoThemeTab = ({
                     }}
                   >
                     {!themeItem.imageUrl && themeItem.hasDoodles && doodlesEnabled && (
-                      <div
-                        className="absolute inset-0 opacity-40 pointer-events-none"
+                      <div className="absolute inset-0 opacity-40 pointer-events-none"
                         style={{
                           backgroundImage:
                             "url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png')",
@@ -157,8 +156,7 @@ const ContactInfoThemeTab = ({
 
                     <div className="absolute top-2.5 left-2.5 w-10 h-3.5 rounded-[4.5px] bg-[#2a3942]/90 shadow-sm pointer-events-none" />
 
-                    <div
-                      className="absolute top-5.5 right-2.5 w-11 h-3.5 rounded-[4.5px] shadow-sm pointer-events-none"
+                    <div className="absolute top-5.5 right-2.5 w-11 h-3.5 rounded-[4.5px] shadow-sm pointer-events-none"
                       style={{ backgroundColor: isSelected ? activeBubbleColor : themeItem.bubbleColor }}
                     />
 
@@ -187,39 +185,32 @@ const ContactInfoThemeTab = ({
             className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${doodlesEnabled ? "bg-[#00a884]" : "bg-[#374248]"
               }`}
           >
-            <span
-              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${doodlesEnabled
-                ? "translate-x-5 bg-[#111b21]"
-                : "translate-x-0 bg-[#8696a0]"
-                }`}
+            <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${doodlesEnabled
+              ? "translate-x-5 bg-[#111b21]"
+              : "translate-x-0 bg-[#8696a0]"
+              }`}
             />
           </button>
         </div>
         <div className="px-5 pt-3.5">
           <h4 className="text-[14.5px] font-semibold text-white mb-2">Customize</h4>
-          <div
-            className="flex items-center justify-between py-2.5 px-1 hover:bg-white/5 rounded-xl cursor-pointer transition-colors group select-none"
-            onClick={() => setContactInfoTab("chatBubble")}
-          >
+          <div className="flex items-center justify-between py-2.5 px-1 hover:bg-white/5 rounded-xl cursor-pointer transition-colors group select-none" onClick={() => setContactInfoTab("chatBubble")}>
             <div className="flex items-center gap-3.5">
               <MdOutlineChatBubbleOutline size={20} className="text-[#8696a0] group-hover:text-white transition-colors" />
               <span className="text-[15px] font-normal text-white">Chat bubble</span>
             </div>
-            <div
-              className="w-6 h-6 rounded-full border border-white/20 shadow-sm"
+            <div className="w-6 h-6 rounded-full border border-white/20 shadow-sm"
               style={{ backgroundColor: activeBubbleColor }}
             />
           </div>
-          <div
-            className="flex items-center justify-between py-2.5 px-1 hover:bg-white/5 rounded-xl cursor-pointer transition-colors group select-none mt-1"
+          <div className="flex items-center justify-between py-2.5 px-1 hover:bg-white/5 rounded-xl cursor-pointer transition-colors group select-none mt-1"
             onClick={() => setContactInfoTab("wallpaper")}
           >
             <div className="flex items-center gap-3.5">
               <MdOutlineWallpaper size={20} className="text-[#8696a0] group-hover:text-white transition-colors" />
               <span className="text-[15px] font-normal text-white">Wallpaper</span>
             </div>
-            <div
-              className="w-8 h-6 rounded-md border border-white/20 overflow-hidden relative shadow-sm"
+            <div className="w-8 h-6 rounded-md border border-white/20 overflow-hidden relative shadow-sm"
               style={{
                 background: activeChatTheme.imageUrl
                   ? `url('${activeChatTheme.thumbnailUrl || activeChatTheme.imageUrl}') center/cover no-repeat`
@@ -320,8 +311,7 @@ const ContactInfoThemeTab = ({
                 }}
               >
                 <div className="absolute top-3 left-3 w-11 h-4 rounded-[5px] bg-[#2a3942]/90 shadow-sm pointer-events-none" />
-                <div
-                  className="absolute top-7.5 right-3 w-12 h-4 rounded-[5px] shadow-sm pointer-events-none"
+                <div className="absolute top-7.5 right-3 w-12 h-4 rounded-[5px] shadow-sm pointer-events-none"
                   style={{ backgroundColor: isSelected ? activeBubbleColor : themeItem.bubbleColor }}
                 />
                 {isSelected && (
@@ -463,11 +453,10 @@ const ContactInfoThemeTab = ({
             className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${doodlesEnabled ? "bg-[#00a884]" : "bg-[#374248]"
               }`}
           >
-            <span
-              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${doodlesEnabled
-                ? "translate-x-5 bg-[#111b21]"
-                : "translate-x-0 bg-[#8696a0]"
-                }`}
+            <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-200 ${doodlesEnabled
+              ? "translate-x-5 bg-[#111b21]"
+              : "translate-x-0 bg-[#8696a0]"
+              }`}
             />
           </button>
         </div>

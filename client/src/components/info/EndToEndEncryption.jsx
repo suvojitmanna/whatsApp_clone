@@ -114,8 +114,7 @@ export default function EndToEndEncryption({
                 }
             `}</style>
 
-            <div
-                className="fixed inset-0 z-[9999] flex items-center justify-center p-0 sm:p-5"
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-0 sm:p-5"
                 style={{ background: "#00000099" }}
                 onMouseDown={(e) => {
                     if (e.target === e.currentTarget) onClose?.();
@@ -152,8 +151,7 @@ export default function EndToEndEncryption({
                                 Your chats and calls are private
                             </h2>
 
-                            <p
-                                className="mt-3 text-center text-[16px] leading-[1.6]"
+                            <p className="mt-3 text-center text-[16px] leading-[1.6]"
                                 style={{ color: muted }}
                             >
                                 End-to-end encryption keeps your personal messages and
@@ -169,8 +167,7 @@ export default function EndToEndEncryption({
                                         className="enc-feature flex min-h-[43px] items-center gap-3.5 rounded-lg md:pt-5 pt-6 px-10.5"
                                         style={{ animationDelay: `${index * 80}ms` }}
                                     >
-                                        <Icon
-                                            className="shrink-0"
+                                        <Icon className="shrink-0"
                                             size={25}
                                             style={{ color: fg }}
                                         />

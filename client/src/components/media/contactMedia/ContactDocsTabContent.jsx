@@ -74,15 +74,14 @@ export const ContactDocsTabContent = ({
                 }`}
             >
               {!isSelected && (
-                <div
-                  className={`absolute top-2 right-2 z-20 flex items-center justify-center rounded-full p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
-                    ? isDark
-                      ? "opacity-100 bg-black/40 text-white shadow-md scale-105"
-                      : "opacity-100 bg-gray-200 text-gray-900 shadow-md scale-105"
-                    : isDark
-                      ? "opacity-0 group-hover:opacity-100 hover:bg-white/10 text-[#8696a0] hover:text-white"
-                      : "opacity-0 group-hover:opacity-100 hover:bg-gray-200 text-[#54656f] hover:text-[#111b21]"
-                    }`}
+                <div className={`absolute top-2 right-2 z-20 flex items-center justify-center rounded-full p-1 cursor-pointer transition-all ${(activeMenu?.item?.messageId || activeMenu?.item?._id) === itemId
+                  ? isDark
+                    ? "opacity-100 bg-black/40 text-white shadow-md scale-105"
+                    : "opacity-100 bg-gray-200 text-gray-900 shadow-md scale-105"
+                  : isDark
+                    ? "opacity-0 group-hover:opacity-100 hover:bg-white/10 text-[#8696a0] hover:text-white"
+                    : "opacity-0 group-hover:opacity-100 hover:bg-gray-200 text-[#54656f] hover:text-[#111b21]"
+                  }`}
                   onClick={(e) => {
                     e.stopPropagation();
                     const rect = e.currentTarget.getBoundingClientRect();
@@ -113,11 +112,10 @@ export const ContactDocsTabContent = ({
               )}
 
               {item.hasPreview ? (
-                <div
-                  className={`w-full h-24 rounded-lg mb-2 p-2.5 flex flex-col justify-between border ${isDark
-                    ? "bg-[#182229] border-white/5"
-                    : "bg-gray-50 border-gray-200"
-                    }`}
+                <div className={`w-full h-24 rounded-lg mb-2 p-2.5 flex flex-col justify-between border ${isDark
+                  ? "bg-[#182229] border-white/5"
+                  : "bg-gray-50 border-gray-200"
+                  }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[9px] font-bold tracking-wider uppercase text-red-500">
@@ -127,9 +125,8 @@ export const ContactDocsTabContent = ({
                       {item.pageCount || 1} of {item.pageCount || 1}
                     </span>
                   </div>
-                  <div
-                    className={`w-5 h-5 mx-auto my-0.5 rounded-full border flex items-center justify-center text-[7px] font-serif font-bold ${isDark ? "border-white/20 text-[#8696a0]" : "border-gray-400 text-gray-500"
-                      }`}
+                  <div className={`w-5 h-5 mx-auto my-0.5 rounded-full border flex items-center justify-center text-[7px] font-serif font-bold ${isDark ? "border-white/20 text-[#8696a0]" : "border-gray-400 text-gray-500"
+                    }`}
                   >
                     ★
                   </div>
@@ -144,36 +141,32 @@ export const ContactDocsTabContent = ({
 
               <div className="flex items-center gap-3">
                 {isSelected ? (
-                  <div
-                    className="cursor-pointer shrink-0"
+                  <div className="cursor-pointer shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleSelectItem(item);
                     }}
                   >
-                    <div
-                      className={`w-[18px] h-[18px] rounded-[3px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
-                        } flex items-center justify-center shadow-sm`}
+                    <div className={`w-[18px] h-[18px] rounded-[3px] ${isDark ? "bg-white text-black" : "bg-[#111b21] text-white"
+                      } flex items-center justify-center shadow-sm`}
                     >
                       <FaCheck size={10} className="stroke-[2]" />
                     </div>
                   </div>
                 ) : (
-                  <div
-                    className={`cursor-pointer shrink-0 transition-opacity duration-150 ${selectedItems.length > 0
-                      ? "opacity-100"
-                      : "opacity-0 group-hover:opacity-100"
-                      }`}
+                  <div className={`cursor-pointer shrink-0 transition-opacity duration-150 ${selectedItems.length > 0
+                    ? "opacity-100"
+                    : "opacity-0 group-hover:opacity-100"
+                    }`}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleSelectItem(item);
                     }}
                   >
-                    <div
-                      className={`w-[18px] h-[18px] rounded-[3px] border-[1.8px] ${isDark
-                        ? "border-[#8696a0]/70 bg-black/20 group-hover:border-white hover:border-white"
-                        : "border-gray-400 bg-white group-hover:border-gray-600 hover:border-gray-600"
-                        } transition-colors`}
+                    <div className={`w-[18px] h-[18px] rounded-[3px] border-[1.8px] ${isDark
+                      ? "border-[#8696a0]/70 bg-black/20 group-hover:border-white hover:border-white"
+                      : "border-gray-400 bg-white group-hover:border-gray-600 hover:border-gray-600"
+                      } transition-colors`}
                     />
                   </div>
                 )}
@@ -186,9 +179,8 @@ export const ContactDocsTabContent = ({
                 </div>
 
                 <div className="flex flex-col min-w-0 flex-1">
-                  <span
-                    className={`text-[14px] font-medium truncate leading-snug ${isDark ? "text-white" : "text-gray-900"
-                      }`}
+                  <span className={`text-[14px] font-medium truncate leading-snug ${isDark ? "text-white" : "text-gray-900"
+                    }`}
                   >
                     {docName}
                   </span>
@@ -215,9 +207,8 @@ export const ContactDocsTabContent = ({
               </div>
             </div>
             {index < items.length - 1 && (
-              <div
-                className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
-                  } my-2.5 mx-1`}
+              <div className={`border-b ${isDark ? "border-[#222d34]" : "border-gray-200"
+                } my-2.5 mx-1`}
               />
             )}
           </React.Fragment>

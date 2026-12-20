@@ -33,8 +33,7 @@ export const ContactMediaTopBar = ({
         >
           <RxCross2 size={20} />
         </button>
-        <span
-          className={`text-[15px] font-medium tracking-normal ${isDark ? "text-[#e9edef]" : "text-gray-900"
+        <span className={`text-[15px] font-medium tracking-normal ${isDark ? "text-[#e9edef]" : "text-gray-900"
             }`}
         >
           {selectedItems.length} selected
@@ -106,8 +105,7 @@ export const ContactMediaBottomBar = ({
   openMediaModal,
 }) => {
   return (
-    <div
-      className={`shrink-0 h-[52px] border-t px-4 flex items-center justify-center select-none ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
+    <div className={`shrink-0 h-[52px] border-t px-4 flex items-center justify-center select-none ${isDark ? "bg-[#111b21] border-[#222d34]" : "bg-white border-gray-200"
         } `}
     >
       <button
@@ -173,8 +171,7 @@ export const ContactMediaDeleteModal = ({
           }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3
-          className={`text-[17px] font-semibold mb-2 ${isDark ? "text-white" : "text-gray-900"
+        <h3 className={`text-[17px] font-semibold mb-2 ${isDark ? "text-white" : "text-gray-900"
             }`}
         >
           Delete {selectedCount} message{selectedCount > 1 ? "s" : ""}?
