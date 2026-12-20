@@ -1,4 +1,3 @@
-import React from "react";
 import useThemeStore from "../../store/themeStore";
 import { StatusRingPlaceholderIcon } from "../common/Icons";
 

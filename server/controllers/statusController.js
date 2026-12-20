@@ -3,7 +3,6 @@ import {
   deleteFileFromCloudinary,
 } from "../config/cloudinary.js";
 import response from "../utils/responseHandeler.js";
-import Message from "../models/message.js";
 import Status from "../models/status.js";
 
 export const createStatus = async (req, res) => {
@@ -73,7 +72,6 @@ export const createStatus = async (req, res) => {
 
 export const getStatuses = async (req, res) => {
   try {
-    const userId = req.user.userId;
     const statuses = await Status.find({
       expireAt: { $gt: new Date() },
     })

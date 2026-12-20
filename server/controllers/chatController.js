@@ -524,7 +524,7 @@ export const sendMessage = async (req, res) => {
       if (typeof req.body.replyMessage === "string") {
         try {
           parsedReply = JSON.parse(req.body.replyMessage);
-        } catch (e) {
+        } catch {
           parsedReply = null;
         }
       } else {
@@ -1588,7 +1588,7 @@ export const editMessage = async (req, res) => {
       if (typeof parsedEvent === "string") {
         try {
           parsedEvent = JSON.parse(parsedEvent);
-        } catch (e) {}
+        } catch {}
       }
       if (parsedEvent) {
         message.eventData = {
@@ -2298,7 +2298,7 @@ export const getChatMedia = async (req, res) => {
             let domain = "";
             try {
               domain = new URL(cleanUrl).hostname;
-            } catch (e) {
+            } catch {
               domain = cleanUrl;
             }
             linksList.push({
@@ -2519,7 +2519,7 @@ export const createGroup = async (req, res) => {
     if (typeof participants === "string") {
       try {
         parsedParticipants = JSON.parse(participants);
-      } catch (e) {
+      } catch {
         parsedParticipants = participants
           .split(",")
           .map((s) => s.trim())
@@ -2553,7 +2553,7 @@ export const createGroup = async (req, res) => {
           typeof groupPermissions === "string"
             ? JSON.parse(groupPermissions)
             : groupPermissions;
-      } catch (e) {}
+      } catch {}
     }
 
     const conversation = new Conversation({
@@ -2701,7 +2701,7 @@ export const updateGroup = async (req, res) => {
     if (typeof groupPermissions === "string") {
       try {
         groupPermissions = JSON.parse(groupPermissions);
-      } catch (e) {}
+      } catch {}
     }
 
     if (groupPermissions && typeof groupPermissions === "object") {

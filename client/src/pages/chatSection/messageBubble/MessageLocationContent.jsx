@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   MdLocationOn,
   MdDirections,
@@ -21,7 +21,7 @@ export const MessageLocationContent = ({
   if (typeof loc === "string") {
     try {
       loc = JSON.parse(loc);
-    } catch (e) {
+    } catch {
       loc = null;
     }
   }

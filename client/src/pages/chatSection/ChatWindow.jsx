@@ -113,10 +113,8 @@ const ChatWindow = ({ selectedContact, setSelectedContact, onStatusClick }) => {
   const [showBlockModal, setShowBlockModal] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
   const [showGroupCallModal, setShowGroupCallModal] = useState(false);
-  const [groupCallModalType, setGroupCallModalType] = useState("audio");
+  const [groupCallModalType] = useState("audio");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [showBlockedMenu, setShowBlockedMenu] = useState(false);
-  const blockedMenuRef = useRef(null);
   const headerMenuBtnRef = useRef(null);
   const messageInputRef = useRef(null);
 
@@ -945,7 +943,7 @@ const ChatWindow = ({ selectedContact, setSelectedContact, onStatusClick }) => {
         } else {
           window.open(url, "_blank");
         }
-      } catch (e) {
+      } catch {
         window.open(msg.imageOrVideoUrl, "_blank");
       }
     }
@@ -960,7 +958,7 @@ const ChatWindow = ({ selectedContact, setSelectedContact, onStatusClick }) => {
         `Deleted ${selectedMsgsList.length} message${selectedMsgsList.length > 1 ? "s" : ""
         }`
       );
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete some messages");
     } finally {
       setShowDeleteSelectedModal(false);
@@ -1018,7 +1016,7 @@ const ChatWindow = ({ selectedContact, setSelectedContact, onStatusClick }) => {
             setDecryptedPinnedText(getPinnedPreviewText(msg));
           }
         }
-      } catch (err) {
+      } catch {
         if (isMounted) setDecryptedPinnedText(getPinnedPreviewText(msg));
       }
     };
@@ -1092,7 +1090,6 @@ const ChatWindow = ({ selectedContact, setSelectedContact, onStatusClick }) => {
   }, []);
 
   useOutsideClick(pinnedMenuRef, () => setShowPinnedMenu(false));
-  useOutsideClick(blockedMenuRef, () => setShowBlockedMenu(false));
 
   useEffect(() => {
     useChatStore.getState().initSocketListener();
@@ -1271,27 +1268,6 @@ const ChatWindow = ({ selectedContact, setSelectedContact, onStatusClick }) => {
       isProgrammaticScrollRef.current = false;
     }, 100);
     return timer;
-  };
-
-  const scrollToBottom = (behavior = "auto") => {
-    isShowingLastMessageRef.current = true;
-    hasUserScrolledSinceSwitchRef.current = true;
-    isUserInteractingRef.current = false;
-    scrollToLastMessage(behavior);
-    const el = messagesContainerRef.current;
-    if (el) {
-      const bottomPos = {
-        isAtBottom: true,
-        scrollTop: el.scrollHeight,
-        scrollHeight: el.scrollHeight,
-        clientHeight: el.clientHeight,
-        anchorMsgId: null,
-        anchorOffset: 0,
-      };
-      currentChatScrollRef.current = bottomPos;
-      const { contactId, convId, targetId } = getChatKeys(selectedContact);
-      commitScrollPosition(contactId, convId, bottomPos, targetId);
-    }
   };
 
   const handleMessageScroll = () => {

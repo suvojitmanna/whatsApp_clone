@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { MdLock, MdLockOpen } from "react-icons/md";
 import { HiSparkles } from "react-icons/hi2";
 

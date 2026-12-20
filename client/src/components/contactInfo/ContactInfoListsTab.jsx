@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaHeart, FaCheck } from "react-icons/fa";
 import { MdList } from "react-icons/md";
@@ -163,8 +163,7 @@ const ContactInfoListsTab = ({
                 }`}
             >
               <div className="flex items-center gap-3">
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center ${listName === "Favorites"
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${listName === "Favorites"
                     ? "bg-rose-500/10 text-rose-400"
                     : "bg-emerald-500/10 text-emerald-400"
                     }`}

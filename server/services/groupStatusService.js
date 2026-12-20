@@ -117,7 +117,7 @@ async function processGroupMessageReceipt(
             };
           }
         }
-      } catch (err) {
+      } catch {
       }
 
       const receiptPayload = {

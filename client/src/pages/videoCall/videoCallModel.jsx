@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import useVideoCallStore from "../../store/videoCallStore";
 import useUserStore from "../../store/useUserStore";
-import useThemeStore from "../../store/themeStore";
 import useCallStore from "../../store/useCallStore";
 import { useChatStore } from "../../store/chatStore";
 import useLayoutStore from "../../store/layoutStore";
@@ -217,7 +216,7 @@ const VideoCallModel = ({ socket }) => {
       console.error("Screen share toggle error:", err);
     }
   };
-  const createPeerConnection = (stream, role) => {
+  const createPeerConnection = (stream) => {
     const pc = new RTCPeerConnection(rtcConfiguration);
 
     if (stream) {
@@ -364,7 +363,7 @@ const VideoCallModel = ({ socket }) => {
     try {
       setCallStatus("connecting");
       const stream = await InitializeMedia(callType === "video");
-      const pc = createPeerConnection(stream, "CALLER");
+      const pc = createPeerConnection(stream);
 
       const offer = await pc.createOffer({
         offerToReceiveAudio: true,
@@ -396,7 +395,7 @@ const VideoCallModel = ({ socket }) => {
       const stream = await InitializeMedia(callType === "video");
       setLocalStream(stream);
       if (!incomingCall?.isGroup) {
-        createPeerConnection(stream, "RECEIVER");
+        createPeerConnection(stream);
       }
 
       socket.emit("accept_call", {
@@ -611,7 +610,7 @@ const VideoCallModel = ({ socket }) => {
           s.replaceTrack(null);
         });
         peerConnection.close();
-      } catch (e) { }
+      } catch { }
     }
     peerConnectionsRef.current.forEach((pc) => {
       try {
@@ -620,7 +619,7 @@ const VideoCallModel = ({ socket }) => {
           s.replaceTrack(null);
         });
         pc.close();
-      } catch (e) { }
+      } catch { }
     });
     peerConnectionsRef.current.clear();
     queuedCandidatesRef.current.clear();
@@ -683,7 +682,7 @@ const VideoCallModel = ({ socket }) => {
   useEffect(() => {
     if (!socket) return;
 
-    const handleCallAccepted = ({ receiverName, receiverId, isGroup, groupId }) => {
+    const handleCallAccepted = ({ receiverName, receiverId, isGroup }) => {
       callAcceptedRef.current = true;
       if (!callStartTimeRef.current) {
         callStartTimeRef.current = Date.now();
@@ -756,7 +755,7 @@ const VideoCallModel = ({ socket }) => {
       if (pc) {
         try {
           pc.close();
-        } catch (e) { }
+        } catch { }
         peerConnectionsRef.current.delete(strId);
       }
       removeRemoteStreamForUser(strId);

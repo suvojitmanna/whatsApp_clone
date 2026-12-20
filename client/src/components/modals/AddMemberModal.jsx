@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useMemo } from "react";
+import { motion } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { FiSearch, FiCheck } from "react-icons/fi";
 import { toast } from "react-toastify";
@@ -32,7 +32,6 @@ const AddMemberModal = ({
   onOpenPermissions,
   groupParticipants = [],
   convId,
-  theme = "dark",
 }) => {
   const { user: currentUser } = useUserStore();
   const storeUsers = useChatStore((state) => state.users) || [];

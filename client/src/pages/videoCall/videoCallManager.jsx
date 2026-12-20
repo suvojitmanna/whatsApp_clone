@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { toast } from "react-toastify";
 import useVideoCallStore from "../../store/videoCallStore";
 import useUserStore from "../../store/useUserStore";
@@ -94,12 +94,6 @@ const VideoCallManager = () => {
     };
 
     const handleGroupCallJoined = ({
-      callId,
-      groupId,
-      groupName,
-      groupAvatar,
-      callType,
-      callerId,
       existingParticipants,
       joinedParticipants,
     }) => {

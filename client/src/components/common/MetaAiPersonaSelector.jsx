@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaCaretDown, FaCheck } from "react-icons/fa";
 import { toast } from "react-toastify";
 
@@ -102,8 +102,8 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={`group relative flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all duration-200 cursor-pointer shadow-2xs hover:shadow-md hover:scale-105 active:scale-95 ${theme === "dark"
-            ? "bg-[#182229]/90 hover:bg-[#202c33] text-gray-100 border-white/10 hover:border-cyan-500/40"
-            : "bg-white/95 hover:bg-gray-50 text-gray-800 border-black/10 hover:border-cyan-600/40"
+          ? "bg-[#182229]/90 hover:bg-[#202c33] text-gray-100 border-white/10 hover:border-cyan-500/40"
+          : "bg-white/95 hover:bg-gray-50 text-gray-800 border-black/10 hover:border-cyan-600/40"
           } backdrop-blur-xs`}
         title={`Current Persona: ${current.name} (${current.shortName}). Click to switch.`}
       >
@@ -113,8 +113,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
         <span className="font-semibold text-[11.5px] tracking-tight bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-200 bg-clip-text text-transparent">
           {current.shortName}
         </span>
-        <span
-          className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${current.color} shadow-xs shrink-0 animate-pulse`}
+        <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${current.color} shadow-xs shrink-0 animate-pulse`}
         />
         <FaCaretDown
           size={9}
@@ -124,10 +123,9 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
       </button>
 
       {isOpen && (
-        <div
-          className={`absolute left-0 mt-2 w-72 rounded-2xl shadow-2xl z-50 border overflow-hidden backdrop-blur-xl transition-all animate-in fade-in zoom-in-95 duration-150 ${theme === "dark"
-              ? "bg-[#1f2c34]/95 border-[#374248] text-white shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
-              : "bg-white/95 border-gray-200 text-gray-900 shadow-[0_12px_40px_rgba(0,0,0,0.15)]"
+        <div className={`absolute left-0 mt-2 w-72 rounded-2xl shadow-2xl z-50 border overflow-hidden backdrop-blur-xl transition-all animate-in fade-in zoom-in-95 duration-150 ${theme === "dark"
+            ? "bg-[#1f2c34]/95 border-[#374248] text-white shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
+            : "bg-white/95 border-gray-200 text-gray-900 shadow-[0_12px_40px_rgba(0,0,0,0.15)]"
             }`}
         >
           <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500" />
@@ -153,18 +151,17 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
                   type="button"
                   onClick={() => handleSelect(p.id)}
                   className={`w-full group flex items-start gap-2.5 p-2 rounded-xl text-left transition-all duration-150 cursor-pointer ${isChosen
-                      ? theme === "dark"
-                        ? "bg-white/10 shadow-xs border border-white/10"
-                        : "bg-cyan-500/10 shadow-xs border border-cyan-500/20"
-                      : theme === "dark"
-                        ? "hover:bg-white/5 hover:border-white/5 border border-transparent"
-                        : "hover:bg-gray-100/70 hover:border-gray-200 border border-transparent"
+                    ? theme === "dark"
+                      ? "bg-white/10 shadow-xs border border-white/10"
+                      : "bg-cyan-500/10 shadow-xs border border-cyan-500/20"
+                    : theme === "dark"
+                      ? "hover:bg-white/5 hover:border-white/5 border border-transparent"
+                      : "hover:bg-gray-100/70 hover:border-gray-200 border border-transparent"
                     }`}
                 >
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0 transition-transform duration-200 group-hover:scale-110 shadow-xs ${isChosen
-                        ? `bg-gradient-to-br ${p.color} text-white shadow-md`
-                        : `${p.bgAlpha} ${p.borderAlpha} border`
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0 transition-transform duration-200 group-hover:scale-110 shadow-xs ${isChosen
+                      ? `bg-gradient-to-br ${p.color} text-white shadow-md`
+                      : `${p.bgAlpha} ${p.borderAlpha} border`
                       }`}
                   >
                     <span>{p.icon}</span>
@@ -172,14 +169,13 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
-                      <span
-                        className={`font-semibold text-xs transition-colors ${isChosen
-                            ? theme === "dark"
-                              ? "text-cyan-300"
-                              : "text-cyan-700 font-bold"
-                            : theme === "dark"
-                              ? "text-gray-200 group-hover:text-white"
-                              : "text-gray-800 group-hover:text-black"
+                      <span className={`font-semibold text-xs transition-colors ${isChosen
+                          ? theme === "dark"
+                            ? "text-cyan-300"
+                            : "text-cyan-700 font-bold"
+                          : theme === "dark"
+                            ? "text-gray-200 group-hover:text-white"
+                            : "text-gray-800 group-hover:text-black"
                           }`}
                       >
                         {p.name}
@@ -189,8 +185,7 @@ export default function MetaAiPersonaSelector({ theme = "dark", onChange }) {
                           <FaCheck size={9} />
                         </div>
                       ) : (
-                        <span
-                          className={`text-[9.5px] px-1.5 py-0.2 rounded font-mono font-medium ${p.bgAlpha} ${p.textColor}`}
+                        <span className={`text-[9.5px] px-1.5 py-0.2 rounded font-mono font-medium ${p.bgAlpha} ${p.textColor}`}
                         >
                           {p.tag}
                         </span>

@@ -1,4 +1,3 @@
-import React from "react";
 import { RiContactsFill } from "react-icons/ri";
 
 export const MessageContactContent = ({
@@ -7,7 +6,7 @@ export const MessageContactContent = ({
   renderTimestampAndStatus,
 }) => {
   const contactData = typeof message.contactData === "string"
-    ? (() => { try { return JSON.parse(message.contactData); } catch (e) { return {}; } })()
+    ? (() => { try { return JSON.parse(message.contactData); } catch { return {}; } })()
     : (message.contactData || {});
 
   const contactName = contactData?.name || (typeof message.content === "string" ? message.content.replace(/^Contact:\s*/, "") : "Contact");

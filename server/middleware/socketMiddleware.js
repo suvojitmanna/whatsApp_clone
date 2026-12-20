@@ -17,7 +17,7 @@ const socketMiddleware = (socket, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     socket.user = decoded;
     next();
-  } catch (error) {
+  } catch {
     return next(new Error("Invalid or expired token"));
   }
 };

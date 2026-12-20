@@ -1,4 +1,3 @@
-import React from "react";
 import { FaCheckDouble } from "react-icons/fa";
 import { FiCheck, FiChevronDown } from "react-icons/fi";
 import { MdAccessTime } from "react-icons/md";

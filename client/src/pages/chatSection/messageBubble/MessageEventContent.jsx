@@ -1,4 +1,3 @@
-import React from "react";
 import { MdEventNote, MdLocationOn } from "react-icons/md";
 import { RiContactsFill } from "react-icons/ri";
 import { formatEventSchedule } from "./helpers.js";

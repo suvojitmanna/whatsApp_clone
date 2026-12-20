@@ -1,19 +1,16 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   FaArrowLeft,
   FaEyeSlash,
-  FaUserLock,
   FaFileContract,
   FaChevronRight,
   FaLock,
-  FaFingerprint,
 } from "react-icons/fa";
-import { MdOutlineTimer, MdSecurity, MdBlock } from "react-icons/md";
+import { MdOutlineTimer, MdBlock } from "react-icons/md";
 import useThemeStore from "../../store/themeStore";
 import { useChatStore } from "../../store/chatStore";
-import { isChatLockConfigured, isBiometricEnabled } from "../../utils/chatLockUtil";
+import { isChatLockConfigured } from "../../utils/chatLockUtil";
 
 const Privacy = () => {
   const navigate = useNavigate();
@@ -22,7 +19,6 @@ const Privacy = () => {
 
   const { blockedContacts = [], lockedChatIds = [] } = useChatStore();
   const isLockActive = isChatLockConfigured();
-  const isBioActive = isBiometricEnabled();
 
   const privacySettings = [
     {

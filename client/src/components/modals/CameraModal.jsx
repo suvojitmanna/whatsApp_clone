@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { RxCross2 } from "react-icons/rx";
 import { FaCamera, FaSync } from "react-icons/fa";
 
@@ -58,7 +58,7 @@ const CameraModal = ({ onClose, onCapture, fullScreen = false }) => {
         streamRef.current.getTracks().forEach((track) => {
           try {
             track.stop();
-          } catch (e) {}
+          } catch {}
         });
         streamRef.current = null;
       }
@@ -126,7 +126,7 @@ const CameraModal = ({ onClose, onCapture, fullScreen = false }) => {
           stream.getTracks().forEach((track) => {
             try {
               track.stop();
-            } catch (e) {}
+            } catch {}
           });
         }
         return;
@@ -155,14 +155,14 @@ const CameraModal = ({ onClose, onCapture, fullScreen = false }) => {
         localStream.getTracks().forEach((track) => {
           try {
             track.stop();
-          } catch (e) {}
+          } catch {}
         });
       }
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((track) => {
           try {
             track.stop();
-          } catch (e) {}
+          } catch {}
         });
         streamRef.current = null;
       }

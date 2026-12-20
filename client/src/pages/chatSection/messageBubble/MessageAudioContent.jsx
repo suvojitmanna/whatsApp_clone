@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaHeadphones, FaCopy, FaCheck } from "react-icons/fa";
 import { toast } from "react-toastify";
 import axiosInstance from "../../../services/url.services";

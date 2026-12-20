@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -6,7 +6,6 @@ const PinDurationModal = ({
   isOpen,
   onClose,
   onPin,
-  message,
   theme = "dark",
 }) => {
   const [duration, setDuration] = useState("7 days");

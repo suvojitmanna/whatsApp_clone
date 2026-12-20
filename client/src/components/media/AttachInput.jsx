@@ -1,4 +1,3 @@
-import React from "react";
 import { FaFileAlt, FaHeadphones, FaVideo, FaEye, FaPlus } from "react-icons/fa";
 import { RxCross2 } from "react-icons/rx";
 

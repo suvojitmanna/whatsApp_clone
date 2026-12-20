@@ -10,7 +10,7 @@ const transport = nodemailer.createTransport({
   },
 });
 
-transport.verify((error, success) => {
+transport.verify((error) => {
   if (error) {
     console.error("❌ Gmail connection failed:", error.message);
   } else {

@@ -1,4 +1,4 @@
-import React, {
+import {
   useEffect,
   useState,
   useMemo,
@@ -110,7 +110,7 @@ const FileViewerModal = ({
   const [textOverlays, setTextOverlays] = useState([]);
   const [textInput, setTextInput] = useState("");
   const [textColor, setTextColor] = useState("#ffffff");
-  const [textSize, setTextSize] = useState("md");
+  const [textSize] = useState("md");
   const [textHasBg, setTextHasBg] = useState(true);
   const [emojiOverlays, setEmojiOverlays] = useState([]);
   const [undoStack, setUndoStack] = useState([]);

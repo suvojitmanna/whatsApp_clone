@@ -1,4 +1,3 @@
-import React from "react";
 import { FaFileAlt, FaEye, FaDownload } from "react-icons/fa";
 import { handleDownloadFile } from "./helpers.js";
 

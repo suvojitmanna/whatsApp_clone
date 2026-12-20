@@ -1,4 +1,3 @@
-import React from "react";
 import { isToday, isYesterday, format } from "date-fns";
 import { isValidate } from "./helpers";
 import { getPinActorAndLabel } from "../ChatList";

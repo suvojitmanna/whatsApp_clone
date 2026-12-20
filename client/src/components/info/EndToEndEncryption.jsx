@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
     MdClose,
@@ -24,7 +24,6 @@ export default function EndToEndEncryption({
     onClose,
 }) {
     const navigate = useNavigate();
-    const [showDetails, setShowDetails] = useState(false);
 
     useEffect(() => {
         const handleKeyDown = (e) => {
@@ -182,24 +181,6 @@ export default function EndToEndEncryption({
                                 ))}
                             </div>
                         </div>
-
-                        {showDetails && (
-                            <div
-                                className="mx-7 mb-4 rounded-xl border p-4 text-sm leading-6 sm:mx-9"
-                                style={{
-                                    borderColor: isDark ? "#ffffff1c" : "#00000018",
-                                    color: muted,
-                                }}
-                            >
-                                <h3 className="mb-2 font-semibold" style={{ color: fg }}>
-                                    How encryption works
-                                </h3>
-                                Your messages are encrypted on your device and decrypted
-                                on the recipient&apos;s device. A secure messaging system
-                                needs correct key management and secure device handling
-                                to protect your conversations.
-                            </div>
-                        )}
                     </div>
 
                     <div className="flex items-center justify-end gap-5 px-7 pb-8 sm:px-9 sm:pb-5 pt-10 ">

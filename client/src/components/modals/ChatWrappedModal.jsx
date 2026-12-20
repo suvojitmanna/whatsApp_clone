@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { HiSparkles, HiFire } from "react-icons/hi2";
@@ -32,7 +32,7 @@ export const ChatWrappedModal = ({
         if (isMounted) {
           setData(res.data?.data || null);
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
           toast.error("Could not generate chat analytics");
           onClose();

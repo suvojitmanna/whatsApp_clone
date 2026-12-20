@@ -5,7 +5,7 @@ import { generateAiImage, generateAiSticker } from "./imageGenService.js";
 import { callLlm, callFastLlm } from "./llmProvider.js";
 import { getSystemPromptWithTime } from "./config.js";
 
-export const PERSONA_PROMPTS = {
+const PERSONA_PROMPTS = {
   coder:
     "\nSpecial Persona: You are an elite Senior Software Architect. Prioritize clean, modern, bug-free production code with clear architecture.",
   tutor:

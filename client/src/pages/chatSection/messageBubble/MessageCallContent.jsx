@@ -1,4 +1,3 @@
-import React from "react";
 import { FaLock } from "react-icons/fa";
 import { MdLink, MdContentCopy, MdVideocam, MdCall } from "react-icons/md";
 import {
@@ -22,6 +21,7 @@ export const MessageCallLinkContent = ({
           try {
             return JSON.parse(message.callLinkData);
           } catch (e) {
+            console.log(e);
             return {};
           }
         })()
@@ -164,7 +164,7 @@ export const MessageCallHistoryContent = ({
       ? (() => {
           try {
             return JSON.parse(message.callData);
-          } catch (e) {
+          } catch {
             return {};
           }
         })()
@@ -244,13 +244,11 @@ export const MessageCallHistoryContent = ({
   };
 
   return (
-    <div
-      className="flex flex-col min-w-[210px] max-w-[280px] select-none py-0.5"
+    <div className="flex flex-col min-w-[210px] max-w-[280px] select-none py-0.5"
       onClick={handleCallBack}
     >
       <div className="flex items-center gap-3">
-        <div
-          className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
+        <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
             isMissed
               ? "bg-red-500/15 text-red-500"
               : isDark
@@ -270,15 +268,13 @@ export const MessageCallHistoryContent = ({
         </div>
 
         <div className="flex-1 min-w-0">
-          <p
-            className={`text-[14px] font-semibold truncate leading-tight ${
+          <p className={`text-[14px] font-semibold truncate leading-tight ${
               isMissed ? "text-red-500" : ""
             }`}
           >
             {title}
           </p>
-          <p
-            className={`text-[12px] opacity-70 truncate mt-0.5 ${
+          <p className={`text-[12px] opacity-70 truncate mt-0.5 ${
               isMissed ? "text-red-400" : ""
             }`}
           >

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiSparkles } from "react-icons/hi2";
 import { RxCross2 } from "react-icons/rx";
@@ -77,7 +77,7 @@ export const SmartRepliesBar = ({
         } else {
           setReplies([]);
         }
-      } catch (err) {
+      } catch {
         if (!isMounted) return;
         const lower = text.toLowerCase();
         let fallbacks = ["Sounds good! 👍", "Got it, thanks!", "Let's catch up soon"];

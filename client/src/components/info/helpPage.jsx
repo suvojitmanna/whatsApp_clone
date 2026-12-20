@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
 import Layout from "../layout/layout";
@@ -14,7 +14,6 @@ import {
   FaPhoneAlt,
   FaCloudUploadAlt,
   FaWhatsapp,
-  FaShieldAlt,
   FaMagic,
   FaRegClock,
   FaThumbsUp,
@@ -25,12 +24,10 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import {
-  MdTranslate,
   MdAutoAwesome,
   MdRecordVoiceOver,
   MdHelpOutline,
   MdArrowBack,
-  MdOutlineTimer,
 } from "react-icons/md";
 import { RxCross2 } from "react-icons/rx";
 import { toast } from "react-toastify";

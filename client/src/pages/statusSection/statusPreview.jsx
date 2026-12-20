@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from "react";
-import { animate, AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import formatTimestamp from "../../utils/formatTime";
 import {
   FaChevronDown,
@@ -21,7 +21,6 @@ import EmojiPicker from "emoji-picker-react";
 import { useChatStore } from "../../store/chatStore";
 import { FiHeart } from "react-icons/fi";
 import { BiSolidMessageRoundedDetail } from "react-icons/bi";
-import { useNavigate } from "react-router-dom";
 import useLayoutStore from "../../store/layoutStore";
 
 const StatusPreview = ({

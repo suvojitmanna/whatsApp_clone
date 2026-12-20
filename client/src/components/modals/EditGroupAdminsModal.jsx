@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { FiSearch, FiCheck } from "react-icons/fi";

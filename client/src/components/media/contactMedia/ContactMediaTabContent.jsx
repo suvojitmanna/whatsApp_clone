@@ -1,4 +1,3 @@
-import React from "react";
 import { FaCheck, FaPlay, FaStar } from "react-icons/fa";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 

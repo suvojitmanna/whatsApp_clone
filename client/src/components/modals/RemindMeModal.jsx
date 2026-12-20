@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MdOutlineAlarm, MdClose, MdAccessTime, MdToday, MdCheck } from "react-icons/md";
+import { MdOutlineAlarm, MdClose, MdCheck } from "react-icons/md";
 import { toast } from "react-toastify";
 import useThemeStore from "../../store/themeStore";
 import useReminderStore from "../../store/useReminderStore";

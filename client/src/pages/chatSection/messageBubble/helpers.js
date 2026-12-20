@@ -33,7 +33,7 @@ export const formatEventSchedule = (eventData) => {
       return `${dayStr}${timeStr}`;
     }
     return eventData.eventDate;
-  } catch (e) {
+  } catch {
     return eventData.eventDate;
   }
 };
@@ -93,7 +93,7 @@ export const handleDownloadFile = async (e, url, fileName, setDownloading) => {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-    } catch (fallbackErr) {
+    } catch {
       window.open(url, "_blank");
     }
   } finally {

@@ -157,7 +157,7 @@ const deleteFileFromCloudinary = async (fileInfo) => {
           );
           return { success: true, result: res, candidate };
         }
-      } catch (destroyErr) {}
+      } catch {}
     }
     console.warn(`[Cloudinary] Asset not found for deletion across candidate types: ${baseId || withExt}`,);
     return { success: false, notFound: true };
@@ -165,13 +165,6 @@ const deleteFileFromCloudinary = async (fileInfo) => {
     console.error("[Cloudinary] Error in deleteFileFromCloudinary:", err);
     return { success: false, error: err };
   }
-};
-
-const deleteMultipleFilesFromCloudinary = async (filesList) => {
-  if (!Array.isArray(filesList) || filesList.length === 0) return [];
-  return Promise.allSettled(
-    filesList.filter(Boolean).map((file) => deleteFileFromCloudinary(file)),
-  );
 };
 
 const multerMiddleware = multer({
@@ -182,8 +175,6 @@ export {
   cloudinary,
   uploadFileToCloudinary,
   deleteFileFromCloudinary,
-  deleteMultipleFilesFromCloudinary,
-  extractCloudinaryInfo,
   multerMiddleware,
 };
 
@@ -191,7 +182,5 @@ export default {
   cloudinary,
   uploadFileToCloudinary,
   deleteFileFromCloudinary,
-  deleteMultipleFilesFromCloudinary,
-  extractCloudinaryInfo,
   multerMiddleware,
 };

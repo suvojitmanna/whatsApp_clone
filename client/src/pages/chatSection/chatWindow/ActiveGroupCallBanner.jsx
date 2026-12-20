@@ -1,5 +1,5 @@
-import React, { useMemo } from "react";
-import { LuPhone, LuVideo, LuUsers } from "react-icons/lu";
+import { useMemo } from "react";
+import { LuPhone, LuVideo } from "react-icons/lu";
 import { FaPhoneAlt } from "react-icons/fa";
 import useVideoCallStore from "../../../store/videoCallStore";
 import useUserStore from "../../../store/useUserStore";

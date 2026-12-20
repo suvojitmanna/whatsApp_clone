@@ -1,4 +1,3 @@
-import React from "react";
 import { format, isThisYear } from "date-fns";
 import {
   FaFilePdf,

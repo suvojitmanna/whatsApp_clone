@@ -1,4 +1,3 @@
-import React, { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlus } from "react-icons/fa";
 import { BsEmojiSmile } from "react-icons/bs";

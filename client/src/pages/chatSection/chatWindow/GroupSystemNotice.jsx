@@ -1,4 +1,3 @@
-import React from "react";
 import { WhatsAppDisappearingIcon } from "../../../components/common/Icons";
 import { getFormattedGroupSystemText } from "../../../utils/systemMessageUtils";
 

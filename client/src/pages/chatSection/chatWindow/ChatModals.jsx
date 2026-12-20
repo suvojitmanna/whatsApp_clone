@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { RxCross2 } from "react-icons/rx";
 import { RiDeleteBin6Line } from "react-icons/ri";

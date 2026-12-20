@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import useThemeStore from "../../store/themeStore";
 import Media from "../media/Media";

@@ -1,15 +1,13 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
   FaArrowLeft,
-  FaEnvelope,
   FaHeadset,
-  FaWhatsapp,
   FaPaperPlane,
   FaCheckCircle,
 } from "react-icons/fa";
-import { MdChat, MdCheck, MdOutlineAutoAwesome } from "react-icons/md";
+import { MdOutlineAutoAwesome } from "react-icons/md";
 import { toast } from "react-toastify";
 import useThemeStore from "../../store/themeStore";
 

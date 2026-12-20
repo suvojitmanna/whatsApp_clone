@@ -1,4 +1,3 @@
-import React from "react";
 import formatTimestamp from "../../utils/formatTime";
 import { StatusStoryRing } from "../../components/common/Icons";
 

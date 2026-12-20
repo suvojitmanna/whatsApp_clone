@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import useLoginStore from "../../store/useLoginStore";
 import countries from "../../utils/countries";
 import * as yup from "yup";
@@ -83,7 +83,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { setUser } = useUserStore();
-  const { theme, setTheme } = useThemeStore();
+  const { theme } = useThemeStore();
 
   const {
     register: loginRegister,

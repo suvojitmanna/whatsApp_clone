@@ -1,11 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export const DEFAULT_CALL_HISTORY = [];
-export const DEFAULT_FAVOURITES = [];
-export const SEED_FAVOURITE_CANDIDATES = [];
+const DEFAULT_CALL_HISTORY = [];
+const DEFAULT_FAVOURITES = [];
 
-export const isDummyCall = (call) => {
+const isDummyCall = (call) => {
   if (!call) return false;
   const id = String(call.id || "");
   const contactId = String(call.contactId || "");
@@ -26,7 +25,7 @@ export const isDummyCall = (call) => {
   );
 };
 
-export const isDummyFavourite = (fav) => {
+const isDummyFavourite = (fav) => {
   if (!fav) return false;
   const id = String(fav.id || fav._id || fav.contactId || "");
   const name = String(fav.username || fav.name || "")

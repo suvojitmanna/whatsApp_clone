@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import useThemeStore from "../../store/themeStore";
 import useCallStore from "../../store/useCallStore";
 import {
@@ -471,7 +471,7 @@ export const FavouritesView = ({
   );
 };
 
-export const EditFavouritesView = ({
+const EditFavouritesView = ({
   onBack,
   onSave,
   onOpenAddModal,
@@ -479,10 +479,7 @@ export const EditFavouritesView = ({
 }) => {
   const { theme } = useThemeStore();
   const isDark = theme === "dark";
-  const { favourites, removeFavourite, reorderFavourites } = useCallStore();
-  const [localList, setLocalList] = useState(favourites);
-  const [draggedIndex, setDraggedIndex] = useState(null);
-  const [dragOverIndex, setDragOverIndex] = useState(null);
+  const { favourites } = useCallStore();
   const [showAddModalInternal, setShowAddModalInternal] = useState(false);
 
   const handleOpenAdd = () => {
@@ -492,10 +489,6 @@ export const EditFavouritesView = ({
       setShowAddModalInternal(true);
     }
   };
-
-  useEffect(() => {
-    setLocalList(favourites);
-  }, [favourites]);
 
   return (
     <div className={`h-full w-full flex flex-col select-none border-r transition-colors duration-200 ${isDark
@@ -629,19 +622,3 @@ export const EditFavouritesView = ({
     </div>
   );
 };
-
-const FaviouriteCall = ({
-  isOpen,
-  onClose,
-  contacts = [],
-}) => {
-  return (
-    <AddFavouritesModal
-      isOpen={isOpen}
-      onClose={onClose}
-      contacts={contacts}
-    />
-  );
-};
-
-export default FaviouriteCall;
