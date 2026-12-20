@@ -47,6 +47,5 @@ class InMemoryTtlCache {
 }
 
 export const searchCache = new InMemoryTtlCache(15 * 60 * 1000);
-export const llmResponseCache = new InMemoryTtlCache(5 * 60 * 1000);
 
 export default InMemoryTtlCache;

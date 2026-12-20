@@ -15,3 +15,9 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Generated local AI assets & Python environment
+server/uploads/ai-generated/
+local-ai/.venv/
+**/__pycache__/
+*.pyc

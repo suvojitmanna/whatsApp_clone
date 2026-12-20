@@ -2,6 +2,9 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import connectDb from "./config/dbConnect.js";
 import bodyParser from "body-parser";
 
@@ -24,14 +27,21 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-const server = http.createServer(app);
-const io = initializeSocket(server);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const aiGeneratedDir = path.resolve(__dirname, "uploads/ai-generated");
+fs.mkdirSync(aiGeneratedDir, { recursive: true });
+app.use("/uploads/ai-generated", express.static(aiGeneratedDir));
 
+let ioRef = null;
 app.use((req, res, next) => {
-  req.io = io;
-  req.socketUserMap = io.socketUserMap;
+  if (ioRef) {
+    req.io = ioRef;
+    req.socketUserMap = ioRef.socketUserMap;
+  }
   next();
 });
+
 app.get("/", (req, res) => {
   res.send("API is running 🚀");
 });
@@ -40,11 +50,25 @@ app.use("/api/auth", authRoute);
 app.use("/api/chat", chatRoute);
 app.use("/api/status", statusRoute);
 
-connectDb();
-const PORT = process.env.PORT || 5000;
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(__filename).toLowerCase() ===
+    path.resolve(process.argv[1]).toLowerCase();
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (isDirectRun) {
+  if (process.env.MONOLITH_MODE === "true") {
+    const server = http.createServer(app);
+    ioRef = initializeSocket(server);
+    app.set("io", ioRef);
+    connectDb();
+    const PORT = process.env.PORT || 5000;
+    server.listen(PORT, () => {
+      console.log(`Server running on port ${PORT} (monolith mode)`);
+    });
+  } else {
+    const { startAllServices } = await import("./microservices/start-all.js");
+    await startAllServices();
+  }
+}
 
 export default app;

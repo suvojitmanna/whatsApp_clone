@@ -283,12 +283,18 @@ CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
-# AI & Speech Services
-GEMINI_API_KEY=your_google_gemini_api_key
-GEMINI_MODEL=gemini-1.5-flash
-GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=whisper-large-v3
-META_AI_MODEL=llama-3.3-70b-versatile
+# Local AI Services (No cloud API keys)
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=qwen2.5:1.5b
+OLLAMA_FAST_MODEL=qwen2.5:1.5b
+OLLAMA_VISION_MODEL=moondream
+OLLAMA_KEEP_ALIVE=5m
+OLLAMA_VISION_KEEP_ALIVE=1m
+IMAGE_GEN_URL=http://127.0.0.1:8000
+IMAGE_GEN_STEPS=4
+WHISPER_URL=http://127.0.0.1:8001
+WHISPER_MODEL=base
+SEARXNG_URL=http://localhost:8080
 ```
 
 #### Frontend Configuration (`client/.env`):

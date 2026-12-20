@@ -957,75 +957,17 @@ export function MetaAiFeedbackBar({
 
 export function MetaAiQuickFollowups({
   suggestions = [],
-  prompt = "",
-  content = "",
   onSelect,
   isLatest = true,
   theme = "dark",
 }) {
   if (!isLatest) return null;
 
-  let followups = Array.isArray(suggestions) && suggestions.length > 0 ? suggestions : [];
-  if (followups.length === 0) {
-    const p = (prompt || "").toLowerCase();
-    const c = (content || "").toLowerCase();
+  const followups = Array.isArray(suggestions)
+    ? suggestions.filter((s) => typeof s === "string" && s.trim().length > 0)
+    : [];
 
-    if (p.includes("/imagine") || p.includes("generate image") || p.includes("draw")) {
-      followups = [
-        "Make it cyberpunk neon style",
-        "Change to cinematic sunset background",
-        "Render in 8K photorealistic",
-      ];
-    } else if (p.includes("react") || c.includes("react")) {
-      followups = [
-        "How to install React?",
-        "Explain React Hooks with examples",
-        "React vs Next.js comparison",
-      ];
-    } else if (p.includes("python") || c.includes("python")) {
-      followups = [
-        "Best Python libraries",
-        "Python beginner roadmap",
-        "Python vs JavaScript",
-      ];
-    } else if (p.includes("time") || p.includes("date") || p.includes("clock")) {
-      followups = [
-        "Current time in New York",
-        "Current time in London",
-        "Time difference with UTC",
-      ];
-    } else if (p.includes("weather") || c.includes("weather") || c.includes("temperature")) {
-      followups = [
-        "Weather forecast for tomorrow",
-        "Will it rain today?",
-        "Weekly temperature trend",
-      ];
-    } else if (p.includes("who is") || p.includes("biography") || c.includes("born")) {
-      followups = [
-        "Career & key achievements",
-        "Early life & education",
-        "Net worth & current role",
-      ];
-    } else if (c.includes("```") || p.includes("code") || p.includes("function") || p.includes("bug")) {
-      followups = [
-        "Explain this code step by step",
-        "Show a working usage example",
-        "Add TypeScript types & error handling",
-      ];
-    } else if (p.includes("website") || c.includes("official website")) {
-      followups = [
-        "Getting started tutorial",
-        "Official documentation link",
-        "Key features & alternatives",
-      ];
-    } else {
-      followups = [
-        "Tell me more about this",
-        "Explain in simple terms",
-        "Give me practical examples",
-      ];
-    }
-  }
+  if (followups.length === 0) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-1.5 mt-2 pt-1.5 border-t border-black/5 dark:border-white/5 select-none">

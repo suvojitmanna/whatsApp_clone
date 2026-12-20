@@ -2,8 +2,8 @@ import { Annotation, StateGraph, START, END } from "@langchain/langgraph";
 import { classifyPromptIntent } from "./intentClassifier.js";
 import { searchSearxng } from "./searxngService.js";
 import { generateAiImage, generateAiSticker } from "./imageGenService.js";
-import { callDualLlm } from "./llmProvider.js";
-import { SYSTEM_PROMPT, getSystemPromptWithTime } from "./config.js";
+import { callLlm, callFastLlm } from "./llmProvider.js";
+import { getSystemPromptWithTime } from "./config.js";
 
 export const PERSONA_PROMPTS = {
   coder:
@@ -17,7 +17,7 @@ export const PERSONA_PROMPTS = {
   default: "",
 };
 
-export const MetaAiState = Annotation.Root({
+const MetaAiState = Annotation.Root({
   prompt: Annotation({
     reducer: (prev, next) => (next !== undefined ? next : prev),
     default: () => "",
@@ -33,6 +33,10 @@ export const MetaAiState = Annotation.Root({
   persona: Annotation({
     reducer: (prev, next) => (next !== undefined ? next : prev),
     default: () => "default",
+  }),
+  publicBaseUrl: Annotation({
+    reducer: (prev, next) => (next !== undefined ? next : prev),
+    default: () => "",
   }),
   searchResults: Annotation({
     reducer: (prev, next) => (next !== undefined ? next : prev),
@@ -60,147 +64,112 @@ function routeByIntent(state) {
   return "directChat";
 }
 
-export function extractSuggestions(text, prompt = "") {
-  if (!text || typeof text !== "string") {
-    return {
-      cleanContent: text || "",
-      suggestions: generateFallbackSuggestions(prompt, text),
-    };
+function parseFollowupList(raw = "") {
+  if (!raw || typeof raw !== "string") return [];
+
+  const text = raw
+    .replace(/^(?:here are|suggestions|follow-?up questions?)[:\-\s]*/i, "")
+    .trim();
+
+  const parts = text.includes("|") ? text.split("|") : text.split(/[\r\n]+/);
+  const seen = new Set();
+  const results = [];
+
+  for (const part of parts) {
+    const cleaned = part
+      .trim()
+      .replace(/^(?:[•\-\*]|\d+[.)])\s*/, "")
+      .replace(/^["'`[\]()]+|["'`[\]()]+$/g, "")
+      .trim();
+
+    const key = cleaned.toLowerCase();
+    if (cleaned.length >= 4 && cleaned.length <= 90 && !seen.has(key)) {
+      seen.add(key);
+      results.push(cleaned);
+    }
+    if (results.length >= 3) break;
   }
 
-  const suggestionsMatch = text.match(
-    /💡\s*\*?Suggestions:?\*?[\r\n]+((?:[•\-\*]\s*[^\r\n]+[\r\n]*)+)/i,
-  );
-
-  let suggestions = [];
-  let cleanContent = text;
-
-  if (suggestionsMatch) {
-    const rawBlock = suggestionsMatch[1];
-    suggestions = rawBlock
-      .split(/[\r\n]+/)
-      .map((line) =>
-        line
-          .replace(/^[•\-\*]\s*/, "")
-          .replace(/^\[([^\]]+)\]$/, "$1")
-          .trim(),
-      )
-      .filter((s) => s.length > 2 && s.length < 90)
-      .slice(0, 3);
-
-    cleanContent = text.replace(suggestionsMatch[0], "").trim();
-  }
-
-  if (suggestions.length === 0) {
-    suggestions = generateFallbackSuggestions(prompt, cleanContent);
-  }
-
-  return { cleanContent, suggestions };
+  return results;
 }
 
-export function generateFallbackSuggestions(prompt = "", content = "") {
-  const p = (prompt || "").toLowerCase();
-  const c = (content || "").toLowerCase();
-
-  if (
-    p.includes("/imagine") ||
-    p.includes("generate image") ||
-    p.includes("draw")
-  ) {
-    return [
-      "Make it cyberpunk neon style",
-      "Change to cinematic sunset background",
-      "Render in 8K photorealistic",
-    ];
-  }
-  if (p.includes("react") || c.includes("react")) {
-    return [
-      "How to install React?",
-      "Explain React Hooks with examples",
-      "React vs Next.js comparison",
-    ];
-  }
-  if (p.includes("time") || p.includes("date") || p.includes("clock")) {
-    return [
-      "Current time in New York",
-      "Current time in London",
-      "Time difference with UTC",
-    ];
-  }
-  if (
-    p.includes("weather") ||
-    c.includes("weather") ||
-    c.includes("temperature")
-  ) {
-    return [
-      "Weather forecast for tomorrow",
-      "Will it rain today?",
-      "Weekly temperature trend",
-    ];
-  }
-  if (p.includes("who is") || p.includes("biography") || c.includes("born")) {
-    return [
-      "Career & key achievements",
-      "Early life & education",
-      "Net worth & current role",
-    ];
-  }
-  if (
-    c.includes("```") ||
-    p.includes("code") ||
-    p.includes("function") ||
-    p.includes("bug")
-  ) {
-    return [
-      "Explain this code step by step",
-      "Show a working usage example",
-      "Add TypeScript types & error handling",
-    ];
-  }
-  if (p.includes("website") || c.includes("official website")) {
-    return [
-      "Getting started tutorial",
-      "Official documentation link",
-      "Key features & alternatives",
-    ];
+function stripTrailingSuggestionsBlock(text) {
+  if (!text || typeof text !== "string") {
+    return { cleanContent: text || "", extracted: [] };
   }
 
-  return [
-    "Tell me more about this",
-    "Explain in simple terms",
-    "Give me practical examples",
-  ];
+  const match = text.match(
+    /(?:^|\r?\n)\s*(?:💡\s*)?(?:\*{1,2})?(?:Follow-?up\s+)?Suggestions:?(?:\*{1,2})?\s*[\r\n]+((?:(?:[•\-\*]|\d+[.)])\s*[^\r\n]+[\r\n]*)+)\s*$/i,
+  );
+
+  if (!match) {
+    return { cleanContent: text.trim(), extracted: [] };
+  }
+
+  return {
+    cleanContent: text.slice(0, match.index).trim(),
+    extracted: parseFollowupList(match[1]),
+  };
+}
+
+async function generateFollowupSuggestions({
+  prompt = "",
+  answer = "",
+  mode = "text",
+}) {
+  if (mode === "text" && (!answer || !answer.trim())) return [];
+
+  const snippet = String(answer || "").slice(0, 900);
+  const systemPrompt =
+    "Generate exactly 3 short, specific follow-up suggestions (under 8 words each) strictly based on the assistant's response. Separate them with a pipe character (|). Output ONLY the 3 suggestions separated by |, with no numbering, quotes, emojis, or extra text.";
+
+  const userPrompt =
+    mode === "image" || mode === "sticker"
+      ? `The user asked to generate a ${mode} with prompt: "${prompt}". Suggest 3 short style or variation refinements for this ${mode}.`
+      : `User question: "${prompt}"\n\nAssistant answer:\n"""\n${snippet}\n"""\n\nReturn 3 natural follow-up questions the user might ask next about this exact answer.`;
+
+  const raw = await callFastLlm(userPrompt, systemPrompt);
+  return parseFollowupList(raw);
 }
 
 async function imageGenNode(state) {
-  const imageResult = generateAiImage(state.prompt);
-  const suggestions = [
-    "Make it cyberpunk neon style",
-    "Change to cinematic sunset background",
-    "Render in 8K photorealistic",
-  ];
+  const imageResult = await generateAiImage(state.prompt, {
+    publicBaseUrl: state.publicBaseUrl,
+  });
+  const suggestions =
+    imageResult.type === "image"
+      ? await generateFollowupSuggestions({
+          prompt: imageResult.content || state.prompt,
+          mode: "image",
+        })
+      : [];
+
   return {
     finalResult: {
       ...imageResult,
       metaAiSuggestions: suggestions,
-      suggestions: suggestions,
+      suggestions,
     },
   };
 }
 
 async function stickerGenNode(state) {
-  const stickerResult = generateAiSticker(state.prompt);
-  const suggestions = [
-    "Make another sticker of this",
-    "Change expression to laughing",
-    "Generate a cartoon reaction pack",
-  ];
+  const stickerResult = await generateAiSticker(state.prompt, {
+    publicBaseUrl: state.publicBaseUrl,
+  });
+  const suggestions =
+    stickerResult.type === "sticker"
+      ? await generateFollowupSuggestions({
+          prompt: stickerResult.content || state.prompt,
+          mode: "sticker",
+        })
+      : [];
+
   return {
     finalResult: {
       ...stickerResult,
-      contentType: "sticker",
       metaAiSuggestions: suggestions,
-      suggestions: suggestions,
+      suggestions,
     },
   };
 }
@@ -215,29 +184,31 @@ async function webSearchNode(state) {
 
 async function directChatNode(state) {
   const personaSuffix = PERSONA_PROMPTS[state.persona] || "";
-  const systemPrompt = `${getSystemPromptWithTime()}${personaSuffix}
+  const systemPrompt = `${getSystemPromptWithTime()}${personaSuffix}`;
 
-Follow-up Suggestions Guideline:
-At the very end of your response, on a new line, always provide 3 distinct, concise follow-up questions or suggestions tailored to this specific topic in this exact format:
-💡 *Suggestions:*
-• [Suggestion 1]
-• [Suggestion 2]
-• [Suggestion 3]`;
-
-  const { text } = await callDualLlm({
+  const { text, provider } = await callLlm({
     systemPrompt,
     prompt: state.prompt,
     chatHistory: state.chatHistory,
   });
 
-  const { cleanContent, suggestions } = extractSuggestions(text, state.prompt);
+  const { cleanContent, extracted } = stripTrailingSuggestionsBlock(text);
+  const suggestions =
+    provider === "offline-fallback"
+      ? []
+      : extracted.length > 0
+        ? extracted
+        : await generateFollowupSuggestions({
+            prompt: state.prompt,
+            answer: cleanContent,
+          });
 
   return {
     finalResult: {
       type: "text",
       content: cleanContent,
       metaAiSuggestions: suggestions,
-      suggestions: suggestions,
+      suggestions,
       isMetaAi: true,
     },
   };
@@ -266,36 +237,32 @@ ${contextBlock || "No external web results found."}
 ---
 
 Formatting Guidelines:
-1. If the user is asking to search, find, or show a website, official site, service, or tool (e.g. "search react website", "show react website", "react official website"):
+1. If the user is asking to search, find, or show a website, official site, service, or tool:
    - Directly state the official website at the very top:
      🔗 **Official Website:** [Website Name](URL)
-   - Follow with a concise, helpful summary of what the site/technology is and what users can do there.
-   - Mention key sections if available (e.g. Documentation, Getting Started).
+   - Follow with a concise summary of what the site/technology is.
 2. For all general questions, give a direct, factual, and informative answer for WhatsApp.
 3. At the end of your response, list 2 to 3 main clickable sources in this format:
    🌐 *Sources:*
    • [Source Title](URL)
-4. Do NOT hallucinate URLs; strictly use verified URLs from the search results above.
-5. Follow-up Suggestions Guideline:
-   At the very end of your response, on a new line, always provide 3 distinct, concise follow-up questions or suggestions tailored to this specific topic in this exact format:
-   💡 *Suggestions:*
-   • [Suggestion 1]
-   • [Suggestion 2]
-   • [Suggestion 3]`;
+4. Do NOT hallucinate URLs; strictly use verified URLs from the search results above.`;
 
-  const { text } = await callDualLlm({
+  const { text, provider } = await callLlm({
     systemPrompt: groundedSystemPrompt,
-    prompt: prompt,
-    chatHistory: chatHistory,
+    prompt,
+    chatHistory,
   });
 
-  const { cleanContent, suggestions } = extractSuggestions(text, prompt);
-
-  let primaryImageUrl = null;
-  if (searchImages && searchImages.length > 0) {
-    primaryImageUrl = searchImages[0]?.imageUrl || null;
-  }
-
+  const { cleanContent, extracted } = stripTrailingSuggestionsBlock(text);
+  const suggestions =
+    provider === "offline-fallback"
+      ? []
+      : extracted.length > 0
+        ? extracted
+        : await generateFollowupSuggestions({
+            prompt,
+            answer: cleanContent,
+          });
   const topFiveImages = Array.isArray(searchImages)
     ? searchImages.slice(0, 5)
     : [];
@@ -308,7 +275,7 @@ Formatting Guidelines:
       searchImages: topFiveImages,
       metaAiImages: topFiveImages,
       metaAiSuggestions: suggestions,
-      suggestions: suggestions,
+      suggestions,
       isMetaAi: true,
     },
   };
@@ -334,42 +301,48 @@ const workflow = new StateGraph(MetaAiState)
   .addEdge("stickerGen", END)
   .addEdge("directChat", END);
 
-export const metaAiGraph = workflow.compile();
+const metaAiGraph = workflow.compile();
 
 export async function executeMetaAiWorkflow(
   promptOrInput,
   maybeChatHistory = [],
   maybePersona = "default",
+  maybeOptions = {},
 ) {
   let prompt = "";
   let chatHistory = [];
   let persona = "default";
+  let publicBaseUrl = "";
+
   if (typeof promptOrInput === "object" && promptOrInput !== null) {
     prompt = promptOrInput.prompt || "";
     chatHistory = promptOrInput.chatHistory || maybeChatHistory || [];
     persona = promptOrInput.persona || maybePersona || "default";
+    publicBaseUrl = promptOrInput.publicBaseUrl || maybeOptions?.publicBaseUrl || "";
   } else {
     prompt = promptOrInput || "";
     chatHistory = maybeChatHistory || [];
     persona = maybePersona || "default";
+    publicBaseUrl = maybeOptions?.publicBaseUrl || "";
   }
 
   try {
     const finalState = await metaAiGraph.invoke({
-      prompt: prompt || "",
-      chatHistory: chatHistory || [],
-      persona: persona || "default",
+      prompt,
+      chatHistory,
+      persona,
+      publicBaseUrl,
     });
 
-    if (finalState && finalState.finalResult) {
+    if (finalState?.finalResult) {
       return finalState.finalResult;
     }
   } catch (err) {
     console.error("[LangGraph] Workflow execution error:", err);
   }
 
-  const fallback = await callDualLlm({
-    systemPrompt: SYSTEM_PROMPT,
+  const fallback = await callLlm({
+    systemPrompt: getSystemPromptWithTime(),
     prompt: prompt || "Hello",
     chatHistory,
   });
@@ -382,6 +355,5 @@ export async function executeMetaAiWorkflow(
 }
 
 export default {
-  metaAiGraph,
   executeMetaAiWorkflow,
 };
