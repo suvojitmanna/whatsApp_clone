@@ -9,7 +9,9 @@ import {
   MdRefresh,
   MdReplay,
 } from "react-icons/md";
-import useServerStatusStore from "../../store/serverStatusStore";
+import useServerStatusStore, {
+  RETRY_DELAYS_SECONDS,
+} from "../../store/serverStatusStore";
 import useThemeStore from "../../store/themeStore";
 import { DisconnectedIllustration } from "./Icons";
 
@@ -79,9 +81,11 @@ const formatDuration = (fromMs, nowMs) => {
 };
 
 const getMaxDelayForRetry = (retryCount) => {
-  const delays = [5, 8, 12, 15];
-  const idx = Math.min(Math.max(0, retryCount - 1), delays.length - 1);
-  return delays[idx];
+  const idx = Math.min(
+    Math.max(0, retryCount - 1),
+    RETRY_DELAYS_SECONDS.length - 1,
+  );
+  return RETRY_DELAYS_SECONDS[idx];
 };
 
 const ServerOfflinePage = () => {

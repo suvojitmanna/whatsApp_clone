@@ -1628,16 +1628,16 @@ export const DisconnectedIllustration = ({ isDark, isChecking, accent }) => {
         ? "#f4707a"
         : "#be123c";
   const accentBg = isChecking
+    ? isDark
+      ? "#0b3b31"
+      : "#d9f7ee"
+    : accent === "amber"
       ? isDark
-        ? "#0b3b31"
-        : "#d9f7ee"
-      : accent === "amber"
-        ? isDark
-          ? "#3b2c12"
-          : "#fef3c7"
-        : isDark
-          ? "#3c1a22"
-          : "#ffe4e6";
+        ? "#3b2c12"
+        : "#fef3c7"
+      : isDark
+        ? "#3c1a22"
+        : "#ffe4e6";
 
   return (
     <div className="relative mx-auto flex h-32 w-44 items-center justify-center sm:h-36 sm:w-48">

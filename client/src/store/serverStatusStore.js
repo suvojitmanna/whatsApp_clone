@@ -7,10 +7,12 @@ const getBackendBaseUrl = () => {
   return rawApiUrl.trim().replace(/\/+$/, "");
 };
 
-const RETRY_DELAYS_SECONDS = [5, 8, 12, 15];
+export const RETRY_DELAYS_SECONDS = [2, 3, 4, 5];
 const CORE_SERVICES = ["auth-service", "chat-service", "realtime-service"];
 const HEALTH_TIMEOUT_MS = 4500;
 const SOCKET_DISCONNECT_GRACE_MS = 1200;
+const CONFIG_RELOAD_STORAGE_KEY = "whatsapp_api_config_reload";
+const CONFIG_RELOAD_COOLDOWN_MS = 15000;
 
 let activeCheckPromise = null;
 let countdownTimer = null;
@@ -20,6 +22,127 @@ let recoveryTimer = null;
 let onOnlineHandler = null;
 let onOfflineHandler = null;
 let onVisibilityHandler = null;
+let onFocusHandler = null;
+
+function normalizeBaseUrl(url) {
+  return String(url || "")
+    .trim()
+    .replace(/\/+$/, "");
+}
+
+function isLocalhostUrl(url) {
+  return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(
+    String(url || ""),
+  );
+}
+
+function isValidHttpUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function canReloadForConfig(nextApiUrl) {
+  try {
+    const raw = sessionStorage.getItem(CONFIG_RELOAD_STORAGE_KEY);
+    if (!raw) return true;
+    const prev = JSON.parse(raw);
+    if (
+      prev?.url === nextApiUrl &&
+      Date.now() - Number(prev?.at || 0) < CONFIG_RELOAD_COOLDOWN_MS
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+function markReloadedForConfig(nextApiUrl) {
+  try {
+    sessionStorage.setItem(
+      CONFIG_RELOAD_STORAGE_KEY,
+      JSON.stringify({ url: nextApiUrl, at: Date.now() }),
+    );
+  } catch (e) {
+    console.log("Storage error in serverStatusStore", e);
+  }
+}
+
+async function tryReloadForUpdatedApiConfig(currentBaseUrl) {
+  if (
+    typeof window === "undefined" ||
+    !currentBaseUrl ||
+    isLocalhostUrl(currentBaseUrl)
+  ) {
+    return false;
+  }
+
+  const configController = new AbortController();
+  const configTimer = setTimeout(() => configController.abort(), 3000);
+
+  try {
+    const res = await fetch(`/api-config.json?t=${Date.now()}`, {
+      method: "GET",
+      cache: "no-store",
+      signal: configController.signal,
+      headers: { Accept: "application/json" },
+    });
+    clearTimeout(configTimer);
+
+    if (!res.ok) return false;
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) return false;
+
+    const payload = await res.json().catch(() => null);
+    const nextApiUrl = normalizeBaseUrl(payload?.apiUrl);
+
+    if (
+      !nextApiUrl ||
+      !isValidHttpUrl(nextApiUrl) ||
+      nextApiUrl === currentBaseUrl ||
+      !canReloadForConfig(nextApiUrl)
+    ) {
+      return false;
+    }
+
+    const probeController = new AbortController();
+    const probeTimer = setTimeout(
+      () => probeController.abort(),
+      HEALTH_TIMEOUT_MS,
+    );
+    try {
+      const probeRes = await fetch(`${nextApiUrl}/api/health`, {
+        method: "GET",
+        cache: "no-store",
+        signal: probeController.signal,
+        headers: { Accept: "application/json" },
+      });
+      clearTimeout(probeTimer);
+
+      const reachable =
+        probeRes.ok ||
+        (!isGatewayErrorStatus(probeRes.status) && probeRes.status < 500);
+
+      if (!reachable) return false;
+
+      clearCountdownTimer();
+      markReloadedForConfig(nextApiUrl);
+      window.location.reload();
+      return true;
+    } catch {
+      clearTimeout(probeTimer);
+      return false;
+    }
+  } catch {
+    clearTimeout(configTimer);
+    return false;
+  }
+}
 
 function isGatewayErrorStatus(status) {
   return (
@@ -68,7 +191,9 @@ function notifyRecovered() {
 function isCoreDegraded(payload) {
   const services = payload?.services;
   if (!services || typeof services !== "object") return false;
-  const coreEntries = CORE_SERVICES.map((name) => services[name]).filter(Boolean);
+  const coreEntries = CORE_SERVICES.map((name) => services[name]).filter(
+    Boolean,
+  );
   if (coreEntries.length === 0) return false;
   return coreEntries.every((entry) => !entry.healthy);
 }
@@ -112,13 +237,14 @@ const useServerStatusStore = create((set, get) => ({
   setAutoRetryEnabled: (enabled) => {
     set({
       autoRetryEnabled: Boolean(enabled),
-      announcement: enabled
-        ? "Auto-retry resumed."
-        : "Auto-retry paused.",
+      announcement: enabled ? "Auto-retry resumed." : "Auto-retry paused.",
     });
 
     const state = get();
-    if (enabled && (state.status === "offline" || state.status === "degraded")) {
+    if (
+      enabled &&
+      (state.status === "offline" || state.status === "degraded")
+    ) {
       set({ nextRetryIn: RETRY_DELAYS_SECONDS[0] });
       startCountdownLoop(get, set);
     } else if (!enabled) {
@@ -261,6 +387,14 @@ const useServerStatusStore = create((set, get) => ({
             return true;
           }
 
+          const reloading = await tryReloadForUpdatedApiConfig(baseUrl);
+          if (reloading) {
+            set({
+              announcement: "New server address found. Reloading app…",
+            });
+            return true;
+          }
+
           get().markUnavailable({
             status: payload?.services ? "degraded" : "offline",
             reason: payload?.services ? "service_degraded" : "gateway_error",
@@ -274,6 +408,14 @@ const useServerStatusStore = create((set, get) => ({
         }
 
         if (isGatewayErrorStatus(response.status)) {
+          const reloading = await tryReloadForUpdatedApiConfig(baseUrl);
+          if (reloading) {
+            set({
+              announcement: "New server address found. Reloading app…",
+            });
+            return true;
+          }
+
           get().markUnavailable({
             status: "offline",
             reason: "gateway_error",
@@ -286,8 +428,6 @@ const useServerStatusStore = create((set, get) => ({
           return false;
         }
 
-        // Any other HTTP response (e.g. 404 from an older server without /api/health)
-        // confirms the server process is reachable.
         get().markOnline();
         return true;
       } catch (err) {
@@ -295,6 +435,16 @@ const useServerStatusStore = create((set, get) => ({
         const isTimeout = err?.name === "AbortError";
         const isOffline =
           typeof navigator !== "undefined" && navigator.onLine === false;
+
+        if (!isOffline) {
+          const reloading = await tryReloadForUpdatedApiConfig(baseUrl);
+          if (reloading) {
+            set({
+              announcement: "New server address found. Reloading app…",
+            });
+            return true;
+          }
+        }
 
         get().markUnavailable({
           status: "offline",
@@ -306,7 +456,11 @@ const useServerStatusStore = create((set, get) => ({
           errorCode:
             hint?.statusCode ||
             hint?.errorCode ||
-            (isOffline ? "OFFLINE" : isTimeout ? "TIMEOUT" : "ERR_CONNECTION_REFUSED"),
+            (isOffline
+              ? "OFFLINE"
+              : isTimeout
+                ? "TIMEOUT"
+                : "ERR_CONNECTION_REFUSED"),
           errorMessage: isOffline
             ? "No internet connection detected on this device."
             : isTimeout
@@ -384,11 +538,18 @@ const useServerStatusStore = create((set, get) => ({
       }
     };
 
+    onFocusHandler = () => {
+      const { status } = get();
+      if (status === "offline" || status === "degraded") {
+        get().checkHealth({ silent: true, manual: false });
+      }
+    };
+
     window.addEventListener("online", onOnlineHandler);
     window.addEventListener("offline", onOfflineHandler);
+    window.addEventListener("focus", onFocusHandler);
     document.addEventListener("visibilitychange", onVisibilityHandler);
 
-    // Non-blocking startup probe to detect if backend is already stopped.
     get().checkHealth({ silent: true, manual: false });
   },
 
@@ -396,6 +557,7 @@ const useServerStatusStore = create((set, get) => ({
     if (typeof window !== "undefined" && listenersAttached) {
       window.removeEventListener("online", onOnlineHandler);
       window.removeEventListener("offline", onOfflineHandler);
+      window.removeEventListener("focus", onFocusHandler);
       document.removeEventListener("visibilitychange", onVisibilityHandler);
       listenersAttached = false;
     }
