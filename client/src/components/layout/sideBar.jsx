@@ -27,7 +27,17 @@ const sideBar = () => {
       fetchStatuses();
       initializeSocket();
     }
+
+    const handleRecovered = () => {
+      if (user?._id) {
+        fetchStatuses();
+        initializeSocket();
+      }
+    };
+    window.addEventListener("server_recovered", handleRecovered);
+
     return () => {
+      window.removeEventListener("server_recovered", handleRecovered);
       cleanupSocket();
     };
   }, [user?._id, fetchStatuses, initializeSocket, cleanupSocket]);

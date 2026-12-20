@@ -46,6 +46,18 @@ app.get("/", (req, res) => {
   res.send("API is running 🚀");
 });
 
+const handleHealth = (req, res) => {
+  res.status(200).json({
+    service: "monolith",
+    status: "ok",
+    uptimeSeconds: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+};
+
+app.get("/health", handleHealth);
+app.get("/api/health", handleHealth);
+
 app.use("/api/auth", authRoute);
 app.use("/api/chat", chatRoute);
 app.use("/api/status", statusRoute);

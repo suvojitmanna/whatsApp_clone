@@ -54,6 +54,14 @@ const HomePage = () => {
     };
 
     loadData();
+
+    const handleRecovered = () => {
+      loadData();
+    };
+    window.addEventListener("server_recovered", handleRecovered);
+    return () => {
+      window.removeEventListener("server_recovered", handleRecovered);
+    };
   }, [fetchConversations, setUsers]);
 
   useEffect(() => {

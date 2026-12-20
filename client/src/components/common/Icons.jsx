@@ -1613,3 +1613,177 @@ export const GenerativeAiSparkleIcon = ({
   );
 };
 
+export const DisconnectedIllustration = ({ isDark, isChecking, accent }) => {
+  const bubbleFill = isDark ? "#1c2b33" : "#e9f5f2";
+  const bubbleStroke = isDark ? "#2d434e" : "#b8dfd4";
+  const serverFill = isDark ? "#152026" : "#ffffff";
+  const serverStroke = isDark ? "#2f414b" : "#cdd6db";
+  const accentColor = isChecking
+    ? "#00a884"
+    : accent === "amber"
+      ? isDark
+        ? "#f5b841"
+        : "#b45309"
+      : isDark
+        ? "#f4707a"
+        : "#be123c";
+  const accentBg = isChecking
+      ? isDark
+        ? "#0b3b31"
+        : "#d9f7ee"
+      : accent === "amber"
+        ? isDark
+          ? "#3b2c12"
+          : "#fef3c7"
+        : isDark
+          ? "#3c1a22"
+          : "#ffe4e6";
+
+  return (
+    <div className="relative mx-auto flex h-32 w-44 items-center justify-center sm:h-36 sm:w-48">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 140"
+        fill="none"
+        className="h-full w-full overflow-visible"
+      >
+        <circle
+          cx="100"
+          cy="70"
+          r="50"
+          stroke={isChecking ? "#00a884" : accentColor}
+          strokeOpacity="0.22"
+          strokeWidth="1.5"
+          className="server-offline-ring"
+        />
+        <circle
+          cx="100"
+          cy="70"
+          r="38"
+          stroke={isDark ? "#2a3f4a" : "#cfd9dd"}
+          strokeWidth="1"
+          strokeDasharray="4 4"
+        />
+
+        <g className="server-offline-float">
+          <path
+            d="M44 48c0-11 9-20 20-20h34c11 0 20 9 20 20v14c0 11-9 20-20 20H72l-16 11v-11h-0c-7-3-12-10-12-20V48Z"
+            fill={bubbleFill}
+            stroke={bubbleStroke}
+            strokeWidth="1.5"
+          />
+          <rect
+            x="59"
+            y="45"
+            width="28"
+            height="4"
+            rx="2"
+            fill={isDark ? "#4a6572" : "#76a89a"}
+            fillOpacity="0.6"
+          />
+          <rect
+            x="59"
+            y="55"
+            width="19"
+            height="4"
+            rx="2"
+            fill={isDark ? "#4a6572" : "#76a89a"}
+            fillOpacity="0.4"
+          />
+
+          <g transform="translate(88, 38)">
+            <rect
+              x="0"
+              y="0"
+              width="66"
+              height="68"
+              rx="12"
+              fill={serverFill}
+              stroke={serverStroke}
+              strokeWidth="1.75"
+            />
+            <rect
+              x="9"
+              y="11"
+              width="48"
+              height="19"
+              rx="5"
+              fill={isDark ? "#1e2c33" : "#f1f4f6"}
+              stroke={isDark ? "#2c3f49" : "#dce3e7"}
+              strokeWidth="1"
+            />
+            <circle cx="18" cy="20.5" r="2.75" fill={accentColor} />
+            <rect
+              x="26"
+              y="18.75"
+              width="23"
+              height="3.5"
+              rx="1.75"
+              fill={isDark ? "#425864" : "#b8c4cc"}
+            />
+
+            <rect
+              x="9"
+              y="38"
+              width="48"
+              height="19"
+              rx="5"
+              fill={isDark ? "#1e2c33" : "#f1f4f6"}
+              stroke={isDark ? "#2c3f49" : "#dce3e7"}
+              strokeWidth="1"
+            />
+            <circle
+              cx="18"
+              cy="47.5"
+              r="2.75"
+              fill={isDark ? "#4b616e" : "#a8b5be"}
+            />
+            <rect
+              x="26"
+              y="45.75"
+              width="17"
+              height="3.5"
+              rx="1.75"
+              fill={isDark ? "#425864" : "#b8c4cc"}
+            />
+          </g>
+
+          <g transform="translate(137, 84)">
+            <circle
+              cx="14"
+              cy="14"
+              r="14"
+              fill={accentBg}
+              stroke={isDark ? "#111b21" : "#ffffff"}
+              strokeWidth="2.5"
+            />
+            {isChecking ? (
+              <path
+                d="M14 7.5a6.5 6.5 0 1 1-5.6 3.2"
+                stroke={accentColor}
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            ) : (
+              <>
+                <path
+                  d="M10.5 10.5 17.5 17.5"
+                  stroke={accentColor}
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M17.5 10.5 10.5 17.5"
+                  stroke={accentColor}
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </>
+            )}
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+};
+
