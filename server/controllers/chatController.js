@@ -6,6 +6,7 @@ import response from "../utils/responseHandeler.js";
 import Message from "../models/message.js";
 import Conversation from "../models/ConverSation.js";
 import User from "../models/user.js";
+import "../models/status.js";
 import mongoose from "mongoose";
 import { META_AI_USER_ID, processMetaAiQuery } from "../services/aiService.js";
 import {
@@ -406,49 +407,63 @@ export const sendMessage = async (req, res) => {
     if (typeof pollData === "string") {
       try {
         parsedPoll = JSON.parse(pollData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     let parsedContact = contactData;
     if (typeof contactData === "string") {
       try {
         parsedContact = JSON.parse(contactData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     let parsedEvent = eventData;
     if (typeof eventData === "string") {
       try {
         parsedEvent = JSON.parse(eventData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     let parsedCall = req.body.callData;
     if (typeof req.body.callData === "string") {
       try {
         parsedCall = JSON.parse(req.body.callData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     let parsedCallLink = req.body.callLinkData;
     if (typeof req.body.callLinkData === "string") {
       try {
         parsedCallLink = JSON.parse(req.body.callLinkData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     let parsedSplitBill = req.body.splitBillData;
     if (typeof req.body.splitBillData === "string") {
       try {
         parsedSplitBill = JSON.parse(req.body.splitBillData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     let parsedLocation = req.body.locationData;
     if (typeof req.body.locationData === "string") {
       try {
         parsedLocation = JSON.parse(req.body.locationData);
-      } catch (e) {}
+      } catch (e) {
+        console.log(e);
+      }
     }
 
     const isTimeCapsuleMsg =
@@ -636,8 +651,7 @@ export const sendMessage = async (req, res) => {
       mediaPublicId,
       mediaResourceType,
       fileName: fileName || file?.originalname,
-      fileSize:
-        fileSize || (file ? `${(file.size / 1024).toFixed(1)} KB` : null),
+      fileSize: fileSize || (file ? `${(file.size / 1024).toFixed(1)} KB` : null),
       pollData: parsedPoll,
       contactData: parsedContact,
       eventData: parsedEvent,
@@ -651,8 +665,7 @@ export const sendMessage = async (req, res) => {
       messageStatus: finalStatus,
       deliveredAt: initialDeliveredAt,
       blockedDelivery: isSenderBlockedByReceiver,
-      deletedFor:
-        isSenderBlockedByReceiver && effectiveReceiverId
+      deletedFor: isSenderBlockedByReceiver && effectiveReceiverId
           ? [effectiveReceiverId]
           : [],
       readAt: null,
@@ -713,10 +726,7 @@ export const sendMessage = async (req, res) => {
           .populate("sender", "username profilePicture publicKey")
           .populate("receiver", "username profilePicture publicKey")
           .populate("replyTo")
-          .populate(
-            "deliveredTo.user",
-            "username profilePicture phoneNumber about",
-          )
+          .populate("deliveredTo.user","username profilePicture phoneNumber about")
           .populate("readBy.user", "username profilePicture phoneNumber about")
           .populate({
             path: "statusId",
@@ -843,22 +853,17 @@ export const sendMessage = async (req, res) => {
             process.env.INTERNAL_SERVICE_SECRET ||
             process.env.JWT_SECRET ||
             "whatsapp-local-internal-secret";
-          fetch(
-            `${process.env.AI_SERVICE_URL.replace(/\/+$/, "")}/internal/ai/respond`,
-            {
+          fetch(`${process.env.AI_SERVICE_URL.replace(/\/+$/, "")}/internal/ai/respond`,{
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
                 "x-internal-service-secret": internalSecret,
               },
               body: JSON.stringify(aiTriggerPayload),
-            },
-          ).catch((err) =>
-            console.error(
-              "Error dispatching Meta AI job to ai-service:",
-              err?.message || err,
-            ),
-          );
+            },).catch((err) => 
+              console.error("Error dispatching Meta AI job to ai-service:", err?.message || err
+              ));
+          
         } else {
           triggerMetaAiResponse({
             io: req.io,
@@ -879,8 +884,7 @@ export const sendMessage = async (req, res) => {
       }
     }
 
-    const returnData = {
-      ...(populatedMessage && typeof populatedMessage.toObject === "function"
+    const returnData = {...(populatedMessage && typeof populatedMessage.toObject === "function"
         ? populatedMessage.toObject()
         : populatedMessage),
       conversationId:
@@ -902,8 +906,7 @@ export const getConversation = async (req, res) => {
       participants: userId,
       deletedFor: { $ne: userId },
     })
-      .populate(
-        "participants",
+      .populate("participants",
         "username profilePicture isOnline lastSeen email phoneNumber publicKey about",
       )
       .populate({
@@ -3456,9 +3459,7 @@ export const transcribeAudio = async (req, res) => {
     return response(
       res,
       error.status || 500,
-      error.status === 503
-        ? error.message
-        : "Failed to transcribe audio",
+      error.status === 503 ? error.message : "Failed to transcribe audio",
     );
   }
 };
@@ -3485,9 +3486,7 @@ export const analyzeImage = async (req, res) => {
     return response(
       res,
       error.status || 500,
-      error.status === 503
-        ? error.message
-        : "Failed to analyze image",
+      error.status === 503 ? error.message : "Failed to analyze image",
     );
   }
 };
@@ -4105,27 +4104,23 @@ export const getChatAnalytics = async (req, res) => {
     let aiDescription = "A well-balanced chat with consistent interaction.";
     if (peakHour >= 22 || peakHour <= 4) {
       aiPersona = "🦉 Midnight Philosophers";
-      aiDescription =
-        "Deep late-night thoughts and twilight conversations are your specialty!";
+      aiDescription = "Deep late-night thoughts and twilight conversations are your specialty!";
     } else if (mediaBreakdown.audio > totalMessages * 0.25) {
       aiPersona = "🎙️ Podcast Hosts";
-      aiDescription =
-        "Who needs text when voice notes tell the story so much better?";
+      aiDescription = "Who needs text when voice notes tell the story so much better?";
     } else if (
       mediaBreakdown.image + mediaBreakdown.video >
       totalMessages * 0.25
     ) {
       aiPersona = "📸 Visual Storytellers";
-      aiDescription =
-        "A picture is worth a thousand words, and your chat proves it daily!";
+      aiDescription = "A picture is worth a thousand words, and your chat proves it daily!";
     } else if (maxStreak >= 7) {
       aiPersona = "🔥 Unbreakable Chat Streak";
       aiDescription =
         "Days turn into weeks and the conversation never drops a beat!";
     } else if (totalMessages > 200) {
       aiPersona = "⚡ Rapid-Fire Chatters";
-      aiDescription =
-        "Instant replies, endless topics, and unmatched texting synergy!";
+      aiDescription = "Instant replies, endless topics, and unmatched texting synergy!";
     }
 
     return response(res, 200, "Chat analytics generated", {

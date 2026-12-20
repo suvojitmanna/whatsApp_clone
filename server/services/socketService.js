@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import User from "../models/user.js";
 import Message from "../models/message.js";
 import Conversation from "../models/ConverSation.js";
+import "../models/status.js";
 import handleVideoCallEvent, {
   handleUserCallDisconnect,
 } from "./videoCallService.js";

@@ -55,7 +55,9 @@ keepAliveTimer.unref?.();
 app.post("/internal/realtime/emit", verifyInternalRequest, (req, res) => {
   const { targets, event, payload } = req.body || {};
   if (!event || typeof event !== "string") {
-    return res.status(400).json({ ok: false, message: "event name is required" });
+    return res
+      .status(400)
+      .json({ ok: false, message: "event name is required" });
   }
 
   try {
@@ -74,34 +76,42 @@ app.post("/internal/realtime/emit", verifyInternalRequest, (req, res) => {
   }
 });
 
-app.get("/internal/realtime/presence-stream", verifyInternalRequest, (req, res) => {
-  res.writeHead(200, {
-    "Content-Type": "text/event-stream",
-    "Cache-Control": "no-cache",
-    Connection: "keep-alive",
-  });
+app.get(
+  "/internal/realtime/presence-stream",
+  verifyInternalRequest,
+  (req, res) => {
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      Connection: "keep-alive",
+    });
 
-  const snapshot = {
-    type: "snapshot",
-    entries: Array.from(io.socketUserMap?.entries?.() || []),
-  };
-  res.write(`data: ${JSON.stringify(snapshot)}\n\n`);
-  sseClients.add(res);
+    const snapshot = {
+      type: "snapshot",
+      entries: Array.from(io.socketUserMap?.entries?.() || []),
+    };
+    res.write(`data: ${JSON.stringify(snapshot)}\n\n`);
+    sseClients.add(res);
 
-  req.on("close", () => {
-    sseClients.delete(res);
-  });
-});
+    req.on("close", () => {
+      sseClients.delete(res);
+    });
+  },
+);
 
-app.get("/internal/realtime/online/:userId", verifyInternalRequest, (req, res) => {
-  const userId = String(req.params.userId || "");
-  const socketId = io.socketUserMap?.get?.(userId) || null;
-  return res.status(200).json({
-    userId,
-    isOnline: Boolean(socketId),
-    socketId,
-  });
-});
+app.get(
+  "/internal/realtime/online/:userId",
+  verifyInternalRequest,
+  (req, res) => {
+    const userId = String(req.params.userId || "");
+    const socketId = io.socketUserMap?.get?.(userId) || null;
+    return res.status(200).json({
+      userId,
+      isOnline: Boolean(socketId),
+      socketId,
+    });
+  },
+);
 
 app.get("/internal/realtime/stats", verifyInternalRequest, (req, res) => {
   return res.status(200).json({
@@ -122,8 +132,8 @@ startServiceServer({
     for (const clientRes of sseClients) {
       try {
         clientRes.end();
-      } catch {
-        // Ignore already closed streams
+      } catch (e) {
+        console.log(e);
       }
     }
     sseClients.clear();

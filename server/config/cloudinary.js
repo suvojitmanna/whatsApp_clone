@@ -21,7 +21,7 @@ const uploadFileToCloudinary = (file) => {
   const isImage = file.mimetype.startsWith("image");
 
   const options = {
-    resource_type: isVideo || isAudio ? "video" : (isImage ? "image" : "auto"),
+    resource_type: isVideo || isAudio ? "video" : isImage ? "image" : "auto",
   };
 
   return new Promise((resolve, reject) => {
@@ -55,9 +55,8 @@ const extractCloudinaryInfo = (url) => {
     const parts = parsed.pathname.split("/").filter(Boolean);
     if (parts.length < 3) return null;
     const resourceType = parts[1] || "image";
-
     const uploadIndex = parts.findIndex((p) =>
-      ["upload", "authenticated", "private"].includes(p)
+      ["upload", "authenticated", "private"].includes(p),
     );
     if (uploadIndex === -1) return null;
     const afterUpload = parts.slice(uploadIndex + 1);
@@ -84,8 +83,7 @@ const extractCloudinaryInfo = (url) => {
 
     const fullPath = decodeURIComponent(publicIdSegments.join("/"));
     const lastDotIndex = fullPath.lastIndexOf(".");
-    const publicId =
-      lastDotIndex > 0 ? fullPath.substring(0, lastDotIndex) : fullPath;
+    const publicId = lastDotIndex > 0 ? fullPath.substring(0, lastDotIndex) : fullPath;
     const publicIdWithExt = fullPath;
 
     return { resourceType, publicId, publicIdWithExt };
@@ -108,13 +106,11 @@ const deleteFileFromCloudinary = async (fileInfo) => {
           fileInfo.docUrl ||
           fileInfo.fileUrl;
 
-    let publicId =
-      typeof fileInfo === "object"
+    let publicId = typeof fileInfo === "object"
         ? fileInfo.publicId || fileInfo.mediaPublicId
         : null;
 
-    let resourceType =
-      typeof fileInfo === "object"
+    let resourceType = typeof fileInfo === "object"
         ? fileInfo.resourceType || fileInfo.mediaResourceType
         : null;
 
@@ -157,18 +153,13 @@ const deleteFileFromCloudinary = async (fileInfo) => {
         });
 
         if (res && res.result === "ok") {
-          console.log(
-            `[Cloudinary] Successfully deleted asset: ${candidate.id} (${candidate.type})`
+          console.log(`[Cloudinary] Successfully deleted asset: ${candidate.id} (${candidate.type})`,
           );
           return { success: true, result: res, candidate };
         }
-      } catch (destroyErr) {
-      }
+      } catch (destroyErr) {}
     }
-
-    console.warn(
-      `[Cloudinary] Asset not found for deletion across candidate types: ${baseId || withExt}`
-    );
+    console.warn(`[Cloudinary] Asset not found for deletion across candidate types: ${baseId || withExt}`,);
     return { success: false, notFound: true };
   } catch (err) {
     console.error("[Cloudinary] Error in deleteFileFromCloudinary:", err);
@@ -179,7 +170,7 @@ const deleteFileFromCloudinary = async (fileInfo) => {
 const deleteMultipleFilesFromCloudinary = async (filesList) => {
   if (!Array.isArray(filesList) || filesList.length === 0) return [];
   return Promise.allSettled(
-    filesList.filter(Boolean).map((file) => deleteFileFromCloudinary(file))
+    filesList.filter(Boolean).map((file) => deleteFileFromCloudinary(file)),
   );
 };
 

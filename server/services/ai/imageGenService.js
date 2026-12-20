@@ -42,19 +42,15 @@ function stripPrefix(text, prefixes, fallback) {
 export function isImagePrompt(text) {
   return matchesPrefix(text, IMAGE_PREFIXES);
 }
-
 function extractImagePrompt(text) {
   return stripPrefix(text, IMAGE_PREFIXES, "beautiful abstract scenery");
 }
-
 export function isStickerPrompt(text) {
   return matchesPrefix(text, STICKER_PREFIXES);
 }
-
 function extractStickerPrompt(text) {
   return stripPrefix(text, STICKER_PREFIXES, "cute mascot");
 }
-
 async function generateViaLocalServer({
   prompt,
   mode,
@@ -109,8 +105,7 @@ async function generateViaLocalServer({
     console.warn(`[Local-ImageGen] Failed (${mode}): ${err.message}`);
     return {
       type: "text",
-      content:
-        `⚠️ *Local image generator is not running.*\n\nStart it with \`local-ai/start-local-ai.ps1\` (expected at \`${AI_CONFIG.imageGen.baseUrl}\`).`,
+      content:`⚠️ *Local image generator is not running.*\n\nStart it with \`local-ai/start-local-ai.ps1\` (expected at \`${AI_CONFIG.imageGen.baseUrl}\`).`,
       isMetaAi: true,
     };
   } finally {
