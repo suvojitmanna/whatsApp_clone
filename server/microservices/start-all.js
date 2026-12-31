@@ -76,9 +76,7 @@ function pipePrefixed(stream, prefix, target) {
   });
   stream.on("end", () => {
     if (buffer.trim().length > 0) {
-      target.write(
-        `${buffer.startsWith("[") ? buffer : `${prefix} ${buffer}`}\n`,
-      );
+      target.write(`${buffer.startsWith("[") ? buffer : `${prefix} ${buffer}`}\n`);
     }
   });
 }
@@ -147,9 +145,7 @@ export async function startAllServices() {
     child.on("exit", (code, sig) => {
       children.delete(svc.name);
       if (!shuttingDown) {
-        logger.error(
-          `${svc.name} exited unexpectedly (code=${code}, signal=${sig})`,
-        );
+        logger.error(`${svc.name} exited unexpectedly (code=${code}, signal=${sig})`);
         if (svc.name === "api-gateway") {
           stopAll(code || 1);
         }

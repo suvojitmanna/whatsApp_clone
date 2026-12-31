@@ -308,11 +308,14 @@ const useServerStatusStore = create((set, get) => ({
     let nextAnnouncement = prev.announcement;
     if (!wasDown) {
       if (reason === "network_offline") {
-        nextAnnouncement = "You appear to be offline. Check your internet connection.";
+        nextAnnouncement =
+          "You appear to be offline. Check your internet connection.";
       } else if (status === "degraded") {
-        nextAnnouncement = "Server services are temporarily unavailable. Retrying automatically.";
+        nextAnnouncement =
+          "Server services are temporarily unavailable. Retrying automatically.";
       } else {
-        nextAnnouncement = "Unable to reach the server. Retrying automatically.";
+        nextAnnouncement =
+          "Unable to reach the server. Retrying automatically.";
       }
     }
 

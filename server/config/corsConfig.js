@@ -37,9 +37,7 @@ const corsOptions = {
       return callback(null, true);
     }
 
-    console.warn(
-      `CORS blocked origin: ${normalizedOrigin}. Allowed: ${[...allowedOrigins].join(", ") || "(none)"}`,
-    );
+    console.warn( `CORS blocked origin: ${normalizedOrigin}. Allowed: ${[...allowedOrigins].join(", ") || "(none)"}`);
     return callback(null, false);
   },
   credentials: true,
