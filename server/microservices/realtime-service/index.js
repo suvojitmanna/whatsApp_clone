@@ -76,10 +76,7 @@ app.post("/internal/realtime/emit", verifyInternalRequest, (req, res) => {
   }
 });
 
-app.get(
-  "/internal/realtime/presence-stream",
-  verifyInternalRequest,
-  (req, res) => {
+app.get("/internal/realtime/presence-stream",verifyInternalRequest,(req, res) => {
     res.writeHead(200, {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
@@ -99,10 +96,7 @@ app.get(
   },
 );
 
-app.get(
-  "/internal/realtime/online/:userId",
-  verifyInternalRequest,
-  (req, res) => {
+app.get("/internal/realtime/online/:userId", verifyInternalRequest,(req, res) => {
     const userId = String(req.params.userId || "");
     const socketId = io.socketUserMap?.get?.(userId) || null;
     return res.status(200).json({

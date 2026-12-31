@@ -196,7 +196,7 @@ try {
 
     Write-Host ""
     Write-Host "ALL DONE!" -ForegroundColor Green
-    Write-Host "  Cloudflare site : https://whatsapp-clon.suvojitmanna.workers.dev" -ForegroundColor White
+    Write-Host "  Cloudflare site : https://whatsapp-clone.suvojitmanna.workers.dev" -ForegroundColor White
     Write-Host "  Backend tunnel  : $tunnelUrl" -ForegroundColor White
     Write-Host "  Local backend   : $localUrl" -ForegroundColor White
     if ($WithLocalClient) {

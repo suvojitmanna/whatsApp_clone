@@ -32,7 +32,9 @@ const uploadFileToCloudinary = (file) => {
     uploader(file.path, options, (error, result) => {
       if (file.path) {
         fs.unlink(file.path, (err) => {
-          if (err) console.error("File delete error:", err);
+          if (err) {
+            console.error("File delete error:", err);
+          }
         });
       }
 
@@ -83,7 +85,8 @@ const extractCloudinaryInfo = (url) => {
 
     const fullPath = decodeURIComponent(publicIdSegments.join("/"));
     const lastDotIndex = fullPath.lastIndexOf(".");
-    const publicId = lastDotIndex > 0 ? fullPath.substring(0, lastDotIndex) : fullPath;
+    const publicId =
+      lastDotIndex > 0 ? fullPath.substring(0, lastDotIndex) : fullPath;
     const publicIdWithExt = fullPath;
 
     return { resourceType, publicId, publicIdWithExt };
@@ -106,11 +109,13 @@ const deleteFileFromCloudinary = async (fileInfo) => {
           fileInfo.docUrl ||
           fileInfo.fileUrl;
 
-    let publicId = typeof fileInfo === "object"
+    let publicId =
+      typeof fileInfo === "object"
         ? fileInfo.publicId || fileInfo.mediaPublicId
         : null;
 
-    let resourceType = typeof fileInfo === "object"
+    let resourceType =
+      typeof fileInfo === "object"
         ? fileInfo.resourceType || fileInfo.mediaResourceType
         : null;
 
@@ -153,13 +158,12 @@ const deleteFileFromCloudinary = async (fileInfo) => {
         });
 
         if (res && res.result === "ok") {
-          console.log(`[Cloudinary] Successfully deleted asset: ${candidate.id} (${candidate.type})`,
-          );
+          console.log(`[Cloudinary] Successfully deleted asset: ${candidate.id} (${candidate.type})`);
           return { success: true, result: res, candidate };
         }
       } catch {}
     }
-    console.warn(`[Cloudinary] Asset not found for deletion across candidate types: ${baseId || withExt}`,);
+    console.warn(`[Cloudinary] Asset not found for deletion across candidate types: ${baseId || withExt}`);
     return { success: false, notFound: true };
   } catch (err) {
     console.error("[Cloudinary] Error in deleteFileFromCloudinary:", err);
