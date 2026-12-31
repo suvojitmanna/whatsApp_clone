@@ -1,0 +1,8 @@
+{
+  "name": "whatsapp-clone",
+  "private": true,
+  "scripts": {
+    "cf": "powershell -ExecutionPolicy Bypass -File ./start-cloudflare.ps1",
+    "cf:local": "powershell -ExecutionPolicy Bypass -File ./start-cloudflare.ps1 -WithLocalClient"
+  }
+}
